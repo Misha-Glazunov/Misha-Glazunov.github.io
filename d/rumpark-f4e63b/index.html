@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Румянцево-Парк — автомойка и детейлинг в подземном паркинге, Родниковая 30 к1</title>
+<meta name="description" content="Автомойка и детейлинг в подземном паркинге ЖК «Румянцево-Парк»: мойка, химчистка, полировка, керамика. Ежедневно 10–22. 5,0 в 2ГИС.">
+<link rel="preload" href="img/hall.jpg" as="image">
+<style>
+@font-face{font-family:'Overpass';src:url(fonts/Overpass-cyrillic.woff2) format('woff2');font-weight:300 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:'Overpass';src:url(fonts/Overpass-latin.woff2) format('woff2');font-weight:300 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:'Overpass Mono';src:url(fonts/OverpassMono-cyrillic.woff2) format('woff2');font-weight:400 700;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:'Overpass Mono';src:url(fonts/OverpassMono-latin.woff2) format('woff2');font-weight:400 700;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+:root{--vio:#7d63f0;--vio2:#5a41cf;--vdk:#1d1640;--yel:#ffd23f;--conc:#e9e7e2;--asph:#131217;--mut:#8e8c96;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--asph);color:#f1f0ee;font:400 18px/1.55 'Overpass',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.mono{font-family:'Overpass Mono',monospace}
+.lbl{font:600 13px/1 'Overpass Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.02}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 26px;font-weight:800;font-size:17px;border-radius:6px;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn:active{transform:translateY(1px)}
+.b-yel{background:var(--yel);color:#141217}
+.b-yel:hover{background:#ffe07a}
+.b-ln{border:2px solid rgba(255,255,255,.5);color:#fff}
+.b-ln:hover{border-color:#fff;background:#fff;color:#141217}
+.dot{width:9px;height:9px;border-radius:50%;background:#8b8b8b;display:inline-block;flex:none}
+.on .dot{background:#46d483;box-shadow:0 0 0 4px rgba(70,212,131,.2)}
+/* дорожный знак P */
+.sgn{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:8px;background:var(--vio2);color:#fff;font:900 28px/1 'Overpass';box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--vio2);flex:none}
+
+/* навигация */
+#nav{position:fixed;top:14px;left:14px;right:14px;z-index:50;height:62px;border-radius:12px;background:rgba(19,18,23,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1)}
+#nav .in{height:100%;display:flex;align-items:center;gap:26px;padding:0 10px 0 10px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.brand .sgn{width:40px;height:40px;font-size:24px}
+.brand small{display:block;font:500 12px/1.2 'Overpass Mono';letter-spacing:.06em;color:var(--mut)}
+#nav nav{display:flex;gap:24px;margin-left:auto;font-weight:700;font-size:15px}
+#nav nav a{color:#d3d1d8;transition:color .2s}
+#nav nav a:hover{color:var(--yel)}
+.st{display:flex;align-items:center;gap:8px;font-size:14px;color:#d3d1d8;white-space:nowrap}
+.nwa{height:44px;padding:0 18px;font-size:15px}
+#burger{display:none;margin-left:auto;width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative}
+#burger i{position:absolute;left:11px;right:11px;height:2px;background:#fff;transition:transform .3s,opacity .3s}
+#burger i:nth-child(1){top:15px}#burger i:nth-child(2){top:21px}#burger i:nth-child(3){top:27px}
+.menu-open #burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-open #burger i:nth-child(2){opacity:0}
+.menu-open #burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#mpanel{position:fixed;top:84px;left:14px;right:14px;z-index:49;border-radius:12px;background:#17151d;padding:12px 20px 20px;display:none;flex-direction:column;border:1px solid rgba(255,255,255,.1)}
+#mpanel>a{font-weight:900;font-size:26px;padding:12px 0;border-bottom:1px solid var(--line)}
+#mpanel .row{display:flex;gap:10px;margin-top:16px}
+#mpanel .row .btn{flex:1;justify-content:center;padding:0 12px}
+.menu-open #mpanel{display:flex}
+
+/* hero: въезд в паркинг */
+#hero{position:relative;height:190vh;background:#000}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;perspective:900px}
+.hall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%;transform-origin:64% 62%;will-change:transform,filter;filter:brightness(.62) saturate(1.05)}
+.hshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,20,.86) 0,rgba(13,11,20,.55) 38%,rgba(13,11,20,0) 70%),linear-gradient(0deg,rgba(13,11,20,.75),rgba(13,11,20,0) 40%)}
+.floor{position:absolute;left:50%;bottom:-6vh;width:120vw;height:150vh;margin-left:-60vw;transform-origin:50% 100%;transform:rotateX(78deg);pointer-events:none}
+.paint{position:absolute;inset:0;will-change:transform}
+.paint b{position:absolute;left:50%;transform:translateX(-50%);color:var(--yel);font:900 30vh/1 'Overpass';letter-spacing:-.02em;white-space:nowrap;mix-blend-mode:screen;opacity:.42;filter:blur(.4px)}
+.paint i{position:absolute;left:50%;width:1.2vw;margin-left:-.6vw;height:16vh;background:var(--yel);opacity:.4;mix-blend-mode:screen}
+.htx{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;padding-top:40px}
+.htx .wrap{width:100%}
+.signrow{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.signrow .lbl{color:#d9d6ea}
+.htx h1{font-size:clamp(56px,8.4vw,150px);max-width:9.4em;letter-spacing:-.035em}
+.htx h1 em{font-style:normal;color:var(--yel)}
+.htx p{font-size:21px;color:#dcdae4;max-width:30em;margin:26px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hmeta{position:absolute;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.16);background:rgba(13,11,20,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hmeta .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.hmeta div>div{padding:18px 24px 18px 0}
+.hmeta b{display:block;font-weight:900;font-size:22px}
+.hmeta span{font-size:14px;color:#b9b6c4}
+.hmeta .st{font-size:14px;color:#b9b6c4}
+.down{position:absolute;right:40px;top:50%;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px;color:#d9d6ea}
+.down svg{animation:nud 1.8s ease-in-out infinite}
+@keyframes nud{50%{transform:translateY(6px)}}
+
+/* маршрут */
+#route{background:var(--conc);color:#17151c;padding:140px 0 130px}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:end;margin-bottom:60px}
+.sh h2{font-size:clamp(44px,5.6vw,92px);letter-spacing:-.035em}
+.sh p{font-size:19px;color:#5b5862}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+.step{position:relative}
+.step .ph{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:10px;background:#cfccc5}
+.step .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.step:hover .ph img{transform:scale(1.04)}
+.step .sgn{position:absolute;left:16px;top:16px}
+.step .arrow{position:absolute;right:16px;top:16px;width:46px;height:46px;border-radius:8px;background:var(--yel);display:grid;place-items:center}
+.step h3{font-size:28px;margin:22px 0 8px}
+.step p{font-size:17px;color:#5b5862}
+.lane{height:16px;margin:56px 0 0;background:repeating-linear-gradient(90deg,var(--yel) 0 60px,transparent 60px 100px);opacity:.9;border-radius:2px}
+.rnote{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:26px;font-size:16px;color:#5b5862}
+.rnote b{color:#17151c}
+
+/* прайс */
+#price{background:var(--vdk);padding:130px 0;position:relative}
+#price::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(125,99,240,.22),rgba(125,99,240,0) 40%);pointer-events:none}
+#price .wrap{position:relative}
+#price .sh p{color:#bdb6e6}
+.cls{display:flex;align-items:stretch;gap:0;border:2px solid rgba(255,255,255,.18);border-radius:12px;overflow:hidden;margin-bottom:18px;background:rgba(0,0,0,.2)}
+.cls .t{padding:16px 22px;display:flex;flex-direction:column;justify-content:center;border-right:2px solid rgba(255,255,255,.18);min-width:220px}
+.cls .t b{font-weight:900;font-size:20px}
+.cls .t span{font-size:14px;color:#bdb6e6}
+.cls button{flex:1;background:none;border:0;color:#d9d4f5;cursor:pointer;font:900 40px/1 'Overpass';padding:14px 0 10px;border-right:1px solid rgba(255,255,255,.12);transition:background .25s,color .25s}
+.cls button:last-child{border-right:0}
+.cls button small{display:block;font:600 12px/1 'Overpass Mono';letter-spacing:.1em;margin-top:6px;color:inherit;opacity:.7}
+.cls button:hover{background:rgba(255,255,255,.06)}
+.cls button.on{background:var(--yel);color:#141217}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#e3dff8;font:700 15px 'Overpass';height:42px;padding:0 18px;border-radius:21px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button.on{background:#fff;color:#141217;border-color:#fff}
+.plist{border-top:2px solid rgba(255,255,255,.18)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto 30px;gap:18px;align-items:baseline;padding:16px 4px;border-bottom:1px solid rgba(255,255,255,.1);transition:background .15s}
+.prow:hover{background:rgba(255,255,255,.04)}
+.prow .t{font-size:19px}
+.prow .p{font:700 19px 'Overpass Mono';white-space:nowrap}
+.prow .p.na{color:#a49dc9;font:500 15px 'Overpass'}
+.prow svg{color:#8f86c4;transition:color .2s,transform .2s;justify-self:end}
+.prow:hover svg{color:var(--yel);transform:translateX(3px)}
+.pnote{margin-top:22px;font-size:15px;color:#a49dc9;max-width:60em}
+
+/* до/после */
+#ba{background:var(--asph);padding:130px 0}
+#ba .sh p{color:#a9a6b3}
+.bag{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:22px;align-items:start}
+.cmp{position:relative;overflow:hidden;border-radius:12px;background:#222;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
+.cmp img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .af{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:var(--yel)}
+.cmp .kn{position:absolute;top:50%;left:var(--p,50%);width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--yel);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.cmp .tg{position:absolute;top:14px;padding:7px 11px;border-radius:6px;background:rgba(13,11,20,.75);font:600 12px/1 'Overpass Mono';letter-spacing:.1em;text-transform:uppercase}
+.cmp .tg.l{left:14px}.cmp .tg.r{right:14px;background:var(--yel);color:#141217}
+.c1{aspect-ratio:698/1296;max-height:760px}
+.c2{aspect-ratio:1296/698}
+.bacap{margin-top:14px;font-size:16px;color:#a9a6b3}
+.bacap b{color:#fff}
+.bq{margin-top:34px;padding:28px 30px;border-radius:12px;background:#1d1b24;border-left:4px solid var(--yel)}
+.bq q{display:block;font-size:22px;line-height:1.45;font-weight:600;quotes:"«" "»"}
+.bq small{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+
+/* кто заезжает + отзывы */
+#cars{background:var(--vio);color:#120f22;padding:130px 0 120px;position:relative;overflow:hidden}
+#cars::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 0,rgba(255,255,255,.22),rgba(255,255,255,0) 60%);pointer-events:none}
+#cars .wrap{position:relative}
+#cars .sh p{color:#2b2357}
+.mz{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.mz figure{position:relative;border-radius:12px;overflow:hidden;background:#2c2160}
+.mz figure img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.mz figure:hover img{transform:scale(1.04)}
+.mz figcaption{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:6px;background:rgba(13,11,20,.78);color:#fff;font:600 12px/1 'Overpass Mono';letter-spacing:.08em;text-transform:uppercase}
+.mz .q{border-radius:12px;background:var(--conc);padding:28px 28px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.mz .q q{font-size:21px;line-height:1.4;font-weight:700;quotes:"«" "»"}
+.mz .q small{margin-top:16px;font-size:14px;color:#5b5862}
+.mz .q.y{background:var(--yel)}
+.mz .q.d{background:#141217;color:#fff}.mz .q.d small{color:#9a97a5}
+.a1{grid-column:span 5;aspect-ratio:4/3}.a2{grid-column:span 4}.a3{grid-column:span 3}
+.a4{grid-column:span 4}.a5{grid-column:span 4;aspect-ratio:4/3}.a6{grid-column:span 4}
+.a7{grid-column:span 7;aspect-ratio:16/9}.a8{grid-column:span 5}
+
+/* запись */
+#go{background:var(--asph);padding:130px 0 110px}
+.gg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:start}
+#go h2{font-size:clamp(52px,6.6vw,112px);letter-spacing:-.04em;margin:18px 0 26px}
+#go h2 em{font-style:normal;color:var(--yel)}
+.tel{display:block;font:900 clamp(32px,3.4vw,52px)/1.1 'Overpass';letter-spacing:-.02em;margin-bottom:22px;transition:color .2s}
+.tel:hover{color:var(--yel)}
+.promo{margin-top:30px;display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:12px;border:2px dashed rgba(255,210,63,.6)}
+.promo .stamps{display:grid;grid-template-columns:repeat(6,22px);gap:6px;flex:none}
+.promo .stamps i{width:22px;height:22px;border-radius:50%;border:2px solid var(--yel)}
+.promo .stamps i:not(:last-child){background:var(--yel)}
+.promo p{font-size:16px;color:#d8d6de}
+.promo small{display:block;font-size:13px;color:var(--mut);margin-top:4px}
+.gph{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.gph img{width:100%;height:100%;object-fit:cover}
+.gph span{position:absolute;left:14px;bottom:14px;padding:8px 12px;border-radius:6px;background:rgba(13,11,20,.8);font-size:15px}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;margin-top:26px}
+.info>div{padding:18px 0;border-top:1px solid var(--line)}
+.info h4{font:600 12px/1 'Overpass Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.info p{font-size:17px}
+.info a.u{border-bottom:1px solid rgba(255,255,255,.35)}
+.info a.u:hover{color:var(--yel);border-color:var(--yel)}
+footer{background:#000;color:#8b8994;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1100px){#nav nav{display:none}}
+@media (max-width:860px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  #nav{top:10px;left:10px;right:10px;height:58px}
+  #nav .in{gap:10px}
+  .brand small,.nwa,#nav .st span{display:none}
+  #burger{display:block}
+  #mpanel{top:76px;left:10px;right:10px}
+  #hero{height:170vh}
+  .hall{object-position:70% 60%}
+  .hshade{background:linear-gradient(0deg,rgba(13,11,20,.95) 0,rgba(13,11,20,.7) 50%,rgba(13,11,20,.25) 80%)}
+  .htx{align-items:flex-end;padding:0 0 190px}
+  .htx p{font-size:17px;margin:18px 0 22px}
+  .cta .btn{flex:1;justify-content:center;padding:0 12px}
+  .dk{display:none}
+  .hmeta .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hmeta div>div{padding:12px 12px 12px 0}
+  .hmeta b{font-size:18px}
+  .hmeta .x{display:none}
+  .down{display:none}
+  .paint b{font-size:22vh}
+  #route,#price,#ba,#go{padding:96px 0}
+  #cars{padding:96px 0 90px}
+  .sh{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:36px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:34px}
+  .step .ph{aspect-ratio:4/3}
+  .lane{margin-top:40px}
+  .cls{flex-wrap:wrap}
+  .cls .t{min-width:0;width:100%;border-right:0;border-bottom:2px solid rgba(255,255,255,.18);padding:12px 16px}
+  .cls button{font-size:30px;padding:12px 0 8px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px 10px;padding:0 20px}
+  .tabs button{flex:none}
+  .prow{gap:10px;padding:14px 2px;grid-template-columns:minmax(0,1fr) auto 20px}
+  .prow .t{font-size:16px}.prow .p{font-size:16px}
+  .bag{grid-template-columns:minmax(0,1fr)}
+  .c1{aspect-ratio:4/5;max-height:none}
+  .mz{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .mz>*{grid-column:span 2!important;aspect-ratio:auto!important}
+  .mz figure{aspect-ratio:4/3!important}
+  .mz .a5{grid-column:span 1!important;aspect-ratio:3/4!important}
+  .mz .a6{grid-column:span 1!important}
+  .mz .a6 q{font-size:17px}
+  .gg{grid-template-columns:minmax(0,1fr);gap:40px}
+  .info{grid-template-columns:minmax(0,1fr)}
+  .promo{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .down svg{animation:none}
+}
+</style>
+</head>
+<body>
+<header id="nav"><div class="in">
+  <a href="#top" class="brand"><span class="sgn">P</span><span>Румянцево-Парк<small>мойка · детейлинг</small></span></a>
+  <nav><a href="#route">Как найти</a><a href="#price">Цены</a><a href="#ba">До и после</a><a href="#go">Запись</a></nav>
+  <div class="st" data-st><i class="dot"></i><span data-st-t>…</span></div>
+  <a class="btn b-yel nwa" data-wa href="#">Записаться</a>
+  <button id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+<div id="mpanel">
+  <a href="#route">Как найти</a><a href="#price">Цены</a><a href="#ba">До и после</a><a href="#go">Запись</a>
+  <div class="row"><a class="btn b-yel" data-wa href="#">WhatsApp</a><a class="btn b-ln" href="tel:+79939119112">Позвонить</a></div>
+</div>
+
+<main>
+<section id="hero">
+  <div class="pin" id="top">
+    <img class="hall" id="hall" src="img/hall.jpg" alt="Подземный паркинг ЖК «Румянцево-Парк», мойка у фиолетовой стены">
+    <div class="floor" aria-hidden="true"><div class="paint" id="paint">
+      <i style="top:4%"></i><i style="top:22%"></i><b style="top:38%">МОЙКА</b><i style="top:70%"></i><i style="top:88%"></i>
+    </div></div>
+    <div class="hshade"></div>
+    <div class="htx"><div class="wrap" id="htx">
+      <div class="signrow"><span class="sgn">P</span><span class="lbl">ЖК «Румянцево-Парк» · подземный паркинг</span></div>
+      <h1>Мойка и детейлинг <em>под&nbsp;домом</em></h1>
+      <p>Спуститесь в паркинг на Родниковой, 30 к1 — помоем, почистим салон, отполируем фары и нанесём защиту. Каждый день с 10 до 22.</p>
+      <div class="cta"><a class="btn b-yel" data-wa href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="#141217"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg><span class="dk">Записаться в&nbsp;</span>WhatsApp</a><a class="btn b-ln" href="tel:+79939119112">Позвонить</a></div>
+    </div></div>
+    <div class="down lbl" aria-hidden="true">Листайте — заезжаем<svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#d9d6ea" stroke-width="2.2"><path d="M8 1v19M1 13l7 7 7-7"/></svg></div>
+    <div class="hmeta"><div class="wrap">
+      <div><div><b>5,0 ★</b><span>23 оценки в 2ГИС</span></div></div>
+      <div><div><b data-st-b>…</b><span class="st" data-st><span data-st-s></span></span></div></div>
+      <div class="x"><div><b>от 300 ₽</b><span>экспресс-мойка, класс 1</span></div></div>
+      <div class="x"><div><b>Под крышей</b><span>в подземном паркинге ЖК</span></div></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="route">
+  <div class="wrap">
+    <div class="sh rv"><h2>Как нас найти</h2><p>Мойка — внизу, в подземном паркинге жилого комплекса. Три шага от улицы до бокса.</p></div>
+    <div class="steps">
+      <div class="step rv"><div class="ph"><img src="img/facade.jpg" alt="Дом на Родниковой, 30 к1 с вывеской мойки" loading="lazy"><span class="sgn">1</span><span class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <h3>Родниковая, 30 к1</h3><p>ЖК «Румянцево-Парк», Солнцево. Ищите вывеску мойки на первом этаже дома.</p></div>
+      <div class="step rv"><div class="ph"><img src="img/entry.jpg" alt="Въезд в подземный паркинг под вывеской «Автомойка»" loading="lazy"><span class="sgn">2</span><span class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="2.6"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div>
+        <h3>Въезд в паркинг</h3><p>Заезжайте в ворота под вывеской «Автомойка» — и вниз.</p></div>
+      <div class="step rv"><div class="ph"><img src="img/bay.jpg" alt="Бокс мойки в паркинге" loading="lazy" style="object-position:30% 50%"><span class="sgn">3</span><span class="arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="2.6"><path d="M5 13l4 4L19 7"/></svg></span></div>
+        <h3>Вы на месте</h3><p>Оставляете машину администратору и ждёте в зоне ожидания.</p></div>
+    </div>
+    <div class="lane rv"></div>
+    <div class="rnote rv"><span><b>Ежедневно</b> 10:00–22:00</span><span><b>м. Саларьево</b> — около 2 км</span><span><b>Оплата:</b> карта, наличные, перевод, QR</span></div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sh rv"><h2>Цены по&nbsp;классу машины</h2><p>Выберите класс — цены пересчитаются. Нажмите на услугу — откроется WhatsApp с готовым сообщением.</p></div>
+    <div class="cls rv" id="cls" role="group" aria-label="Класс машины"><div class="t"><b>Класс машины</b><span>зависит от размера — администратор подскажет</span></div></div>
+    <div class="tabs rv" id="tabs"></div>
+    <div class="plist rv" id="plist"></div>
+    <p class="pnote rv">Цены — с прайс-листа на стене мойки (фото в 2ГИС). В карточке 2ГИС комплексная мойка указана от 2 000 ₽ — цены могли измениться, точную стоимость назовёт администратор. «Уточните» — цифра на фото не читается.</p>
+  </div>
+</section>
+
+<section id="ba">
+  <div class="wrap">
+    <div class="sh rv"><h2>До и после</h2><p>Их собственные фото из 2ГИС. Потяните ползунок.</p></div>
+    <div class="bag">
+      <div class="rv"><div class="cmp c1" data-cmp><img src="img/arm-before.jpg" alt="Подлокотник до чистки"><div class="af"><img src="img/arm-after.jpg" alt="Подлокотник после чистки"></div><span class="ln"></span><span class="kn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="2.4"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span><span class="tg l">До</span><span class="tg r">После</span></div>
+        <p class="bacap"><b>Подлокотник</b> — чистка салона</p></div>
+      <div class="rv"><div class="cmp c2" data-cmp><img src="img/lamp-before.jpg" alt="Фара до полировки"><div class="af"><img src="img/lamp-after.jpg" alt="Фара после полировки"></div><span class="ln"></span><span class="kn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#141217" stroke-width="2.4"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span><span class="tg l">До</span><span class="tg r">После</span></div>
+        <p class="bacap"><b>Фара</b> — полировка, от 1 300 ₽ за одну (класс 1)</p>
+        <div class="bq"><q>Помыли хорошо, отполировали фары и наклеили плёнку. Сделали всё без косяков.</q><small>Отзыв в 2ГИС</small></div>
+        <div class="bq"><q>Качественно, показывают и объясняют каждый этап, если есть такой запрос.</q><small>Отзыв в 2ГИС</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cars">
+  <div class="wrap">
+    <div class="sh rv"><h2>Кто заезжает</h2><p>Машины из их фото в 2ГИС и что говорят клиенты.</p></div>
+    <div class="mz">
+      <figure class="a1 rv"><img src="img/cayenne.jpg" alt="Porsche Cayenne после мойки" loading="lazy"><figcaption>Porsche Cayenne</figcaption></figure>
+      <div class="q a2 rv"><q>Химчистку салона (кожа) и комплексную мойку автомобиля выполнили на 5+. Теперь только к вам.</q><small>Отзыв в 2ГИС</small></div>
+      <div class="q y a3 rv"><q>Спасибо ребятам за полировку, машина стала как новая.</q><small>Отзыв в 2ГИС</small></div>
+      <div class="q d a4 rv"><q>Относятся к машине как к своей.</q><small>Отзыв в 2ГИС</small></div>
+      <figure class="a5 rv"><img src="img/ml.jpg" alt="Mercedes ML в боксе" loading="lazy"><figcaption>Mercedes ML</figcaption></figure>
+      <div class="q a6 rv"><q>Случайно заехала и очень удивилась соотношению цена/качество.</q><small>Отзыв в 2ГИС</small></div>
+      <figure class="a7 rv"><img src="img/bmw.jpg" alt="BMW M5 и Chevrolet Camaro у фиолетовой стены" loading="lazy"><figcaption>BMW M5 · Camaro</figcaption></figure>
+      <figure class="a8 rv"><img src="img/w124.jpg" alt="Mercedes W124 после мойки" loading="lazy"><figcaption>Mercedes W124</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="go">
+  <div class="wrap gg">
+    <div class="rv">
+      <span class="lbl" style="color:var(--yel)">Запись</span>
+      <h2>Заезжайте <em>вниз</em></h2>
+      <a class="tel" href="tel:+79939119112">+7 993 911-91-12</a>
+      <div class="cta"><a class="btn b-yel" data-wa href="#">WhatsApp</a><a class="btn b-ln" href="https://t.me/+79939119112" target="_blank" rel="noopener">Telegram</a></div>
+      <div class="promo"><div class="stamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Каждая 6-я комплексная мойка — в подарок при подписке на Telegram-канал @moykarumpark<small>по объявлению на мойке — условия уточняйте у администратора</small></p></div>
+      <div class="info">
+        <div><h4>Адрес</h4><p>Москва, Родниковая ул., 30 к1<br>ЖК «Румянцево-Парк», подземный паркинг</p></div>
+        <div><h4>Часы</h4><p>Ежедневно 10:00–22:00<br><span class="st" data-st style="margin-top:6px"><i class="dot"></i><span data-st-f>…</span></span></p></div>
+        <div><h4>На карте</h4><p><a class="u" href="https://2gis.ru/moscow/firm/70000001090741967" target="_blank" rel="noopener">2ГИС</a> · <a class="u" href="https://yandex.ru/maps/?text=%D0%A0%D0%BE%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F%2030%20%D0%BA1%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0&amp;z=17" target="_blank" rel="noopener">Яндекс Карты</a></p></div>
+        <div><h4>Оплата</h4><p>Карта, наличные, перевод, QR-код</p></div>
+      </div>
+    </div>
+    <div class="rv"><div class="gph"><img src="img/lounge.jpg" alt="Зона ожидания: диван, стойка администратора, телевизоры" loading="lazy"><span>«Удобная зона ожидания» — из отзыва</span></div></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Демо-концепт по открытым данным компании, не официальный сайт. Фото — из карточки компании в 2ГИС.</span><span>Сделал Михаил Глазунов</span></div></footer>
+<script>
+(function(){
+var WA='https://wa.me/79939119112';
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function wa(t){return WA+'?text='+encodeURIComponent(t)}
+document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa('Здравствуйте! Хочу записаться на мойку. Машина: ')});
+
+/* меню */
+var burger=document.getElementById('burger');
+burger.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#mpanel a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')})});
+
+/* открыто/закрыто по МСК: ежедневно 10–22 */
+function msk(){var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});return(+o.hour%24)*60+(+o.minute)}
+function status(){
+  var m=msk(),open=m>=600&&m<1320,next=m<600?'откроемся сегодня в 10:00':'откроемся завтра в 10:00';
+  document.querySelectorAll('[data-st]').forEach(function(e){e.classList.toggle('on',open)});
+  document.querySelectorAll('[data-st-t]').forEach(function(e){e.textContent=open?'Открыто до 22:00':'Закрыто'});
+  document.querySelectorAll('[data-st-b]').forEach(function(e){e.textContent=open?'Открыто':'Закрыто'});
+  document.querySelectorAll('[data-st-s]').forEach(function(e){e.textContent=open?'до 22:00, ежедневно':next});
+  document.querySelectorAll('[data-st-f]').forEach(function(e){e.textContent=open?'Сейчас открыто':'Сейчас закрыто — '+next});
+}
+status();setInterval(status,60000);
+
+/* hero: въезжаем в паркинг */
+var hero=document.getElementById('hero'),hall=document.getElementById('hall'),paint=document.getElementById('paint'),htx=document.getElementById('htx');
+function prog(){var r=hero.getBoundingClientRect(),tot=r.height-window.innerHeight;return Math.min(1,Math.max(0,-r.top/tot))}
+var cur=-1,running=false;
+function draw(p){
+  var e=p*p*(3-2*p);
+  hall.style.transform='scale('+(1.04+.34*e).toFixed(4)+')';
+  hall.style.filter='brightness('+(.62+.22*e).toFixed(3)+') saturate(1.05)';
+  paint.style.transform='translate3d(0,'+(e*55).toFixed(2)+'%,0)';
+  var t=Math.min(1,p/.55);htx.style.opacity=(1-t*.9).toFixed(3);htx.style.transform='translate3d(0,'+(-t*60).toFixed(1)+'px,0)';
+}
+function loop(){var p=prog();cur+=(p-cur)*(cur<0?1:.12);var d=Math.abs(p-cur)>.0005;if(!d)cur=p;draw(cur);if(d)requestAnimationFrame(loop);else running=false}
+function kick(){if(RM)return;if(!running){running=true;requestAnimationFrame(loop)}}
+if(RM)draw(0);else kick();
+window.addEventListener('scroll',kick,{passive:true});window.addEventListener('resize',kick);
+
+/* reveal */
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+
+/* прайс: с фото прайс-листа на мойке; null — цифра на фото не читается */
+var N=null;
+var P=[
+['Мойка',[
+ ['Экспресс-мойка без пены',[300,400,N,N,700]],
+ ['Экспресс-мойка с пеной',[500,600,N,N,900]],
+ ['Двухфазная мойка кузова',[900,1000,N,1200,1300]],
+ ['Двухфазная мойка кузова + коврики',[1100,1300,N,1500,1600]],
+ ['Комплексная двухфазная: кузов + коврики + пылесос',[1600,1900,N,2300,2500]],
+ ['Трёхфазная мойка',[1300,1400,1500,1600,1700]],
+ ['Трёхфазная мойка кузова + коврики',[1500,1700,1800,1900,2000]],
+ ['Комплексная трёхфазная: кузов + коврики + пылесос',[1800,2100,2300,2500,2700]],
+ ['Бесконтактная сушка кузова',[1200,1400,1600,1800,N]],
+ ['Нанокомплекс',[1500,2200,2400,2700,N]],
+ ['Кварц',[600,700,800,900,1000]],
+ ['Полимер',[400,500,600,700,800]],
+ ['Чистка ковров, резиновые все',[200,300,300,300,300]],
+ ['Чистка ковров, текстильные все',[300,400,400,400,400]]]],
+['Доп. услуги',[
+ ['Химчистка дисков, 1 шт',[350,450,500,500,500]],
+ ['Чернение шин',[200,300,400,500,500]],
+ ['Нанесение твёрдого воска',[2000,3400,4100,4800,4800]],
+ ['Озоновая чистка салона от запахов и бактерий',[1500,1500,1500,1500,1500]],
+ ['Сухой туман',[1200,1200,1200,1200,1200]],
+ ['Удаление реагента',[1100,1200,1300,1400,1700]],
+ ['Чистка кузова глиной',[800,1500,1500,1500,1500]],
+ ['Мойка днища',['3 500–5 000','4 000–6 000','5 000–7 000','5 000–7 000','5 000–7 000']],
+ ['Мойка моторного отсека',['2 000–7 000','2 000–7 000','2 000–7 000','2 000–7 000','2 000–7 000']]]],
+['Салон',[
+ ['Пылесос, комплекс',[300,350,400,450,500]],
+ ['Полировка пластика, комплекс',[300,400,500,600,700]],
+ ['Чистка стёкол, комплекс',[200,250,350,400,450]],
+ ['Химчистка напольного покрытия',[2500,3500,3500,4500,4500]],
+ ['Химчистка потолка',[2000,2500,3000,3500,4000]],
+ ['Химчистка сидений, ткань, комплекс',[4400,5400,6400,6400,6400]],
+ ['Химчистка сидений, кожа, комплекс',[5200,6200,7200,7200,7200]],
+ ['Химчистка комплексная, ткань',[8300,11800,14300,16200,16700]],
+ ['Химчистка комплексная, кожа',[9100,12600,15100,17000,17500]]]],
+['Детейлинг',[
+ ['Предпродажная подготовка: лёгкая полировка, мойка ДВС, уборка салона',[15000,17000,20000,23000,25000]],
+ ['Керамическое покрытие кузова (Gyeon, Leraton, Krytex)',['12 000–24 000','15 000–30 000','20 000–35 000','25 000–40 000','25 000–45 000']],
+ ['Антидождь премиум, 3 стекла',[1500,2000,2000,2500,2500]],
+ ['Антидождь премиум, все стёкла',[3000,4000,4000,5000,5000]],
+ ['Защита керамикой, 1 слой',[15000,18000,21000,24000,27000]],
+ ['Защита керамикой, 3 слоя',[35000,45000,53000,58000,62000]],
+ ['Полировка фар, за одну',[1300,1600,1600,1600,1600]],
+ ['Оклейка плёнкой ПВХ, винил',['1 000–350 000','1 000–350 000','1 000–350 000','1 000–350 000','1 000–350 000']]]]
+];
+var cls=document.getElementById('cls'),tabs=document.getElementById('tabs'),list=document.getElementById('plist');
+var k=0,ti=0;
+function fmt(v){if(v===N)return null;if(typeof v==='string')return v+' ₽';return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'}
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+[1,2,3,4,5].forEach(function(n,i){var b=document.createElement('button');b.type='button';b.innerHTML=n+'<small>класс</small>';b.setAttribute('aria-label','Класс '+n);b.onclick=function(){k=i;render()};cls.appendChild(b)});
+P.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c[0];b.onclick=function(){ti=i;render()};tabs.appendChild(b)});
+function render(){
+  [].forEach.call(cls.querySelectorAll('button'),function(b,i){b.classList.toggle('on',i===k);b.setAttribute('aria-pressed',i===k)});
+  [].forEach.call(tabs.children,function(b,i){b.classList.toggle('on',i===ti)});
+  list.innerHTML=P[ti][1].map(function(it){var p=fmt(it[1][k]);
+    var msg='Здравствуйте! Хочу записаться: '+it[0]+', класс '+(k+1)+(p?' ('+p+' по прайсу)':'')+'. Машина: ';
+    return '<a class="prow" target="_blank" rel="noopener" href="'+wa(msg)+'"><span class="t">'+esc(it[0])+'</span><span class="p'+(p?'':' na')+'">'+(p||'уточните')+'</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'}).join('');
+}
+render();
+
+/* до/после */
+document.querySelectorAll('[data-cmp]').forEach(function(el){
+  var drag=false;
+  function set(x){var r=el.getBoundingClientRect();var p=Math.min(96,Math.max(4,(x-r.left)/r.width*100));el.style.setProperty('--p',p.toFixed(2)+'%')}
+  el.addEventListener('pointerdown',function(e){drag=true;set(e.clientX);el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',function(e){if(drag||e.pointerType==='mouse')set(e.clientX)});
+  el.addEventListener('pointerup',function(){drag=false});
+  el.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!drag)el.style.setProperty('--p','50%')});
+  el.tabIndex=0;el.setAttribute('role','slider');el.setAttribute('aria-label','Сравнение до и после');
+  el.addEventListener('keydown',function(e){var v=parseFloat(getComputedStyle(el).getPropertyValue('--p'))||50;if(e.key==='ArrowLeft')el.style.setProperty('--p',Math.max(4,v-5)+'%');if(e.key==='ArrowRight')el.style.setProperty('--p',Math.min(96,v+5)+'%')});
+});
+})();
+</script>
+
+</body>
+</html>
