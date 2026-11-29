@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Спец-ангар №1 — автотехцентр в Капотне: кузов, покраска, двигатель, ходовая, шиномонтаж</title>
+<meta name="description" content="Автотехцентр «Спец-ангар» в Капотне: кузовной ремонт и покраска, двигатель, ходовая, шиномонтаж и развал-схождение. Ежедневно, по записи. 4,7 в 2ГИС.">
+<link rel="preload" href="img/gate.jpg" as="image">
+<style>
+@font-face{font-family:'Russo One';src:url(fonts/RussoOne-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:'Russo One';src:url(fonts/RussoOne-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+@font-face{font-family:'Roboto Condensed';src:url(fonts/RobotoCondensed-cyrillic.woff2) format('woff2');font-weight:300 800;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:'Roboto Condensed';src:url(fonts/RobotoCondensed-latin.woff2) format('woff2');font-weight:300 800;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap}
+:root{--org:#ff5a1f;--org2:#e8471a;--ink:#111112;--beam:#0d0d0e;--steel:#1b1c1e;--line:rgba(255,255,255,.12);--paper:#efebe4;--tape:#f4c51a;--mut:#8b8d91}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:#f3f1ec;font:400 18px/1.5 'Roboto Condensed',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.dsp{font-family:'Russo One',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+.eyb{font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 26px;font-weight:700;font-size:17px;letter-spacing:.02em;border-radius:2px;transition:transform .2s,background .2s,color .2s}
+.btn:active{transform:translateY(1px)}
+.b-org{background:var(--org);color:#111}
+.b-org:hover{background:#ff7440}
+.b-ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.b-ghost:hover{background:#fff;color:#111}
+.dot{width:9px;height:9px;border-radius:50%;background:#9a9a9a;display:inline-block;flex:none}
+.on .dot,.dot.on{background:#43d17a;box-shadow:0 0 0 4px rgba(67,209,122,.18)}
+
+/* ── короб ворот = навигация ── */
+#beam{position:fixed;top:0;left:0;right:0;z-index:50;height:68px;background:var(--beam);border-bottom:3px solid #000;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#beam::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:repeating-linear-gradient(90deg,#2a2a2a 0 14px,#111 14px 16px)}
+#beam .in{height:100%;display:flex;align-items:center;gap:30px;max-width:1440px;margin:0 auto;padding:0 28px}
+.brand{display:flex;align-items:baseline;gap:9px;font-size:21px;color:#fff;white-space:nowrap}
+.brand b{color:var(--org);font-weight:400}
+.brand small{font:600 11px/1 'Roboto Condensed';letter-spacing:.2em;color:var(--mut);margin-left:4px}
+#beam nav{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+#beam nav a{color:#cfcfcf;transition:color .2s}
+#beam nav a:hover{color:var(--org)}
+.st{display:flex;align-items:center;gap:8px;font-size:14px;color:#cfcfcf;white-space:nowrap}
+.btel{font-weight:700;font-size:17px;white-space:nowrap}
+.bwa{height:42px;padding:0 18px;font-size:15px}
+#burger{display:none;margin-left:auto;width:44px;height:44px;background:none;border:0;cursor:pointer;position:relative}
+#burger i{position:absolute;left:10px;right:10px;height:2px;background:#fff;transition:transform .3s,opacity .3s}
+#burger i:nth-child(1){top:15px}#burger i:nth-child(2){top:21px}#burger i:nth-child(3){top:27px}
+.menu-open #burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-open #burger i:nth-child(2){opacity:0}
+.menu-open #burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#mpanel{position:fixed;inset:68px 0 auto 0;z-index:49;background:var(--beam);padding:18px 22px 26px;display:none;flex-direction:column;gap:4px;border-bottom:3px solid var(--org)}
+#mpanel a{font:400 26px/1.2 'Russo One';text-transform:uppercase;padding:10px 0;border-bottom:1px solid var(--line)}
+#mpanel .row{display:flex;gap:10px;margin-top:14px}
+#mpanel .row .btn{flex:1;justify-content:center}
+.menu-open #mpanel{display:flex}
+#mpanel .row a{font:700 16px/1 'Roboto Condensed';text-transform:none;padding:0 14px;border-bottom:0}
+
+/* ── hero: ворота ── */
+#hero{position:relative;height:200vh;background:#000}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.bay{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.14);filter:brightness(.42) saturate(.85);will-change:transform,filter}
+.bayshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82) 0,rgba(0,0,0,.45) 45%,rgba(0,0,0,0) 75%),linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0) 45%)}
+.baytx{position:absolute;left:0;right:0;bottom:0;padding:0 0 9vh;opacity:0;transform:translateY(40px);will-change:transform,opacity}
+.award{display:inline-flex;align-items:center;gap:12px;background:var(--tape);color:#111;padding:8px 14px 8px 10px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-1.2deg)}
+.award svg{flex:none}
+.baytx h2{font-size:clamp(40px,5.6vw,92px);line-height:1.02;margin:26px 0 22px;max-width:13.5em}
+.baytx h2 em{font-style:normal;color:var(--org)}
+.baytx p{font-size:20px;color:#d6d3cd;max-width:34em;margin-bottom:30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin-top:44px;border-top:1px solid rgba(255,255,255,.2)}
+.facts>div{padding:16px 34px 0 0;margin-right:34px;border-right:1px solid rgba(255,255,255,.14);font-size:15px;color:#bdbab4}
+.facts>div:last-child{border:0}
+.facts b{display:block;font:400 26px/1.2 'Russo One';color:#fff;margin-bottom:2px}
+.facts .st{font-size:15px;color:#bdbab4}
+
+.gate{position:absolute;left:0;right:0;top:0;height:100%;background:#c8401b url(img/gate.jpg) center/cover;will-change:transform;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.gate::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.05) 26%,rgba(0,0,0,0) 60%,rgba(0,0,0,.28) 100%),linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,0) 18%,rgba(0,0,0,0) 82%,rgba(0,0,0,.3))}
+.rail{position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(#5a5a5a,#232323 40%,#0b0b0b);border-top:2px solid #777}
+.rail i{position:absolute;left:50%;top:-34px;width:120px;height:20px;margin-left:-60px;border:5px solid #222;border-bottom:0;border-radius:10px 10px 0 0}
+.spill{position:absolute;left:0;right:0;top:100%;height:160px;background:linear-gradient(180deg,rgba(255,214,160,.38),rgba(255,214,160,0));pointer-events:none}
+.gtx{position:absolute;left:0;right:0;bottom:15vh}
+.gtag{display:inline-block;background:#111;color:#fff;font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;padding:9px 14px}
+.gate h1{font-size:clamp(68px,12.4vw,214px);line-height:.98;color:#1a0f0a;mix-blend-mode:multiply;margin:22px 0 18px;letter-spacing:-.005em}
+.gate h1 span{display:block}
+.gsub{display:inline-block;background:rgba(17,17,17,.86);color:#f1eee8;font-size:20px;padding:12px 16px;max-width:32em}
+.hint{position:absolute;right:40px;bottom:calc(15vh + 6px);display:flex;align-items:center;gap:12px;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#1a0f0a}
+.hint svg{animation:nud 1.8s ease-in-out infinite}
+@keyframes nud{50%{transform:translateY(6px)}}
+
+/* ── почему возвращаются ── */
+#why{position:relative;background:#a83512 url(img/wall.jpg) center/cover;padding:110px 0 150px}
+#why::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 30%,rgba(0,0,0,.25) 80%,rgba(0,0,0,.6))}
+#why .wrap{position:relative}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--beam);border:3px solid #000}
+.stats>div{padding:30px 28px 28px;border-right:1px solid #2a2a2a}
+.stats>div:last-child{border:0}
+.stats b{display:block;font:400 54px/1.05 'Russo One';color:#fff}
+.stats b sup{font-size:24px;color:var(--org);vertical-align:top;margin-left:4px}
+.stats span{font-size:16px;color:#a9a7a2}
+.why-h{font-size:clamp(40px,5vw,78px);line-height:1.04;margin:84px 0 44px;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.3);max-width:12em}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.plate{position:relative;background:#121213;padding:40px 40px 36px;box-shadow:0 18px 40px rgba(0,0,0,.4);border:1px solid #000}
+.plate::before,.plate::after{content:"";position:absolute;top:14px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9a9a9a,#3a3a3a 60%,#1a1a1a)}
+.plate::before{left:14px}.plate::after{right:14px}
+.plate .n{font:400 15px/1 'Russo One';color:var(--org);letter-spacing:.1em}
+.plate h3{font:400 clamp(26px,2.4vw,36px)/1.1 'Russo One';text-transform:uppercase;margin:14px 0 18px}
+.plate q{display:block;font-size:19px;line-height:1.5;color:#c9c6c0;quotes:"«" "»"}
+.plate small{display:block;margin-top:14px;font-size:14px;color:#77767a}
+.plate:nth-child(2){transform:translateY(60px)}
+.plate:nth-child(4){transform:translateY(60px)}
+
+/* ── боксы ── */
+#bays{background:var(--paper);color:#151515;padding:160px 0 120px}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:end;margin-bottom:64px}
+.sh h2{font-size:clamp(44px,5.6vw,96px);line-height:1}
+.sh p{font-size:19px;color:#55534f}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid #151515}
+.bx{position:relative;border-right:1px solid #cfc9bf;border-bottom:1px solid #cfc9bf;padding:0 0 30px;display:flex;flex-direction:column;background:var(--paper);transition:background .3s}
+.bx:nth-child(3n){border-right:0}
+.bx .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#222}
+.bx .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .8s}
+.bx:hover .ph img{filter:none;transform:scale(1.04)}
+.bx .num{position:absolute;left:18px;bottom:12px;font:400 84px/1.1 'Russo One';color:#fff;mix-blend-mode:difference;opacity:.92;pointer-events:none}
+.bx .plain{aspect-ratio:4/3;background:#151515;position:relative;display:flex;align-items:flex-end;padding:0 0 6px 18px;overflow:hidden}
+.bx .plain .num{position:static;color:var(--org);mix-blend-mode:normal}
+.bx .plain::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,0) 2px 22px)}
+.bx.alt .plain{background:var(--org)}
+.bx.alt .plain .num{color:#151515}
+.bx.alt .plain::before{background:repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 3px,rgba(0,0,0,0) 3px 26px)}
+.bx h3{font:400 27px/1.1 'Russo One';text-transform:uppercase;margin:26px 26px 16px}
+.bx ul{list-style:none;margin:0 26px;flex:1}
+.bx li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #c4bdb2;font-size:17px}
+.bx li span:last-child{font-weight:700;white-space:nowrap}
+.bx .q{margin:18px 26px 0;font-size:15px;color:#6b6862;font-style:italic}
+.bx .go{margin:20px 26px 0;align-self:flex-start;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--org);padding-bottom:3px}
+.bx .go:hover{color:var(--org2)}
+.more{margin-top:34px;font-size:17px;color:#55534f}
+.more b{color:#151515}
+
+/* ── прайс ── */
+#price{background:var(--steel);padding:120px 0 120px;position:relative}
+#price .sh p{color:#a9a7a2}
+.pbox{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;border:1px solid #303236;background:#141516}
+.cats{border-right:1px solid #303236;padding:14px 0;max-height:720px;overflow:auto}
+.cats button{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:#bdbab4;font:500 16px/1.3 'Roboto Condensed';text-align:left;padding:11px 22px;cursor:pointer;border-left:3px solid transparent;transition:background .2s,color .2s}
+.cats button i{font-style:normal;color:#6c6d72;font-size:14px}
+.cats button:hover{background:#1c1d1f;color:#fff}
+.cats button.on{color:#fff;border-left-color:var(--org);background:#1f2022}
+.cats button.on i{color:var(--org)}
+.pmain{display:flex;flex-direction:column;min-width:0}
+.ptop{display:flex;gap:16px;align-items:center;padding:18px 22px;border-bottom:1px solid #303236;flex-wrap:wrap}
+.srch{flex:1;min-width:240px;position:relative}
+.srch input{width:100%;height:52px;background:#0d0d0e;border:1px solid #34363a;color:#fff;font:400 18px 'Roboto Condensed';padding:0 18px 0 48px;border-radius:2px;outline:none;transition:border-color .2s}
+.srch input:focus{border-color:var(--org)}
+.srch svg{position:absolute;left:16px;top:16px}
+.rsw{display:none;gap:0;border:1px solid #34363a}
+.rsw.show{display:flex}
+.rsw button{background:none;border:0;color:#bdbab4;font:400 16px 'Russo One';height:50px;width:56px;cursor:pointer;border-right:1px solid #34363a;transition:background .2s,color .2s}
+.rsw button:last-child{border:0}
+.rsw button.on{background:var(--org);color:#111}
+.plist{padding:6px 0 10px;max-height:640px;overflow:auto;min-height:420px}
+.ph2{font:400 14px/1 'Russo One';letter-spacing:.12em;color:var(--org);text-transform:uppercase;padding:22px 22px 8px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;gap:16px;align-items:baseline;padding:12px 22px;border-bottom:1px solid #222326;transition:background .15s}
+.prow:hover{background:#1d1e20}
+.prow .t{font-size:18px;color:#e9e6e0}
+.prow .t mark{background:var(--tape);color:#111;padding:0 2px}
+.prow .p{font-weight:700;font-size:18px;white-space:nowrap}
+.prow .w{color:#6c6d72;transition:color .2s,transform .2s;justify-self:end}
+.prow:hover .w{color:var(--org);transform:translateX(3px)}
+.pempty{padding:60px 22px;color:#8b8d91;font-size:18px}
+.pnote{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:22px;font-size:15px;color:#8b8d91}
+
+/* ── журнал заездов ── */
+#log{background:var(--paper);color:#151515;padding:120px 0 110px}
+.lg{border-top:3px solid #151515}
+.lr{display:grid;grid-template-columns:150px 220px minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:baseline;padding:24px 0;border-bottom:1px solid #cfc9bf}
+.lr .d{font:400 17px/1.2 'Russo One';color:#8a857c}
+.lr .car{justify-self:start;font-weight:700;font-size:16px;letter-spacing:.04em;text-transform:uppercase;background:#e6dcc2;padding:5px 10px;transform:rotate(-1deg);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.lr .car.no{background:none;color:#a39e95;transform:none;padding-left:0}
+.lr .job{font:400 clamp(20px,1.9vw,28px)/1.15 'Russo One';text-transform:uppercase}
+.lr q{font-size:18px;color:#4c4a46;quotes:"«" "»"}
+.lnote{margin-top:24px;font-size:15px;color:#7b776f}
+
+/* ── зона ожидания ── */
+#wait{background:var(--ink);padding:120px 0 110px}
+.wg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:70px;align-items:center}
+.wph{position:relative;height:580px}
+.wph img{position:absolute;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.wph .a{left:0;top:0;width:72%;height:78%}
+.wph .b{right:0;bottom:0;width:46%;height:56%;border:8px solid var(--ink)}
+.wtx h2{font-size:clamp(40px,4.6vw,74px);line-height:1.02;margin:18px 0 30px}
+.wtx h2 em{font-style:normal;color:var(--org)}
+.wl{list-style:none;border-top:1px solid var(--line)}
+.wl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:18px 0;border-bottom:1px solid var(--line);font-size:19px}
+.wl li i{font:400 15px/1.6 'Russo One';font-style:normal;color:var(--org)}
+.wl small{display:block;color:#8b8d91;font-size:15px;margin-top:3px}
+
+/* ── запись ── */
+#go{position:relative;min-height:0;padding:140px 0 100px;overflow:hidden}
+#go .bg{position:absolute;left:0;right:0;top:-10%;height:120%;width:100%;object-fit:cover;object-position:50% 70%;filter:brightness(.38);will-change:transform}
+#go::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.35) 60%,rgba(0,0,0,.1))}
+#go .wrap{position:relative;z-index:2}
+#go h2{font-size:clamp(52px,7.4vw,128px);line-height:.98;margin:20px 0 30px}
+#go h2 b{color:var(--org);font-weight:400}
+.tels{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:6px 40px;margin-bottom:30px}
+.tels a{font:400 clamp(24px,2.4vw,34px)/1.3 'Russo One';transition:color .2s}
+.tels a:hover{color:var(--org)}
+.tels small{display:block;font:500 13px/1 'Roboto Condensed';letter-spacing:.12em;text-transform:uppercase;color:#8b8d91;margin-top:2px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:64px;border-top:1px solid rgba(255,255,255,.25);max-width:1100px}
+.info>div{padding:22px 30px 0 0}
+.info h4{font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8b8d91;margin-bottom:10px}
+.info p{font-size:18px;line-height:1.5}
+.info a.u{border-bottom:1px solid rgba(255,255,255,.35)}
+.info a.u:hover{color:var(--org);border-color:var(--org)}
+footer{background:#000;color:#8b8d91;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.plate.rv.in:nth-child(2),.plate.rv.in:nth-child(4){transform:translateY(60px)}
+
+@media (max-width:1180px){
+  #beam nav{display:none}
+  .btel{display:none}
+}
+@media (max-width:860px){
+  body{font-size:17px}
+  .wrap{padding:0 20px}
+  #beam{height:60px}
+  #beam .in{padding:0 8px 0 18px;gap:12px}
+  .brand{font-size:18px}.brand small{display:none}
+  #beam .st span,.bwa{display:none}
+  #burger{display:block}
+  #mpanel{inset:60px 0 auto 0}
+  #hero{height:190vh}
+  .bay{object-position:68% 50%}
+  .bayshade{background:linear-gradient(0deg,rgba(0,0,0,.92) 0,rgba(0,0,0,.75) 45%,rgba(0,0,0,.15) 75%)}
+  .baytx{padding-bottom:5vh}
+  .baytx h2{margin:18px 0 14px}
+  .baytx p{font-size:17px;margin-bottom:22px}
+  .cta .btn{flex:1;justify-content:center;padding:0 14px}
+  .dk{display:none}
+  .facts{margin-top:26px}
+  .facts>div{padding:12px 16px 0 0;margin-right:16px}
+  .facts b{font-size:20px}
+  .facts>div:nth-child(3){display:none}
+  .gtx{bottom:17vh}
+  .gate h1{font-size:clamp(54px,17vw,110px)}
+  .gsub{font-size:17px}
+  .hint{left:20px;right:auto;bottom:calc(17vh - 52px)}
+  #why{padding:100px 0 110px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats>div{padding:20px 18px;border-bottom:1px solid #2a2a2a}
+  .stats>div:nth-child(2){border-right:0}
+  .stats b{font-size:38px}
+  .why-h{margin:70px 0 34px}
+  .plates{grid-template-columns:minmax(0,1fr);gap:18px}
+  .plate{padding:34px 24px 28px}
+  .plate:nth-child(2),.plate:nth-child(4),.plate.rv.in:nth-child(2),.plate.rv.in:nth-child(4){transform:none}
+  #bays{padding:110px 0 100px}
+  .sh{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:40px}
+  .bgrid{grid-template-columns:minmax(0,1fr)}
+  .bx{border-right:0}
+  .bx h3{margin:22px 0 12px}.bx ul,.bx .q,.bx .go{margin-left:0;margin-right:0}
+  #price{padding:100px 0}
+  .pbox{grid-template-columns:minmax(0,1fr)}
+  .cats{display:flex;overflow-x:auto;max-height:none;border-right:0;border-bottom:1px solid #303236;padding:0;scrollbar-width:none}
+  .cats button{flex:none;width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:14px 14px;gap:8px}
+  .cats button.on{border-bottom-color:var(--org)}
+  .ptop{padding:14px}
+  .rsw{width:100%}.rsw button{flex:1;width:auto}
+  .plist{max-height:560px;min-height:300px}
+  .prow{padding:12px 14px;gap:10px;grid-template-columns:minmax(0,1fr) auto 22px}
+  .prow .t,.prow .p{font-size:16px}
+  .ph2{padding:18px 14px 6px}
+  #log{padding:100px 0}
+  .lr{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:20px 0}
+  .lr .d{grid-column:1}.lr .car{grid-column:2;grid-row:1;justify-self:end}
+  .lr .job,.lr q{grid-column:1/-1}
+  #wait{padding:100px 0}
+  .wg{grid-template-columns:minmax(0,1fr);gap:46px}
+  .wph{height:420px}
+  #go{padding:120px 0 90px;min-height:0}
+  .tels{grid-template-columns:minmax(0,1fr)}
+  .info{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .hint svg{animation:none}
+  .bx .ph img{transition:none}
+}
+</style>
+</head>
+<body>
+<header id="beam">
+  <div class="in">
+    <a href="#top" class="brand dsp">Спец-ангар <b>№1</b><small>Автотехцентр · Капотня</small></a>
+    <nav><a href="#bays">Боксы</a><a href="#price">Прайс</a><a href="#log">Журнал</a><a href="#go">Контакты</a></nav>
+    <div class="st" data-st><i class="dot"></i><span data-st-t>…</span></div>
+    <a class="btel" href="tel:+79257723542">+7 925 772-35-42</a>
+    <a class="btn b-org bwa" data-wa href="#">Записаться</a>
+    <button id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<div id="mpanel">
+  <a href="#bays">Боксы</a><a href="#price">Прайс</a><a href="#log">Журнал заездов</a><a href="#go">Контакты</a>
+  <div class="row"><a class="btn b-org" data-wa href="#">WhatsApp</a><a class="btn b-ghost" href="tel:+79257723542">Позвонить</a></div>
+</div>
+
+<main>
+<section id="hero">
+  <div class="pin" id="top">
+    <img class="bay" id="bay" src="img/bay.jpg" alt="Бокс автосервиса: машины на подъёмниках">
+    <div class="bayshade"></div>
+    <div class="baytx" id="baytx">
+      <div class="wrap">
+        <span class="award"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>Лучший автосервис 2025 · премия 2ГИС</span>
+        <h2 class="dsp">Объясним, что сломалось. <em>Лишнего не навяжем.</em></h2>
+        <p>Кузов и покраска, двигатель, ходовая, шиномонтаж и развал-схождение — в одном ангаре в Капотне. Работаем каждый день, по записи.</p>
+        <div class="cta"><a class="btn b-org" data-wa href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="#111"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg><span class="dk">Записаться в&nbsp;</span>WhatsApp</a><a class="btn b-ghost" href="tel:+79257723542">Позвонить</a></div>
+        <div class="facts">
+          <div><b>4,7 ★</b>72 оценки в 2ГИС</div>
+          <div><b data-st-b>…</b><span data-st-s></span></div>
+          <div><b>207</b>работ в прайсе</div>
+        </div>
+      </div>
+    </div>
+    <div class="gate" id="gate">
+      <div class="gtx">
+        <div class="wrap">
+          <span class="gtag">Автотехцентр · Капотня</span>
+          <h1 class="dsp"><span>Спец-</span><span>ангар №1</span></h1>
+          <span class="gsub">Кузов, покраска, двигатель, ходовая, шины — ежедневно, по записи</span>
+        </div>
+      </div>
+      <div class="hint" aria-hidden="true">Листайте — ворота поднимутся<svg width="16" height="22" viewBox="0 0 16 22" fill="none" stroke="#1a0f0a" stroke-width="2.4"><path d="M8 1v19M1 13l7 7 7-7"/></svg></div>
+      <div class="rail"><i></i></div>
+      <div class="spill"></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="stats rv">
+      <div><b>4,7<sup>★</sup></b><span>72 оценки в 2ГИС</span></div>
+      <div><b>2025</b><span>«Лучший автосервис» — премия 2ГИС</span></div>
+      <div><b>7/7</b><span>Пн–Сб 10–20, Вс 11–19</span></div>
+      <div><b>207</b><span>работ в открытом прайсе</span></div>
+    </div>
+    <h2 class="why-h dsp rv">Почему к нам возвращаются</h2>
+    <div class="plates">
+      <div class="plate rv"><span class="n">01</span><h3>Не навязываем лишнего</h3><q>Обслуживаю два автомобиля семьи только здесь — всегда предупреждают заранее о необходимых работах, никогда ничего лишнего не навязывают.</q><small>Отзыв в 2ГИС</small></div>
+      <div class="plate rv"><span class="n">02</span><h3>Объясняем спокойно</h3><q>Мастер посмотрел ошибки, сказал, что дело в датчике кислорода. Заменили за полчаса… Приятно, что не нагнетают, а объясняют спокойно, что и как.</q><small>Отзыв в 2ГИС</small></div>
+      <div class="plate rv"><span class="n">03</span><h3>Ищем причину, а не меняем всё</h3><q>В другом сервисе рекомендовали заменить рулевую рейку, здесь же затянули болты растяжек кузова — и стук ушёл!</q><small>Отзыв в 2ГИС</small></div>
+      <div class="plate rv"><span class="n">04</span><h3>Даём гарантию</h3><q>Быстро делают, дают гарантию на работу, не первый раз приезжаю — каждый раз доволен!</q><small>Отзыв в 2ГИС</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="bays">
+  <div class="wrap">
+    <div class="sh rv"><h2 class="dsp">Шесть боксов&nbsp;— один ангар</h2><p>Основные направления и цены из прайса. Наведите на бокс — фото оживёт, нажмите «Записаться» — откроется WhatsApp с нужной работой.</p></div>
+    <div class="bgrid">
+      <div class="bx rv"><div class="ph"><img src="img/paint.jpg" alt="Машина в покрасочной камере, подготовленная к покраске" loading="lazy"><span class="num">01</span></div>
+        <h3>Кузов и покраска</h3>
+        <ul><li><span>Ремонт детали, до 20% повреждения</span><span>от 1 200 ₽</span></li><li><span>Покраска крыла, металлик</span><span>от 5 800 ₽</span></li><li><span>Ремонт порогов</span><span>от 2 500 ₽</span></li></ul>
+        <p class="q">«Крыло как новое, даже разницы в цвете не видно»</p><a class="go" href="#" data-s="кузовной ремонт и покраска">Записаться →</a></div>
+      <div class="bx rv"><div class="ph"><img src="img/lift.jpg" alt="Автомобиль на подъёмнике с открытым капотом" loading="lazy"><span class="num">02</span></div>
+        <h3>Двигатель</h3>
+        <ul><li><span>Компьютерная диагностика</span><span>от 600 ₽</span></li><li><span>Замена ремня ГРМ</span><span>от 1 600 ₽</span></li><li><span>Масло с фильтром</span><span>от 450 ₽</span></li></ul>
+        <p class="q">«Два года езжу только к ним на диагностику — всегда находят проблему с первого раза»</p><a class="go" href="#" data-s="ремонт двигателя / диагностика">Записаться →</a></div>
+      <div class="bx rv"><div class="ph"><img src="img/audi.jpg" alt="Автомобиль в боксе сервиса" loading="lazy" style="object-position:50% 62%"><span class="num">03</span></div>
+        <h3>Ходовая и рулевое</h3>
+        <ul><li><span>Диагностика ходовой</span><span>от 400 ₽</span></li><li><span>Сайлентблок, 1 шт</span><span>от 500 ₽</span></li><li><span>Замена рулевой рейки</span><span>от 3 500 ₽</span></li></ul>
+        <p class="q">«После ремонта ходовой машина едет как новая — никаких стуков»</p><a class="go" href="#" data-s="ремонт ходовой">Записаться →</a></div>
+      <div class="bx rv"><div class="ph"><img src="img/tire.jpg" alt="Шиномонтаж: колесо снимают с машины" loading="lazy"><span class="num">04</span></div>
+        <h3>Шины и развал</h3>
+        <ul><li><span>Монтаж R13–R18</span><span>от 70 ₽</span></li><li><span>Схождение, 1 ось</span><span>от 1 400 ₽</span></li><li><span>Ремонт прокола, грибок</span><span>от 420 ₽</span></li></ul>
+        <p class="q">«После сход-развала машина едет идеально прямо»</p><a class="go" href="#" data-s="шиномонтаж / развал-схождение">Записаться →</a></div>
+      <div class="bx rv"><div class="plain"><span class="num">05</span></div>
+        <h3>Кондиционер и охлаждение</h3>
+        <ul><li><span>Заправка кондиционера до 900 г</span><span>от 1 600 ₽</span></li><li><span>Замена антифриза</span><span>от 650 ₽</span></li><li><span>Замена радиатора</span><span>от 900 ₽</span></li></ul>
+        <p class="q">Отопитель, помпа, термостат — тоже здесь</p><a class="go" href="#" data-s="кондиционер / система охлаждения">Записаться →</a></div>
+      <div class="bx alt rv"><div class="plain"><span class="num">06</span></div>
+        <h3>Электрика и оборудование</h3>
+        <ul><li><span>Диагностика электрики, 1 час</span><span>от 420 ₽</span></li><li><span>Замена стартера</span><span>от 600 ₽</span></li><li><span>Установка сигнализации</span><span>от 2 000 ₽</span></li></ul>
+        <p class="q">«Провели под обшивкой, выглядит как заводская установка»</p><a class="go" href="#" data-s="электрика / установка оборудования">Записаться →</a></div>
+    </div>
+    <p class="more rv">Ещё в ангаре: <b>ремонт АКПП и МКПП, дизельных и бензиновых двигателей, стартеров и генераторов, рулевых реек, хранение шин.</b></p>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sh rv"><h2 class="dsp">Весь прайс&nbsp;— открыто</h2><p>Найдите работу по слову или выберите раздел. Нажмите на строку — откроется WhatsApp с этой работой, останется дописать марку машины.</p></div>
+    <div class="pbox rv">
+      <div class="cats" id="cats"></div>
+      <div class="pmain">
+        <div class="ptop">
+          <label class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b8d91" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Например: сайлентблок, ГРМ, бампер" autocomplete="off" aria-label="Поиск по прайсу"></label>
+          <div class="rsw" id="rsw" role="group" aria-label="Радиус колеса"></div>
+        </div>
+        <div class="plist" id="plist"></div>
+      </div>
+    </div>
+    <div class="pnote"><span>Цены из 2ГИС, обновлены 23.03.2026. Не публичная оферта — точную стоимость назовёт мастер после осмотра.</span><span>Оплата: карта, наличные, QR-код</span></div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <div class="sh rv"><h2 class="dsp">Журнал заездов</h2><p>Что делали и что сказали клиенты — по отзывам в 2ГИС.</p></div>
+    <div class="lg">
+      <div class="lr rv"><span class="d">18.02.2026</span><span class="car no">—</span><span class="job">Сход-развал</span><q>Машина едет идеально прямо</q></div>
+      <div class="lr rv"><span class="d">16.02.2026</span><span class="car">BMW X1</span><span class="job">Обслуживание</span><q>Всё выполнили аккуратно и быстро</q></div>
+      <div class="lr rv"><span class="d">09.11.2025</span><span class="car">Hyundai Solaris</span><span class="job">Приводной ремень</span><q>Весь ремонт был выполнен в течение часа</q></div>
+      <div class="lr rv"><span class="d">14.10.2025</span><span class="car">Duster</span><span class="job">Гофра выхлопной трубы</span><q>Заменили быстро, претензий нет</q></div>
+      <div class="lr rv"><span class="d">22.09.2025</span><span class="car no">—</span><span class="job">DSG и сцепление</span><q>Всё сделали аккуратно и быстро</q></div>
+      <div class="lr rv"><span class="d">04.08.2025</span><span class="car no">—</span><span class="job">Кузовной ремонт крыла</span><q>Даже разницы в цвете не видно</q></div>
+      <div class="lr rv"><span class="d">23.07.2025</span><span class="car no">—</span><span class="job">Датчик кислорода</span><q>Заменили за полчаса, лампочка погасла</q></div>
+      <div class="lr rv"><span class="d">16.07.2025</span><span class="car no">—</span><span class="job">Скрытая проводка регистратора</span><q>Выглядит, как заводская установка</q></div>
+      <div class="lr rv"><span class="d">01.04.2025</span><span class="car no">на эвакуаторе</span><span class="job">Стартер</span><q>Оперативно определили поломку… быстро всё поменяли</q></div>
+      <div class="lr rv"><span class="d">06.2024</span><span class="car">Kia Sorento</span><span class="job">Ступичные подшипники</span><q>Все сделали хорошо</q></div>
+    </div>
+    <p class="lnote rv">Марки и работы — со слов клиентов в отзывах.</p>
+  </div>
+</section>
+
+<section id="wait">
+  <div class="wrap wg">
+    <div class="wph rv"><img class="a" src="img/lounge.jpg" alt="Зона ожидания: стойка приёмки и оранжевый диван" loading="lazy"><img class="b" src="img/coffee.jpg" alt="Кофейный автомат в зоне ожидания" loading="lazy"></div>
+    <div class="wtx rv">
+      <span class="eyb" style="color:var(--org)">Пока чиним</span>
+      <h2 class="dsp">Подождите <em>в тепле</em></h2>
+      <ul class="wl">
+        <li><i>01</i><div>Кафе и Wi-Fi для клиентов<small>по данным 2ГИС</small></div></li>
+        <li><i>02</i><div>«В помещении тепло и чисто»<small>из отзыва</small></div></li>
+        <li><i>03</i><div>«Очереди на ТО не было, так как я приехал по записи»<small>из отзыва</small></div></li>
+        <li><i>04</i><div>Позвоним, если место освободится раньше<small>«Понравилось, что позвонили мне, когда освободилось место пораньше» — из отзыва</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="go">
+  <img class="bg" id="gobg" src="img/exit.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <span class="eyb" style="color:var(--org)">Запись</span>
+    <h2 class="dsp">Заезжайте<br>в <b>ангар</b></h2>
+    <div class="tels">
+      <a href="tel:+79257723542">+7 925 772-35-42<small>мобильный</small></a>
+      <a href="tel:+74957723542">+7 495 772-35-42<small>городской</small></a>
+      <a href="tel:+79265348197">+7 926 534-81-97<small>и WhatsApp</small></a>
+      <a href="tel:+79055485488">+7 905 548-54-88<small>мобильный</small></a>
+    </div>
+    <div class="cta"><a class="btn b-org" data-wa href="#"><span class="dk">Записаться в&nbsp;</span>WhatsApp</a><a class="btn b-ghost" href="viber://chat?number=%2B79267950064">Viber</a></div>
+    <div class="info">
+      <div><h4>Адрес</h4><p>Москва, квартал 2-й Капотня, 6 ст1, 1 этаж<br>рядом со сквером Героев-Нефтяников</p></div>
+      <div><h4>Часы</h4><p>Пн–Сб 10:00–20:00<br>Вс 11:00–19:00, по записи<br><span class="st" data-st style="margin-top:6px"><i class="dot"></i><span data-st-f>…</span></span></p></div>
+      <div><h4>На карте</h4><p><a class="u" href="https://2gis.ru/moscow/firm/4504127908666636" target="_blank" rel="noopener">2ГИС</a> · <a class="u" href="https://yandex.ru/maps/?pt=37.793962,55.638273&amp;z=17&amp;l=map" target="_blank" rel="noopener">Яндекс Карты</a><br>Оплата: карта, наличные, QR</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Демо-концепт по открытым данным компании, не официальный сайт. Часть фото — Unsplash.</span><span>Сделал Михаил Глазунов</span></div></footer>
+<script>
+(function(){
+var WA='https://wa.me/79265348197';
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function wa(t){return WA+'?text='+encodeURIComponent(t)}
+document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa('Здравствуйте! Хочу записаться в Спец-ангар. Машина: ')});
+document.querySelectorAll('.bx .go').forEach(function(a){a.href=wa('Здравствуйте! Хочу записаться: '+a.dataset.s+'. Машина: ')});
+
+/* меню */
+var burger=document.getElementById('burger');
+burger.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#mpanel a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')})});
+
+/* открыто/закрыто по МСК: Пн–Сб 10–20, Вс 11–19 */
+var HRS=[[660,1140],[600,1200],[600,1200],[600,1200],[600,1200],[600,1200],[600,1200]];
+function msk(){var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m:(+o.hour%24)*60+(+o.minute)}}
+function hm(m){return Math.floor(m/60)+':'+('0'+m%60).slice(-2)}
+function status(){
+  var t=msk(),h=HRS[t.d],open=t.m>=h[0]&&t.m<h[1],next;
+  if(!open){if(t.m<h[0])next='откроемся сегодня в '+hm(h[0]);else next='откроемся завтра в '+hm(HRS[(t.d+1)%7][0])}
+  document.querySelectorAll('[data-st]').forEach(function(e){e.classList.toggle('on',open)});
+  document.querySelectorAll('[data-st-t]').forEach(function(e){e.textContent=open?'Открыто до '+hm(h[1]):'Закрыто'});
+  document.querySelectorAll('[data-st-b]').forEach(function(e){e.textContent=open?'Открыто':'Закрыто'});
+  document.querySelectorAll('[data-st-s]').forEach(function(e){e.textContent=open?'до '+hm(h[1])+', по записи':next});
+  document.querySelectorAll('[data-st-f]').forEach(function(e){e.textContent=open?'Сейчас открыто':'Сейчас закрыто — '+next});
+}
+status();setInterval(status,60000);
+
+/* ворота: поднимаются от скролла */
+var hero=document.getElementById('hero'),gate=document.getElementById('gate'),bay=document.getElementById('bay'),btx=document.getElementById('baytx');
+var cur=-1,target=0,intro=RM?0:0;
+function prog(){var r=hero.getBoundingClientRect(),tot=r.height-window.innerHeight;return Math.min(1,Math.max(0,-r.top/tot))}
+function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+function draw(p){
+  var g=RM?(p>.15?1:.1):Math.min(1,.1+.9*ease(Math.min(1,p/.62)));   // 10% приоткрыты сразу
+  gate.style.transform='translate3d(0,'+(-g*101).toFixed(2)+'%,0)';
+  var s=1.14-.14*g;bay.style.transform='scale('+s.toFixed(4)+')';
+  bay.style.filter='brightness('+(.42+.4*g).toFixed(3)+') saturate(.85)';
+  var t=Math.min(1,Math.max(0,(g-.55)/.4));
+  btx.style.opacity=t.toFixed(3);btx.style.transform='translate3d(0,'+((1-t)*40).toFixed(1)+'px,0)';
+  btx.style.pointerEvents=t>.5?'auto':'none';
+}
+function loop(){var p=prog();cur+=(p-cur)*(cur<0?1:.14);if(Math.abs(p-cur)<.0005)cur=p;draw(cur);if(Math.abs(p-cur)>.0005)requestAnimationFrame(loop);else running=false}
+var running=false;function kick(){if(!running){running=true;requestAnimationFrame(loop)}}
+cur=-1;kick();
+
+/* reveal */
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+
+/* прайс из 2ГИС (обновлён 23.03.2026) */
+var R=['R13','R14','R15','R16','R17','R18'];
+function rad(name,vals){return vals.map(function(v,i){return[name+' '+R[i],v,R[i]]})}
+var P=[
+['Кузовные работы',[].concat(
+ [1,2,3,4].reduce(function(a,n){var d=['1–20%','20–30%','30–50%','99%'][n-1],v=[[1200,1500,1600,2100],[1700,2100,2400,3400],[2400,4200,4600,5600],[4000,4500,6000,8000]][n-1];return a.concat(['1 класс','2 класс','3 класс','джипы'].map(function(k,j){return['Ремонт детали №'+n+', '+k+', '+d+' повреждения',v[j]]}))},[]),
+ [1,2].reduce(function(a,n){var d=['1–20%','20–40%'][n-1],v=[[1200,1400,1600,2200],[2500,2800,2800,3200]][n-1];return a.concat(['1 класс','2 класс','3 класс','джипы'].map(function(k,j){return['Ремонт бампера №'+n+', '+k+', '+d+' повреждения',v[j]]}))},[]))],
+['Малярные работы',[['Крыло, акрил',6200],['Дверь, акрил',6200],['Капот, акрил',6200],['Капот новый, акрил',6200],['Крышка багажника, акрил',6200],['Бампер, акрил',6200],['Крыша, акрил',6200],['Крыло, металлик',5800],['Дверь, металлик',5800],['Капот, металлик',6800],['Капот новый, металлик',7200],['Крышка багажника, металлик',5800],['Бампер, металлик',5800],['Крыша, металлик',8700]]],
+['Пороги',[['Ремонт порогов',2500],['Замена порогов',9600],['Окраска порога',4200],['Окраска порога Raptor',5500]]],
+['Ремонт двигателя',[['Компьютерная диагностика двигателя',600],['Компрессия, замер',600],['Диагностика зажигания с регулировкой',650],['Масло, замена с масляным фильтром',450],['Масло, замена с промывкой',500],['Замена ремня ГРМ',1600],['Головка блока цилиндров, ремонт без с/у',3500],['Головка блока цилиндров в сборе, замена',4500],['Прокладка ГБЦ',4500],['Двигатель, ремонт со с/у',15000],['Двигатель, с/у',6000],['Бензонасос, замена',550],['Бензонасос (инжектор), замена со снятием бензобака',2500],['Насос бензиновый карбюраторный, замена',400],['Замена контактной группы зажигания',350],['Замена подушки двигателя, 1 шт',350],['Замена привода масляного насоса',1800],['Замена прокладки клапанной крышки',420],['Замена форсунок, 1 шт',400],['Карбюратор, замена',800],['Карбюратор, полный ремонт со снятием',2500],['Катушка зажигания, замена',550],['Клапаны, регулировка зазора',1100],['Колпачки маслосъёмные, замена',4500],['Коммутатор, замена',100],['Контроллер системы впрыска, замена',800],['Лямбда-зонд, замена',1200],['Модуль зажигания, замена',450],['Насос масляный, замена',1800],['Провода высоковольтные, замена',400],['Распределитель зажигания, замена',600],['Сальник коленвала задний, замена',2800],['Сальник коленвала передний, замена',1800],['Сальник распредвала',650],['Свеча зажигания, замена 1 шт',100],['Поддон картера, с/у',1500],['Защита двигателя, снять/поставить',150],['Топливный бак, замена',2000],['Фильтр воздушный, замена',150],['Фильтр тонкой очистки инжектора, замена',250]]],
+['Подвеска передняя',[['Ходовая часть, диагностика',400],['Амортизатор передний, замена',1200],['Маятниковый рычаг, замена 1 шт',800],['Замена рулевой рейки',3500],['Замена шланга гидроусилителя с прокачкой',800],['Наконечник рулевой',450],['Подшипник ступицы передней, 1 сторона',1200],['Рычаг передней подвески, с/у 1 шт',550],['Сайлентблок, перепрессовка 1 шт',500],['ШРУС наружный, замена',1200],['ШРУС внутренний, замена',1200],['Привод переднего колеса в сборе, с/у',800],['Трапеция в сборе, замена',1100],['Ступица передняя в сборе, замена',1200],['Шаровая опора, замена 1 шт',450],['Пружины передней подвески, замена',1200],['Замена рулевой тяги, 1 шт',600]]],
+['Подвеска задняя',[['Подшипник задней ступицы, замена 1 шт',800],['Задний рычаг, с/у 1 шт',1200],['Замена задней стойки стабилизатора, 1 шт',450],['Замена заднего амортизатора',800],['Замена задней пружины, 1 шт',800]]],
+['Кондиционер',[['Заправка кондиционера до 900 г',1600],['Заправка кондиционера больше 900 г',2200],['Компрессор, с/у',1350],['Вентиль терморегулирующий, с/у',650],['Аргонная сварка, 1 место',500],['Замена уплотнительного кольца, 1 место',300],['Опрессовка шланга, 1 место',800],['Трубка кондиционера, с/у',1000]]],
+['Система охлаждения',[['Жидкость охлаждающая, замена',650],['Жидкость охлаждающая, замена с промывкой',700],['Насос водяной, замена',2400],['Замена радиатора охлаждения',900],['Термостат, замена',650],['Электровентилятор системы охлаждения',650],['Ремень привода генератора, замена',600],['Патрубок системы охлаждения, замена',150]]],
+['Отопитель',[['Кран отопителя, замена',800],['Радиатор отопителя',1500],['Замена салонного фильтра',450]]],
+['Электрика',[['Электрооборудование, диагностика 1 час',420],['Блок монтажный, замена',600],['Генератор, ремонт (снятый)',1500],['Генератор, с/у',800],['Замена замка зажигания',800],['Замена лампы фары',150],['Стартер, замена',600],['Стартер, ремонт на снятом',1500],['Стеклоочиститель лобового стекла, замена',650],['Фара, замена',450],['Регулировка света фар',600],['Регулировка угла схождения колёс, 1 ось',1400],['Регулировка угла схождения колёс, 2 оси',2200],['Промывка инжектора, до 2 л',1600],['Промывка инжектора, больше 2 л',1900]]],
+['Доп. оборудование',[['Установка сигнализации (ЦЗ на 2 двери)',2180],['Установка сигнализации со штатным ЦЗ',2000],['Установка иммобилайзера',2700],['Электропривод замка двери, 1 шт',470],['Установка одного доп. датчика',200],['Ремонт сигнализации',1000],['Установка пейджера однозонного',630],['Установка пейджера многозонного',950],['Установка магнитолы',1000],['Установка магнитолы с разбором консоли',1500],['Установка антенны типа Bosch',800],['Установка колонок в штатные места, 2–4 шт',550],['Резка задней полки',950],['Установка стеклоподъёмников, 2 двери',1900],['Установка компонентной акустики',1900],['Снять/поставить обшивку двери',400]]],
+['Шиномонтаж',[].concat(rad('Монтаж',[70,80,90,90,100,120]),rad('Демонтаж',[70,70,80,90,90,120]),rad('Балансировка',[110,120,120,130,140,150]),rad('Снять/установить колесо при комплексной работе',[50,50,60,70,80,100]),rad('Снять/установить колесо',[100,100,100,100,100,150]),rad('Установка вентиля',[50,50,50,60,60,100]),rad('Снять и/или установить камеру',[40,20,20,20,20,60]),
+ [['Подкачка',25],['Ремонт прокола камеры',90],['Ремонт прокола шины, жгут',300],['Ремонт прокола шины, грибок',420],['Заплатка кордовая',350],['Промазка дисков герметиком',200],['Промазка дисков герметиком, джип R17–18',250],['Зачистка краёв диска от ржавчины',60],['Низкий профиль',100],['Утилизация шины, 1 шт',150]])]
+];
+var cats=document.getElementById('cats'),list=document.getElementById('plist'),q=document.getElementById('q'),rsw=document.getElementById('rsw');
+var ci=0,r='R16';
+function rub(v){return 'от '+String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'}
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+P.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.innerHTML=esc(c[0])+' <i>'+c[1].length+'</i>';b.onclick=function(){ci=i;q.value='';render();if(window.innerWidth<860)b.scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'})};cats.appendChild(b)});
+R.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=function(){r=x;render()};rsw.appendChild(b)});
+function row(it,hl){var t=esc(it[0]);if(hl){var i=it[0].toLowerCase().indexOf(hl);if(i>=0)t=esc(it[0].slice(0,i))+'<mark>'+esc(it[0].slice(i,i+hl.length))+'</mark>'+esc(it[0].slice(i+hl.length))}
+  return '<a class="prow" target="_blank" rel="noopener" href="'+wa('Здравствуйте! Хочу записаться: '+it[0]+' ('+rub(it[1])+' по прайсу). Машина: ')+'"><span class="t">'+t+'</span><span class="p">'+rub(it[1])+'</span><svg class="w" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>'}
+function render(){
+  var s=q.value.trim().toLowerCase(),h='';
+  [].forEach.call(cats.children,function(b,i){b.classList.toggle('on',!s&&i===ci)});
+  if(s){var n=0;P.forEach(function(c){var m=c[1].filter(function(it){return it[0].toLowerCase().indexOf(s)>=0});if(m.length){n+=m.length;h+='<div class="ph2">'+esc(c[0])+'</div>'+m.map(function(it){return row(it,s)}).join('')}});
+    if(!n)h='<div class="pempty">Такой работы в прайсе нет — напишите в WhatsApp, мастер подскажет.</div>';rsw.classList.remove('show')}
+  else{var c=P[ci],tire=c[0]==='Шиномонтаж';rsw.classList.toggle('show',tire);
+    [].forEach.call(rsw.children,function(b){b.classList.toggle('on',b.textContent===r)});
+    var items=tire?c[1].filter(function(it){return!it[2]||it[2]===r}):c[1];
+    h='<div class="ph2">'+esc(c[0])+(tire?' · '+r:'')+'</div>'+items.map(function(it){return row(it)}).join('')}
+  list.innerHTML=h;list.scrollTop=0;
+}
+q.addEventListener('input',render);
+ci=P.findIndex(function(c){return c[0]==='Ремонт двигателя'});render();
+
+/* параллакс финала */
+var gobg=document.getElementById('gobg');
+function par(){var r=gobg.parentNode.getBoundingClientRect(),vh=window.innerHeight;if(r.bottom<0||r.top>vh)return;var p=(r.top+r.height/2-vh/2)/vh;gobg.style.transform='translate3d(0,'+(p*-60).toFixed(1)+'px,0)'}
+var tick=false;
+function onScroll(){kick();if(tick||RM)return;tick=true;requestAnimationFrame(function(){tick=false;par()})}
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);
+})();
+</script>
+
+</body>
+</html>
