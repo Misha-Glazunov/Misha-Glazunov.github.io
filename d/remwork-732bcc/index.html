@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ремворксервис — сервис Audi, Porsche, SEAT, Skoda и Volkswagen у Савёловской</title>
+<meta name="description" content="Ремворксервис: ремонт и обслуживание Audi, Porsche, SEAT, Skoda и Volkswagen. Сцепление DSG, двигатель и ГРМ, турбины, ходовая, диагностика. Большая Новодмитровская, 12 ст16, у метро Савёловская. Пн–Сб 10:00–20:00. Демо-концепт сайта.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c0d0e">
+<link rel="preload" href="fonts/AdventPro-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.jpg" as="image">
+<style>
+@font-face{font-family:'Advent Pro';font-style:normal;font-weight:100 900;font-stretch:100% 200%;font-display:swap;src:url(fonts/AdventPro-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Advent Pro';font-style:normal;font-weight:100 900;font-stretch:100% 200%;font-display:swap;src:url(fonts/AdventPro-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Noto Sans Display';font-style:normal;font-weight:300 700;font-stretch:62.5% 100%;font-display:swap;src:url(fonts/NotoSansDisplay-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Noto Sans Display';font-style:normal;font-weight:300 700;font-stretch:62.5% 100%;font-display:swap;src:url(fonts/NotoSansDisplay-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --ink:#0c0d0e;--ink2:#141518;--ink3:#1c1d21;
+  --paper:#ecebe6;--paper2:#e2e1db;
+  --fg:#f1f0ec;--mut:rgba(241,240,236,.58);--line:rgba(241,240,236,.12);
+  --dk:#111214;--dmut:rgba(17,18,20,.58);--dline:rgba(17,18,20,.14);
+  --red:#d9262f;
+  --dsp:'Advent Pro',system-ui,sans-serif;
+  --txt:'Noto Sans Display',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pad:clamp(20px,4.4vw,64px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--ink);color:var(--fg);font:400 17px/1.55 var(--txt);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+.dsp{font-family:var(--dsp);font-stretch:170%;font-weight:600;text-transform:uppercase;letter-spacing:.005em;line-height:.98}
+.eb{font:500 12px/1.2 var(--txt);font-stretch:87.5%;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px}
+.eb::before{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+.light .eb{color:var(--dmut)}
+.num{font-variant-numeric:tabular-nums}
+
+/* кнопки: заливка всплывает эллипсом снизу */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 26px;border-radius:999px;font:600 15px/1 var(--txt);letter-spacing:.01em;overflow:hidden;isolation:isolate;border:1px solid var(--line);transition:color .45s var(--ease),border-color .45s var(--ease)}
+.btn::after{content:"";position:absolute;left:-10%;right:-10%;top:100%;height:220%;border-radius:50%;background:var(--fg);transform:translateY(0);transition:transform .55s var(--ease);z-index:-1}
+.btn:hover::after{transform:translateY(-62%)}
+.btn:hover{color:var(--dk);border-color:var(--fg)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}
+.btn.r:hover{color:var(--dk)}
+.btn .ar{display:inline-block;transition:transform .45s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.light .btn{border-color:var(--dline)}
+.light .btn::after{background:var(--dk)}
+.light .btn:hover{color:var(--fg);border-color:var(--dk)}
+
+/* навбар */
+.nav{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 24px));height:60px;display:flex;align-items:center;gap:22px;padding:0 8px 0 22px;border-radius:999px;background:rgba(16,17,19,.78);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--dsp);font-stretch:160%;font-weight:600;font-size:17px;letter-spacing:.04em;white-space:nowrap}
+.logo i{width:10px;height:10px;border-radius:2px;background:var(--red);transform:rotate(45deg)}
+.logo span{font-weight:300;opacity:.6}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a{padding:9px 14px;border-radius:999px;font-size:14px;color:var(--mut);transition:color .3s,background .3s}
+.nav nav a:hover{color:var(--fg);background:rgba(255,255,255,.06)}
+.st{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);white-space:nowrap}
+.st i{width:7px;height:7px;border-radius:50%;background:#7c7f86}
+.st.on i{background:#3ccf6e;box-shadow:0 0 0 4px rgba(60,207,110,.16)}
+.nav .btn{height:44px;padding:0 20px;font-size:14px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;margin-left:auto;position:relative}
+.burger i{position:absolute;left:13px;right:13px;height:1.5px;background:var(--fg);transition:transform .4s var(--ease)}
+.burger i:nth-child(1){top:18px}.burger i:nth-child(2){top:25px}
+.menu-open .burger i:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+.menu-open .burger i:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+.mpanel{position:fixed;inset:0;z-index:45;background:rgba(12,13,14,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:110px var(--pad) 40px;display:flex;flex-direction:column;gap:6px;opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.menu-open .mpanel{opacity:1;pointer-events:auto}
+.mpanel a.ml{font-family:var(--dsp);font-stretch:150%;font-weight:600;text-transform:uppercase;font-size:30px;line-height:1.5;padding:4px 0;border-bottom:1px solid var(--line)}
+.mpanel .btn{margin-top:26px;justify-content:center}
+
+/* HERO */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:#060607;cursor:crosshair}
+.hx,.hx img,.hx .glow,.hx .vig{position:absolute;inset:0}
+.hx img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.hx .base{filter:grayscale(1) brightness(.46) contrast(1.1)}
+.hx .lit{filter:brightness(2.1) contrast(1.12) saturate(.85) sepia(.18);
+  -webkit-mask-image:radial-gradient(circle var(--r,280px) at var(--x,62%) var(--y,58%),#000 0,rgba(0,0,0,.85) 30%,rgba(0,0,0,.35) 62%,transparent 100%);
+          mask-image:radial-gradient(circle var(--r,280px) at var(--x,62%) var(--y,58%),#000 0,rgba(0,0,0,.85) 30%,rgba(0,0,0,.35) 62%,transparent 100%)}
+.hx .glow{width:900px;height:900px;left:-450px;top:-450px;inset:auto;border-radius:50%;background:radial-gradient(circle,rgba(255,222,180,.2) 0,rgba(255,222,180,.06) 35%,transparent 65%);mix-blend-mode:screen;will-change:transform;pointer-events:none}
+.hx .vig{background:linear-gradient(90deg,rgba(6,6,7,.86) 0,rgba(6,6,7,.35) 46%,rgba(6,6,7,0) 70%),linear-gradient(0deg,rgba(6,6,7,.9) 0,rgba(6,6,7,0) 34%),linear-gradient(180deg,rgba(6,6,7,.6) 0,rgba(6,6,7,0) 22%);pointer-events:none}
+.hc{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:150px;pointer-events:none}
+.hc a,.hc button{pointer-events:auto}
+.hc .eb{margin-bottom:26px}
+.h1{font-size:clamp(34px,5.9vw,92px)}
+.h1 .row{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.h1 .row>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.h1 .row:nth-child(2)>span{transition-delay:.12s}
+.ready .h1 .row>span{transform:none}
+.h1 .red{color:var(--red)}
+.hsub{max-width:560px;margin-top:26px;color:var(--mut);font-size:18px}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.tm{display:none}
+.hint{position:absolute;z-index:2;right:var(--pad);top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(241,240,236,.4);pointer-events:none}
+.facts{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:24px;max-width:calc(1360px - 2*var(--pad));margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:20px;background:rgba(20,21,24,.42);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.1)}
+.facts>div{padding:16px 22px;border-left:1px solid rgba(255,255,255,.08);min-width:0}
+.facts>div:first-child{border-left:0}
+.facts b{display:block;font-family:var(--dsp);font-stretch:150%;font-weight:600;font-size:22px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.facts small{display:block;font-size:12.5px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.facts .on b{color:#7ee2a0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* 01 — марки (светлая) */
+.light{background:var(--paper);color:var(--dk)}
+.brands{padding:140px 0 130px}
+.bgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,90px);align-items:start}
+.h2{font-size:clamp(30px,3.6vw,54px)}
+.btxt{margin-top:28px;max-width:440px;color:var(--dmut);font-size:17px}
+.btxt q{color:var(--dk)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--dline)}
+.stats div{padding:20px 14px 0 0}
+.stats b{display:block;font-family:var(--dsp);font-stretch:140%;font-weight:500;font-size:clamp(34px,3.4vw,52px);line-height:1}
+.stats small{display:block;margin-top:8px;font-size:13px;color:var(--dmut);line-height:1.35}
+.blist{list-style:none;border-top:1px solid var(--dline)}
+.blist li{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:20px 0 18px;border-bottom:1px solid var(--dline);cursor:default}
+.blist .bn{font-family:var(--dsp);font-stretch:185%;font-weight:300;text-transform:uppercase;font-size:clamp(32px,4.4vw,70px);line-height:1;transition:font-weight .5s var(--ease),transform .6s var(--ease);transform-origin:left center}
+.blist li:hover .bn{font-weight:700;transform:translateX(10px)}
+.blist small{font-size:13px;color:var(--dmut);white-space:nowrap}
+.bpeek{position:fixed;z-index:30;left:0;top:0;width:260px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s var(--ease),transform .45s var(--ease);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.bpeek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.bpeek img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+
+/* 02 — узлы (sticky) */
+.units{position:relative;height:440vh;background:var(--ink)}
+.ustick{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center}
+.ugrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,90px);align-items:center;width:100%}
+.ulist{list-style:none;margin-top:40px;border-top:1px solid var(--line)}
+.ulist li{border-bottom:1px solid var(--line);padding:18px 0;position:relative}
+.ulist .ut{display:flex;align-items:baseline;gap:18px;font-family:var(--dsp);font-stretch:150%;font-weight:500;text-transform:uppercase;font-size:clamp(18px,1.7vw,25px);color:rgba(241,240,236,.36);transition:color .5s var(--ease)}
+.ulist .ut em{font-style:normal;font-size:13px;font-stretch:120%;letter-spacing:.06em;opacity:.8}
+.ulist li.on .ut{color:var(--fg)}
+.ulist .ud{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.ulist li.on .ud{grid-template-rows:1fr}
+.ulist .ud>div{overflow:hidden}
+.ulist .ud p{padding-top:12px;color:var(--mut);font-size:16px;max-width:430px}
+.ulist .ud q{display:block;margin-top:10px;color:var(--fg);font-size:15px;quotes:"«" "»"}
+.ulist .bar{position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+.uframe{position:relative;aspect-ratio:1/1;max-height:78vh;width:100%;margin-left:auto;border-radius:22px;overflow:hidden;background:#000}
+.uframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);filter:grayscale(1) contrast(1.12) brightness(.92) blur(12px);transition:opacity .8s var(--ease),transform 1.2s var(--ease),filter .8s var(--ease)}
+.uframe img.on{opacity:1;transform:scale(1);filter:grayscale(1) contrast(1.12) brightness(.92) blur(0)}
+.uframe::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%);pointer-events:none}
+.ucap{position:absolute;z-index:2;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.ucap b{font-family:var(--dsp);font-stretch:150%;font-weight:600;text-transform:uppercase;font-size:22px}
+.ucap small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.ucorner{position:absolute;z-index:2;top:20px;right:22px;display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(241,240,236,.7)}
+.ucorner i{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.ucount{font-family:var(--dsp);font-stretch:130%;font-weight:300;font-size:15px;letter-spacing:.08em;color:var(--mut);margin-top:28px}
+
+/* 03 — заказ-наряд */
+.prices{padding:140px 0}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.phead p{max-width:380px;color:var(--dmut);font-size:16px}
+.order{background:#f6f5f1;border:1px solid var(--dline);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.25)}
+.otop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:26px 32px;border-bottom:1px solid var(--dline)}
+.otop b{font-family:var(--dsp);font-stretch:170%;font-weight:600;text-transform:uppercase;font-size:22px;letter-spacing:.02em}
+.otop small{display:block;font-size:13px;color:var(--dmut);margin-top:4px}
+.otop .meta{text-align:right;font-size:13px;color:var(--dmut);line-height:1.6}
+.ohd,.orow{display:grid;grid-template-columns:64px minmax(0,1fr) 150px 56px;align-items:center;gap:12px;padding:0 32px}
+.ohd{height:44px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dmut);border-bottom:1px solid var(--dline)}
+.orow{position:relative;min-height:78px;border-bottom:1px solid var(--dline);transition:background .35s var(--ease)}
+.orow:last-child{border-bottom:0}
+.orow .n{font-family:var(--dsp);font-stretch:130%;font-weight:400;font-size:16px;color:var(--dmut)}
+.orow .w{font-size:clamp(17px,1.5vw,21px);font-weight:500;line-height:1.3;padding:14px 0}
+.orow .p{font-family:var(--dsp);font-stretch:140%;font-weight:600;font-size:22px;text-align:right;white-space:nowrap}
+.orow .p small{font-family:var(--txt);font-stretch:100%;font-weight:400;font-size:13px;color:var(--dmut);margin-right:4px}
+.orow .go{justify-self:end;width:40px;height:40px;border-radius:50%;border:1px solid var(--dline);display:grid;place-items:center;font-size:16px;transition:background .35s var(--ease),color .35s,border-color .35s,transform .45s var(--ease)}
+.orow:hover{background:#ecebe5}
+.orow:hover .go{background:var(--red);border-color:var(--red);color:#fff;transform:rotate(-45deg)}
+.ofoot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px 32px;border-top:1px solid var(--dline);font-size:13px;color:var(--dmut);background:#f1f0eb}
+.ppeek{position:fixed;z-index:30;left:0;top:0;width:220px;aspect-ratio:1/1;border-radius:14px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(24px,-50%) scale(.85) rotate(-3deg);transition:opacity .3s var(--ease),transform .45s var(--ease);box-shadow:0 30px 60px rgba(0,0,0,.28)}
+.ppeek.on{opacity:1;transform:translate(24px,-50%) scale(1) rotate(-3deg)}
+.ppeek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);opacity:0;transition:opacity .3s}
+.ppeek img.on{opacity:1}
+
+/* 04 — как работают */
+.how{padding:140px 0;background:var(--ink2)}
+.hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(30px,5vw,90px);align-items:center}
+.hphoto{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden}
+.hphoto img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.9);will-change:transform}
+.hphoto figcaption{position:absolute;left:22px;bottom:18px;z-index:2;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(241,240,236,.75)}
+.hphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 35%)}
+.hrows{list-style:none;margin-top:40px;border-top:1px solid var(--line)}
+.hrows li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:24px 0;border-bottom:1px solid var(--line)}
+.hrows em{font-style:normal;font-family:var(--dsp);font-stretch:130%;font-size:15px;color:var(--red);padding-top:4px}
+.hrows b{display:block;font-family:var(--dsp);font-stretch:150%;font-weight:600;text-transform:uppercase;font-size:clamp(19px,1.7vw,24px);line-height:1.2}
+.hrows q{display:block;margin-top:8px;color:var(--mut);font-size:15.5px;quotes:"«" "»"}
+.pay{margin-top:28px;font-size:14px;color:var(--mut)}
+
+/* 05 — финал */
+.final{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;padding:140px 0 60px}
+.final .bg{position:absolute;inset:-6% 0;background:url(img/r8.jpg) 60% 50%/cover;filter:grayscale(.35) brightness(.42);will-change:transform}
+.final::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(8,8,9,.95) 0,rgba(8,8,9,.55) 45%,rgba(8,8,9,.25) 100%)}
+.final .wrap{position:relative;z-index:2;width:100%}
+.fh{font-size:clamp(44px,8.6vw,140px)}
+.fphone{display:inline-block;margin-top:22px;font-family:var(--dsp);font-stretch:150%;font-weight:400;font-size:clamp(26px,3vw,42px);letter-spacing:.02em;border-bottom:1px solid rgba(241,240,236,.3);transition:border-color .3s}
+.fphone:hover{border-color:var(--red)}
+.fbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.finfo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:70px;border-top:1px solid var(--line)}
+.finfo>div{padding:22px 22px 0 0;min-width:0}
+.finfo small{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.finfo p{font-size:16px;line-height:1.45}
+.finfo a.u{border-bottom:1px solid rgba(241,240,236,.3)}
+footer{background:#060607;color:rgba(241,240,236,.45);font-size:12.5px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* мобильная версия */
+@media (max-width:980px){
+  .nav nav,.nav .st,.nav>.btn{display:none}
+  .burger{display:block}
+  .nav{height:56px;padding:0 6px 0 18px}
+  .bgrid,.ugrid,.hgrid{grid-template-columns:minmax(0,1fr)}
+  .finfo{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts>div:nth-child(3){border-left:0}
+  .facts>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08)}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .dsp{font-stretch:125%}
+  .hero{min-height:620px;cursor:default}
+  .hx img{top:-9%;height:66%;object-position:64% 50%}
+  .hx .vig{background:linear-gradient(0deg,#060607 0,#060607 38%,rgba(6,6,7,.7) 47%,rgba(6,6,7,0) 62%),linear-gradient(180deg,rgba(6,6,7,.55) 0,rgba(6,6,7,0) 16%)}
+  .hc{padding-bottom:196px}
+  .h1{font-size:clamp(30px,9.4vw,44px)}
+  .hsub{font-size:15.5px;margin-top:16px}
+  .hbtns{margin-top:22px;flex-wrap:nowrap;gap:8px}
+  .hbtns .btn{height:50px;padding:0 18px;font-size:14px;white-space:nowrap}
+  .hbtns .btn.r{flex:1;justify-content:center}
+  .hbtns .tl{display:none}
+  .hint{display:none}
+  .hbtns .tm{display:inline}
+  .facts{left:12px;right:12px;bottom:12px;border-radius:16px}
+  .facts>div{padding:11px 14px}
+  .facts b{font-size:17px;font-stretch:125%}
+  .facts small{font-size:11.5px}
+  .brands,.prices,.how{padding:90px 0}
+  .h2{font-size:clamp(26px,7.6vw,34px)}
+  .blist .bn{font-stretch:150%;font-size:clamp(26px,9vw,38px)}
+  .blist li{padding:16px 0 14px}
+  .stats{margin-top:40px}
+  .stats b{font-size:32px;font-stretch:120%}
+  .units{height:400vh}
+  .ustick{align-items:flex-start;padding-top:84px}
+  .ugrid{gap:18px}
+  .uintro{order:0}
+  .uframe{order:-1;aspect-ratio:16/11;max-height:none;border-radius:16px}
+  .ulist{margin-top:16px}
+  .ulist li{padding:11px 0}
+  .ulist li:not(.on) .ut{font-size:15px}
+  .ulist .ud p{font-size:14.5px;padding-top:8px}
+  .ulist .ud q{font-size:14px}
+  .uintro .h2,.uintro .eb,.ucount{display:none}
+  .ucap b{font-size:16px}
+  .otop{grid-template-columns:minmax(0,1fr);padding:20px}
+  .otop .meta{text-align:left}
+  .ohd{display:none}
+  .orow{grid-template-columns:34px minmax(0,1fr) auto;padding:0 18px;gap:10px;min-height:68px}
+  .orow .go{display:none}
+  .orow .w{font-size:16px}
+  .orow .p{font-size:18px;font-stretch:120%}
+  .orow .p small{display:block;margin:0;font-size:11px;text-align:right}
+  .ofoot{padding:16px 18px}
+  .ppeek,.bpeek{display:none}
+  .hphoto{aspect-ratio:4/3.4}
+  .final{min-height:auto;padding:120px 0 40px}
+  .fh{font-size:clamp(38px,12vw,56px)}
+  .fbtns .btn{flex:1 1 calc(50% - 10px);justify-content:center;padding:0 14px}
+  .finfo{grid-template-columns:minmax(0,1fr);margin-top:46px}
+  .finfo>div{padding:16px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+  .h1 .row>span{transform:none}
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Ремворксервис — наверх"><i></i>РЕМВОРК<span>СЕРВИС</span></a>
+  <nav aria-label="Разделы">
+    <a href="#brands">Марки</a><a href="#units">Узлы</a><a href="#prices">Цены</a><a href="#how">Как работаем</a><a href="#contacts">Контакты</a>
+  </nav>
+  <span class="st" data-st><i></i><span data-st-t>Пн–Сб 10–20</span></span>
+  <a class="btn r" data-wa="" href="https://wa.me/79857738757" target="_blank" rel="noopener">Записаться</a>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="mpanel" id="mpanel">
+  <a class="ml" href="#brands">Марки</a><a class="ml" href="#units">Узлы</a><a class="ml" href="#prices">Цены</a><a class="ml" href="#how">Как работаем</a><a class="ml" href="#contacts">Контакты</a>
+  <a class="btn r" data-wa="" href="https://wa.me/79857738757" target="_blank" rel="noopener">Записаться в WhatsApp <span class="ar">→</span></a>
+  <a class="btn" href="tel:+74957738757">+7 495 773-87-57</a>
+</div>
+
+<main>
+<section class="hero" id="top" aria-label="Ремворксервис">
+  <div class="hx" id="hx" aria-hidden="true">
+    <img class="base" src="img/hero.jpg" alt="">
+    <img class="lit" src="img/hero.jpg" alt="">
+    <div class="glow" id="glow"></div>
+    <div class="vig"></div>
+  </div>
+  <div class="hc wrap">
+    <div class="eb">Автосервис · Москва, у Савёловской</div>
+    <h1 class="h1 dsp"><span class="row"><span>Покажем,</span></span><span class="row"><span>что <span class="red">износилось</span></span></span></h1>
+    <p class="hsub">Ремонт и обслуживание Audi, Porsche, SEAT, Skoda и Volkswagen: сцепление роботов DSG, двигатель и ГРМ, турбины, ходовая, диагностика.</p>
+    <div class="hbtns">
+      <a class="btn r" data-wa="" href="https://wa.me/79857738757" target="_blank" rel="noopener">Записаться в WhatsApp <span class="ar">→</span></a>
+      <a class="btn" href="tel:+74957738757"><span class="tl">+7 495 773-87-57</span><span class="tm">Позвонить</span></a>
+    </div>
+  </div>
+  <div class="hint">Свет переноски — за курсором</div>
+  <div class="facts">
+    <div><b class="num">5,0 ★</b><small>86 оценок в 2ГИС</small></div>
+    <div data-st><b data-st-b>Пн–Сб</b><small data-st-s>с 10:00 до 20:00</small></div>
+    <div><b>Савёловская</b><small>600 м, 6 минут пешком</small></div>
+    <div><b class="num">от 1 500 ₽</b><small>замена масла в двигателе</small></div>
+  </div>
+</section>
+
+<section class="brands light" id="brands">
+  <div class="wrap bgrid">
+    <div class="rv">
+      <div class="eb">01 — Марки</div>
+      <h2 class="h2 dsp" style="margin-top:22px">Пять марок концерна VAG</h2>
+      <p class="btxt">Сервис работает с пятью марками. В отзывах так и пишут: <q>Хороший сервис по немецким автомобилям</q>.</p>
+      <div class="stats">
+        <div><b class="num">5,0</b><small>рейтинг<br>в 2ГИС</small></div>
+        <div><b class="num">86</b><small>оценок<br>клиентов</small></div>
+        <div><b class="num">10–20</b><small>понедельник —<br>суббота</small></div>
+      </div>
+    </div>
+    <ul class="blist rv" id="blist">
+      <li data-img="img/q3.jpg"><span class="bn">Audi</span><small>Q3, A1, A6, Q7</small></li>
+      <li><span class="bn">Porsche</span><small>в том числе Panamera</small></li>
+      <li><span class="bn">SEAT</span></li>
+      <li data-img="img/kodiaq.jpg"><span class="bn">Skoda</span><small>Octavia, Kodiaq, Yeti</small></li>
+      <li data-img="img/touareg.jpg"><span class="bn">Volkswagen</span><small>Touareg, Tiguan, Golf</small></li>
+    </ul>
+  </div>
+  <div class="bpeek" id="bpeek" aria-hidden="true"><img alt="" src="img/q3.jpg"></div>
+</section>
+
+<section class="units" id="units">
+  <div class="ustick">
+    <div class="wrap ugrid">
+      <div class="uintro">
+        <div class="eb">02 — Узлы</div>
+        <h2 class="h2 dsp" style="margin-top:22px">С чем приезжают чаще всего</h2>
+        <ol class="ulist" id="ulist">
+          <li class="on"><div class="ut"><em>01</em>Сцепление DSG</div><div class="ud"><div><p>Замена сцепления на роботизированных коробках Audi, Skoda и Volkswagen.</p><q>Передачи включаются чётко, без рывков</q></div></div><i class="bar"></i></li>
+          <li><div class="ut"><em>02</em>Двигатель и ГРМ</div><div class="ud"><div><p>Замена цепи ГРМ, ремонт бензиновых и дизельных двигателей.</p><q>Назвали точную причину и цену, в итоге всё совпало</q></div></div><i class="bar"></i></li>
+          <li><div class="ut"><em>03</em>Турбина</div><div class="ud"><div><p>Ремонт турбин — в отзывах это одна из самых частых работ.</p><q>После ремонта турбины динамика вернулась</q></div></div><i class="bar"></i></li>
+          <li><div class="ut"><em>04</em>ТО и диагностика</div><div class="ud"><div><p>Масло и фильтры, свечи, компьютерная диагностика, ходовая.</p><q>Не навязывают дополнительные услуги</q></div></div><i class="bar"></i></li>
+        </ol>
+        <div class="ucount num" id="ucount">01 / 04</div>
+      </div>
+      <div class="uframe" id="uframe">
+        <img class="on" src="img/clutch.jpg" alt="Сцепление роботизированной коробки на верстаке">
+        <img src="img/grm.jpg" alt="Привод ГРМ на двигателе" loading="lazy">
+        <img src="img/turbo.jpg" alt="Турбина, снятая с двигателя" loading="lazy">
+        <img src="img/fluids.jpg" alt="Оригинальные жидкости Volkswagen для ТО" loading="lazy">
+        <div class="ucorner"><i></i>Фото из бокса</div>
+        <div class="ucap"><b id="ucapt">Сцепление DSG</b><small class="num" id="ucapn">01 / 04</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prices light" id="prices">
+  <div class="wrap">
+    <div class="phead rv">
+      <div><div class="eb">03 — Цены</div><h2 class="h2 dsp" style="margin-top:22px">Заказ-наряд</h2></div>
+      <p>Нажмите на строку — откроется WhatsApp с этой работой в сообщении.</p>
+    </div>
+    <div class="order rv" id="order">
+      <div class="otop">
+        <div><b>Ремворксервис</b><small>Большая Новодмитровская, 12 ст16 · авторемонт и обслуживание</small></div>
+        <div class="meta num">Наряд № <span id="ono">—</span><br><span id="odate">—</span></div>
+      </div>
+      <div class="ohd"><span>№</span><span>Работа</span><span style="text-align:right">Стоимость</span><span></span></div>
+      <a class="orow" data-s="Замена масла ДВС" data-img="fluids" href="https://wa.me/79857738757" target="_blank" rel="noopener"><span class="n num">01</span><span class="w">Замена масла в двигателе</span><span class="p num"><small>от</small>1 500 ₽</span><span class="go">→</span></a>
+      <a class="orow" data-s="Замена воздушного фильтра" data-img="filters" href="https://wa.me/79857738757" target="_blank" rel="noopener"><span class="n num">02</span><span class="w">Замена воздушного фильтра</span><span class="p num"><small>от</small>800 ₽</span><span class="go">→</span></a>
+      <a class="orow" data-s="Замена салонного фильтра" data-img="filters" href="https://wa.me/79857738757" target="_blank" rel="noopener"><span class="n num">03</span><span class="w">Замена салонного фильтра</span><span class="p num"><small>от</small>900 ₽</span><span class="go">→</span></a>
+      <a class="orow" data-s="Диагностика ходовой части" data-img="brake" href="https://wa.me/79857738757" target="_blank" rel="noopener"><span class="n num">04</span><span class="w">Диагностика ходовой части</span><span class="p num"><small>от</small>1 000 ₽</span><span class="go">→</span></a>
+      <a class="orow" data-s="Компьютерная диагностика" data-img="lift" href="https://wa.me/79857738757" target="_blank" rel="noopener"><span class="n num">05</span><span class="w">Компьютерная диагностика</span><span class="p num"><small>от</small>1 500 ₽</span><span class="go">→</span></a>
+      <a class="orow" data-s="Опрессовка системы впуска" data-img="intake" href="https://wa.me/79857738757" target="_blank" rel="noopener"><span class="n num">06</span><span class="w">Опрессовка системы впуска</span><span class="p num"><small>от</small>2 000 ₽</span><span class="go">→</span></a>
+      <a class="orow" data-s="Замена свечей зажигания" data-img="coils" href="https://wa.me/79857738757" target="_blank" rel="noopener"><span class="n num">07</span><span class="w">Замена свечей зажигания</span><span class="p num"><small>от</small>2 000 ₽</span><span class="go">→</span></a>
+      <a class="orow" data-s="Переуплотнение постели распредвалов" data-img="head" href="https://wa.me/79857738757" target="_blank" rel="noopener"><span class="n num">08</span><span class="w">Переуплотнение постели распредвалов</span><span class="p num"><small>от</small>10 000 ₽</span><span class="go">→</span></a>
+      <div class="ofoot"><span>Цены из 2ГИС, обновлены 27.02.2026. Не оферта: итог зависит от машины.</span><span>Карта · наличные · QR · по счёту</span></div>
+    </div>
+  </div>
+  <div class="ppeek" id="ppeek" aria-hidden="true">
+    <img data-k="fluids" src="img/fluids.jpg" alt="" loading="lazy"><img data-k="filters" src="img/filters.jpg" alt="" loading="lazy"><img data-k="brake" src="img/brake.jpg" alt="" loading="lazy"><img data-k="lift" src="img/lift.jpg" alt="" loading="lazy"><img data-k="intake" src="img/intake.jpg" alt="" loading="lazy"><img data-k="coils" src="img/coils.jpg" alt="" loading="lazy"><img data-k="head" src="img/head.jpg" alt="" loading="lazy">
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap hgrid">
+    <figure class="hphoto rv"><img id="hpimg" src="img/worn.jpg" alt="Механик держит снятую изношенную деталь" loading="lazy"><figcaption>Снятая деталь — клиенту в руки</figcaption></figure>
+    <div class="rv">
+      <div class="eb">04 — Как работают</div>
+      <h2 class="h2 dsp" style="margin-top:22px">Что пишут после визита</h2>
+      <ol class="hrows">
+        <li><em>01</em><div><b>По записи — без очереди</b><q>Приехал по записи к назначенному времени, машину сразу забрали в бокс</q></div></li>
+        <li><em>02</em><div><b>Показывают, что износилось</b><q>Наглядно показал на деталях, что износилось. Сразу стало понятно, за что плачу</q></div></li>
+        <li><em>03</em><div><b>Запчасти на складе</b><q>Всё нужное нашлось на складе прямо в день приезда</q></div></li>
+        <li><em>04</em><div><b>Без лишних работ</b><q>Отличное место, аккуратно, чисто, лишнего не навязывают!</q></div></li>
+      </ol>
+      <p class="pay">Оплата картой, наличными, по QR-коду и по счёту.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contacts">
+  <div class="bg" id="fbg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eb rv">05 — Запись</div>
+    <h2 class="fh dsp rv" style="margin-top:22px">Записаться<br>на&nbsp;ремонт</h2>
+    <a class="fphone num rv" href="tel:+74957738757">+7 495 773-87-57</a>
+    <div class="fbtns rv">
+      <a class="btn r" data-wa="" href="https://wa.me/79857738757" target="_blank" rel="noopener">WhatsApp <span class="ar">→</span></a>
+      <a class="btn" href="https://t.me/remwork" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn" href="https://max.ru/RemWorkService" target="_blank" rel="noopener">MAX</a>
+      <a class="btn" href="https://vk.ru/public189675928" target="_blank" rel="noopener">ВКонтакте</a>
+    </div>
+    <div class="finfo rv">
+      <div><small>Адрес</small><p>Большая Новодмитровская, 12 ст16<br>въезд с Большой Новодмитровской</p></div>
+      <div><small>Метро</small><p>Савёловская — 600 м,<br>6 минут пешком</p></div>
+      <div><small>Часы</small><p>Пн–Сб 10:00–20:00<br><span data-st-f>Воскресенье — выходной</span></p></div>
+      <div><small>Маршрут</small><p><a class="u" href="https://2gis.ru/moscow/firm/70000001040368185" target="_blank" rel="noopener">Открыть в 2ГИС</a><br><a class="u" href="https://yandex.ru/maps/?text=%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B4%D0%BC%D0%B8%D1%82%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2012%20%D1%81%D1%8216" target="_blank" rel="noopener">Яндекс Карты</a></p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© Ремворксервис · автосервис · Москва, Большая Новодмитровская, 12 ст16</span><span>Демо-концепт по&nbsp;открытым данным компании, не&nbsp;официальный сайт. Часть фото — Unsplash. Сделал Михаил Глазунов.</span></div></footer>
+<script>
+(function(){
+var WA='https://wa.me/79857738757';
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FINE=window.matchMedia('(pointer: fine)').matches;
+function wa(t){return WA+'?text='+encodeURIComponent(t)}
+
+/* WhatsApp-ссылки */
+document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa('Здравствуйте! Хочу записаться в Ремворксервис.')});
+document.querySelectorAll('.orow').forEach(function(a){a.href=wa('Здравствуйте! Хочу записаться: '+a.dataset.s+'. Марка и модель: ')});
+
+/* меню */
+var burger=document.getElementById('burger');
+burger.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');burger.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#mpanel a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')})});
+
+/* открыто/закрыто по МСК: Пн–Сб 10–20 */
+function msk(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),m:(+o.hour%24)*60+(+o.minute)}}
+function status(){
+  var t=msk(),work=t.d>=1&&t.d<=6,open=work&&t.m>=600&&t.m<1200,next;
+  if(open){next='до 20:00'}else{
+    if(work&&t.m<600)next='откроется сегодня в 10:00';
+    else if(t.d===6||t.d===0)next=(t.d===0?'откроется завтра в 10:00':'откроется в понедельник в 10:00');
+    else next='откроется завтра в 10:00';
+  }
+  document.querySelectorAll('[data-st]').forEach(function(e){e.classList.toggle('on',open)});
+  document.querySelectorAll('[data-st-t]').forEach(function(e){e.textContent=open?'Открыто до 20:00':'Закрыто'});
+  document.querySelectorAll('[data-st-b]').forEach(function(e){e.textContent=open?'Открыто':'Закрыто'});
+  document.querySelectorAll('[data-st-s]').forEach(function(e){e.textContent=open?'работаем до 20:00':next});
+  document.querySelectorAll('[data-st-f]').forEach(function(e){e.textContent=open?'Сейчас открыто':'Сейчас закрыто — '+next});
+}
+status();setInterval(status,60000);
+
+/* hero: свет переноски за курсором */
+var hero=document.getElementById('top'),hx=document.getElementById('hx'),glow=document.getElementById('glow');
+var W=0,H=0,tx=0,ty=0,x=0,y=0,last=0,inside=false,t0=performance.now();
+function size(){var r=hero.getBoundingClientRect();W=r.width;H=r.height;hx.style.setProperty('--r',Math.round(Math.max(200,Math.min(340,W*.21)))+'px')}
+size();window.addEventListener('resize',size);
+tx=x=W*(W<640?.5:.63);ty=y=H*(W<640?.28:.56);
+function setL(px,py){hx.style.setProperty('--x',px.toFixed(1)+'px');hx.style.setProperty('--y',py.toFixed(1)+'px');glow.style.transform='translate3d('+px.toFixed(1)+'px,'+py.toFixed(1)+'px,0)'}
+setL(x,y);
+function pt(e){var r=hero.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;last=performance.now();inside=true}
+hero.addEventListener('pointermove',pt);
+hero.addEventListener('pointerdown',pt);
+hero.addEventListener('pointerleave',function(){inside=false});
+var heroVis=true;
+new IntersectionObserver(function(en){heroVis=en[0].isIntersecting}).observe(hero);
+function loop(now){
+  if(heroVis){
+    if(!inside||now-last>2600){ // нет курсора — переноска медленно осматривает мотор
+      var k=(now-t0)/1000;
+      if(W<640){tx=W*(.5+.22*Math.sin(k*.4));ty=H*(.27+.07*Math.sin(k*.57+1))}else{tx=W*(.63+.13*Math.sin(k*.33));ty=H*(.55+.1*Math.sin(k*.51+1))}
+    }
+    x+=(tx-x)*.09;y+=(ty-y)*.09;setL(x,y);
+  }
+  requestAnimationFrame(loop);
+}
+if(!RM)requestAnimationFrame(loop);
+requestAnimationFrame(function(){document.body.classList.add('ready')});
+
+/* reveal */
+var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+
+/* марки: фото за курсором */
+var bpeek=document.getElementById('bpeek'),bimg=bpeek.querySelector('img');
+if(FINE){
+  document.querySelectorAll('#blist li').forEach(function(li){
+    li.addEventListener('mouseenter',function(){if(li.dataset.img){bimg.src=li.dataset.img;bpeek.classList.add('on')}else bpeek.classList.remove('on')});
+    li.addEventListener('mouseleave',function(){bpeek.classList.remove('on')});
+    li.addEventListener('mousemove',function(e){bpeek.style.left=(e.clientX+170)+'px';bpeek.style.top=e.clientY+'px'});
+  });
+}
+
+/* узлы: sticky-главы от скролла */
+var units=document.getElementById('units'),lis=[].slice.call(document.querySelectorAll('#ulist li')),imgs=[].slice.call(document.querySelectorAll('#uframe img'));
+var bars=lis.map(function(l){return l.querySelector('.bar')}),capt=document.getElementById('ucapt'),capn=document.getElementById('ucapn'),cnt=document.getElementById('ucount');
+var names=['Сцепление DSG','Двигатель и ГРМ','Турбина','ТО и диагностика'],cur=0;
+function onUnits(){
+  var r=units.getBoundingClientRect(),vh=window.innerHeight,tot=r.height-vh;
+  var p=Math.min(1,Math.max(0,-r.top/tot)),f=p*4,i=Math.min(3,Math.floor(f));
+  bars.forEach(function(b,k){b.style.transform='scaleX('+Math.min(1,Math.max(0,f-k)).toFixed(3)+')'});
+  if(i!==cur){cur=i;lis.forEach(function(l,k){l.classList.toggle('on',k===i)});imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});
+    var n='0'+(i+1)+' / 04';capt.textContent=names[i];capn.textContent=n;cnt.textContent=n}
+}
+lis.forEach(function(l,k){l.addEventListener('click',function(){var tot=units.offsetHeight-window.innerHeight;window.scrollTo({top:units.offsetTop+tot*(k+.5)/4,behavior:RM?'auto':'smooth'})});l.style.cursor='pointer'});
+
+/* заказ-наряд: номер и дата, превью детали */
+var d=new Date(),dd=d.toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('odate').textContent=dd;
+document.getElementById('ono').textContent=String(1000+Math.floor((d-new Date(2026,0,1))/864e5)).padStart(4,'0');
+var ppeek=document.getElementById('ppeek'),pimgs=[].slice.call(ppeek.querySelectorAll('img'));
+if(FINE){
+  document.querySelectorAll('.orow').forEach(function(row){
+    row.addEventListener('mouseenter',function(){pimgs.forEach(function(im){im.classList.toggle('on',im.dataset.k===row.dataset.img)});ppeek.classList.add('on')});
+    row.addEventListener('mouseleave',function(){ppeek.classList.remove('on')});
+    row.addEventListener('mousemove',function(e){ppeek.style.left=e.clientX+'px';ppeek.style.top=e.clientY+'px'});
+  });
+}
+
+/* параллакс фото */
+var hp=document.getElementById('hpimg'),fbg=document.getElementById('fbg');
+function par(el,amt){var r=el.parentNode.getBoundingClientRect(),vh=window.innerHeight;if(r.bottom<0||r.top>vh)return;var p=(r.top+r.height/2-vh/2)/vh;el.style.transform='translate3d(0,'+(p*amt).toFixed(1)+'px,0)'}
+var tick=false;
+function onScroll(){bpeek.classList.remove('on');ppeek.classList.remove('on');if(tick)return;tick=true;requestAnimationFrame(function(){tick=false;onUnits();if(!RM){par(hp,-50);par(fbg,-70)}})}
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onUnits();
+})();
+</script>
+
+</body>
+</html>
