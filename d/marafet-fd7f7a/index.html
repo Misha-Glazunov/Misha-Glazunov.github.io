@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Марафет — салон красоты в ЖК «Лучи», Солнцево</title>
+<meta name="description" content="Салон красоты «Марафет», Производственная улица, 10 к1, ЖК «Лучи». Стрижки и окрашивание, маникюр и педикюр, брови и ресницы, массаж лица. Ежедневно с 10:00 до 21:00.">
+<style>
+@font-face{font-family:"Bona";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/BonaNovaSC-normal400-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Bona";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/BonaNovaSC-normal400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bona";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/BonaNovaSC-normal700-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Bona";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/BonaNovaSC-normal700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bona";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/BonaNovaSC-italic400-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Bona";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/BonaNovaSC-italic400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Didact";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/DidactGothic-normal400-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Didact";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/DidactGothic-normal400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --coral:#E2856A;      /* стены салона */
+  --coral-l:#EFA088;
+  --coral-d:#C9694F;
+  --navy:#1E2846;       /* кресла */
+  --cream:#FBF1EA;      /* терраццо и белые арки */
+  --serif:"Bona",Georgia,serif;
+  --sans:"Didact",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--navy);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ---------- навбар ---------- */
+.nav{position:fixed;z-index:50;top:16px;left:50%;transform:translateX(-50%);width:min(1060px,calc(100% - 32px));
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:8px 8px 8px 26px;border-radius:999px;
+  background:rgba(251,241,234,.6);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.65);box-shadow:0 10px 30px -14px rgba(70,30,15,.3)}
+.nav ul{display:flex;gap:24px;list-style:none;font-size:14px;letter-spacing:.02em}
+.nav ul a{position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transition:transform .35s ease}
+.nav ul a:hover::after{transform:scaleX(1)}
+.logo{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:.16em;line-height:1.4;justify-self:center;padding-left:.16em}
+.nav .btn{justify-self:end}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;
+  background:var(--navy);color:var(--cream);font-size:14px;letter-spacing:.04em;white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--coral-d);clip-path:ellipse(80% 0% at 50% 100%);transition:clip-path .5s cubic-bezier(.2,.7,.2,1)}
+.btn:hover::before{clip-path:ellipse(120% 140% at 50% 100%)}
+.btn svg{width:16px;height:16px}
+.burger{display:none}
+
+/* ---------- hero: три арки ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse 80% 70% at 50% 40%,var(--coral-l),var(--coral) 65%,var(--coral-d) 140%)}
+.wall{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:clamp(92px,12.5vh,112px)}
+.htop{text-align:center}
+.eyebrow{font-family:var(--serif);font-size:13px;letter-spacing:.28em;text-transform:uppercase}
+.title{font-family:var(--serif);font-weight:700;font-size:clamp(56px,min(8.2vw,12.5vh),132px);line-height:1.18;letter-spacing:.16em;padding-left:.16em;margin-top:6px}
+.svcline{font-family:var(--serif);font-size:14px;letter-spacing:.2em;text-transform:uppercase}
+.svcline i{font-style:normal;opacity:.5;margin:0 .5em}
+.arches{flex:1;width:100%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(20px,3vw,48px);margin-top:34px;min-height:0}
+.arch{position:relative;margin:0;overflow:hidden;border-radius:999px 999px 0 0;background:var(--coral-d);
+  box-shadow:inset 0 0 0 1px rgba(80,30,15,.12),0 -1px 0 rgba(255,255,255,.25);
+  clip-path:inset(100% 0 0 0);animation:archUp 1.3s cubic-bezier(.65,.05,.2,1) var(--d,0s) forwards}
+.arch.mid{width:clamp(220px,min(23vw,36vh),360px);height:clamp(230px,48vh,560px)}
+.arch.side{width:clamp(160px,min(17vw,27vh),270px);height:clamp(180px,37vh,430px)}
+.arch img{position:absolute;left:-8%;top:-6%;width:116%;height:112%;max-width:none;object-fit:cover;
+  transform:translate3d(var(--px,0),var(--py,0),0) scale(1.12);animation:imgIn 1.8s cubic-bezier(.2,.75,.15,1) var(--d,0s) backwards;transition:transform .9s cubic-bezier(.2,.75,.15,1)}
+.arch::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 18px 30px -10px rgba(60,20,8,.45),inset 10px 0 24px -12px rgba(60,20,8,.4),inset -10px 0 24px -12px rgba(60,20,8,.4);pointer-events:none}
+.arch figcaption{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:5px 12px 4px;border-radius:999px;background:rgba(30,40,70,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;text-align:center;font-family:var(--serif);font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--cream);text-shadow:0 1px 8px rgba(0,0,0,.4);z-index:1}
+@keyframes archUp{to{clip-path:inset(0 0 0 0)}}
+@keyframes imgIn{from{transform:translate3d(0,30px,0) scale(1.22)}}
+.floor{position:relative;height:clamp(96px,13vh,128px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:0 5vw;
+  background:url(img/floor.jpg) center 40%/auto 125% repeat-x;box-shadow:inset 0 14px 18px -12px rgba(60,20,8,.45)}
+.floor::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--coral-d);opacity:.9}
+.pill{display:flex;flex-direction:column;gap:0;padding:10px 20px;border-radius:18px;background:rgba(251,241,234,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 18px -10px rgba(40,20,10,.5)}
+.pill.l{justify-self:start}.pill.r{justify-self:end;align-items:flex-end;text-align:right}
+.pill b{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.25;display:flex;align-items:center;gap:9px}
+.pill b small{font-family:var(--sans);font-size:14px}
+.pill span{font-size:12.5px;opacity:.8}
+.ctas{display:flex;gap:10px}
+.btn.light{background:var(--cream);color:var(--navy)}
+.btn.light::before{background:#fff}
+.dot{width:9px;height:9px;border-radius:50%;background:#2f8f55;box-shadow:0 0 0 3px rgba(47,143,85,.18)}
+.dot.off{background:#9b3a28;box-shadow:0 0 0 3px rgba(155,58,40,.18)}
+.rise{opacity:0;transform:translateY(16px);animation:riseIn 1s cubic-bezier(.2,.75,.15,1) var(--d,0s) forwards}
+@keyframes riseIn{to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .wall{padding-top:92px}
+  .eyebrow{font-size:11px;letter-spacing:.2em;padding:0 16px}
+  .title{font-size:clamp(46px,14vw,66px);letter-spacing:.12em;padding-left:.12em}
+  .svcline{font-size:12px;letter-spacing:.14em;line-height:1.8;padding:0 18px}
+  .arches{gap:12px;margin-top:26px;overflow:visible}
+  .arch.mid{width:56vw;height:46vh;flex:none}
+  .arch.side{width:30vw;height:34vh;flex:none}
+  .arch figcaption{font-size:11px;letter-spacing:.18em;bottom:10px}
+  .floor{height:auto;grid-template-columns:1fr 1fr;padding:18px 16px 20px;gap:10px}
+  .ctas{grid-column:1/-1;grid-row:1;flex-direction:column}
+  .ctas .btn{justify-content:center;height:52px}
+  .pill{padding:9px 14px}
+  .pill b{font-size:20px}
+  .pill span{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .arch,.arch img,.rise{animation:none;clip-path:none;opacity:1;transform:none}
+}
+
+/* ---------- услуги: круглое окно ---------- */
+.svc{background:var(--navy);color:var(--cream);padding:clamp(90px,11vw,150px) 6vw clamp(90px,10vw,140px)}
+.svc-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:start}
+.shead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:inherit;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.kicker{grid-column:1/-1;font-family:var(--serif);font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--coral-l);margin-bottom:14px}
+.shead h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.2vw,58px);line-height:1.18;letter-spacing:.02em}
+.slead{font-size:16px;line-height:1.65;opacity:.75;max-width:440px}
+.slist{list-style:none;border-top:1px solid rgba(251,241,234,.16)}
+.srow{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:0 18px;padding:24px 0;border-bottom:1px solid rgba(251,241,234,.16);cursor:default}
+.srow::before{content:"";position:absolute;left:-18px;right:-18px;top:0;bottom:0;border-radius:18px;background:rgba(251,241,234,.05);opacity:0;transition:opacity .4s}
+.srow.on::before{opacity:1}
+.sthumb{display:none}
+.snum{font-family:var(--serif);font-size:15px;letter-spacing:.1em;color:var(--coral-l);opacity:.55;transition:opacity .4s}
+.srow h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.3;letter-spacing:.04em;transform-origin:left center;transition:transform .5s cubic-bezier(.2,.75,.15,1),color .4s}
+.stags{font-size:14.5px;opacity:.68;margin-top:2px}
+.stags{display:flex;flex-wrap:wrap;gap:2px 0;margin-left:-16px;clip-path:inset(-4px 0 -4px 16px)}
+.stags span{white-space:nowrap;position:relative;padding-left:16px}
+.stags span::before{content:"";position:absolute;left:6px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--coral-l);opacity:.7}
+.stags i{font-style:normal;color:var(--coral-l);margin:0 .15em}
+.sprice{font-size:13.5px;margin-top:6px;opacity:.6;letter-spacing:.02em}
+.sprice b{font-weight:400;color:var(--coral-l);opacity:1}
+.srow.on .snum{opacity:1}
+.srow.on h3{color:var(--coral-l)}
+.sgo{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(251,241,234,.28);font-size:13.5px;letter-spacing:.03em;white-space:nowrap;transition:background .35s,color .35s,border-color .35s}
+.sgo svg{width:14px;height:14px;transition:transform .35s}
+.sgo:hover,.srow.on .sgo{background:var(--coral);border-color:var(--coral);color:var(--navy)}
+.sgo:hover svg{transform:translate(2px,-2px)}
+.port{position:sticky;top:max(110px,calc(50vh - 260px));justify-self:center;width:min(100%,460px);aspect-ratio:1;display:grid;place-items:center}
+.port-frame{position:relative;width:78%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--coral-d);
+  box-shadow:0 0 0 14px var(--coral),0 0 0 15px rgba(0,0,0,.15),0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.1)}
+.port-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14) rotate(-4deg);transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.75,.15,1)}
+.port-frame img.on{opacity:1;transform:none}
+.port-frame::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 16px 30px -10px rgba(60,20,8,.5);pointer-events:none}
+.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+.ring text{font-family:var(--serif);font-size:10.5px;letter-spacing:.2em;fill:var(--cream);opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}
+.port-cap{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:12.5px;letter-spacing:.06em;opacity:.5}
+@media (max-width:860px){
+  .svc{padding:84px 18px 80px}
+  .svc-in,.shead{grid-template-columns:minmax(0,1fr)}
+  .shead{margin-bottom:34px}
+  .slead{margin-top:16px;font-size:15px}
+  .port{display:none}
+  .srow{grid-template-columns:64px minmax(0,1fr);gap:0 16px;padding:20px 0;align-items:start}
+  .srow::before{display:none}
+  .sthumb{display:block;width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--coral);margin-top:4px}
+  .snum{display:none}
+  .srow h3{font-size:26px;transform:none!important;color:var(--cream)!important}
+  .sgo{grid-column:2;justify-self:start;margin-top:12px;height:40px}
+  .srow.on .sgo{background:none;border-color:rgba(251,241,234,.28);color:var(--cream)}
+}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}.port-frame img{transition:opacity .3s}}
+.nav.dark{background:rgba(30,40,70,.55);border-color:rgba(251,241,234,.14);color:var(--cream)}
+.nav.dark .btn{background:var(--coral);color:var(--navy)}
+.nav{transition:background .4s,color .4s,border-color .4s}
+
+/* ---------- работы: крошка терраццо складывается в сетку ---------- */
+.works{position:relative;height:260vh;background:var(--cream)}
+.wstage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(96px,13vh,120px) 6vw 0;overflow:hidden}
+.whead{position:relative;z-index:2;width:100%;max-width:1240px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:end;margin-bottom:clamp(22px,3.5vh,40px)}
+.whead .kicker{color:var(--coral-d)}
+.whead h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,min(4.2vw,6.4vh),58px);line-height:1.18;letter-spacing:.02em}
+.wnote{font-size:15px;line-height:1.6;opacity:.7;max-width:420px}
+.wgrid{--q:1;position:relative;width:min(100%,1240px,calc((100svh - clamp(96px,13vh,120px) - 190px) * 2.4 + 80px));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.wt{margin:0;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--coral-l);
+  box-shadow:0 calc(24px * var(--q) + 6px) calc(40px * var(--q) + 14px) -12px rgba(60,25,10,calc(.18 + .22 * var(--q)));
+  transform:translate3d(calc(var(--sx) * var(--q)),calc(var(--sy) * var(--q)),0) rotate(calc(var(--sr) * var(--q))) scale(calc(1 - .18 * var(--q)));will-change:transform}
+.wt img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.75,.15,1)}
+.wt:hover img{transform:scale(1.07)}
+@media (max-width:860px){
+  .works{height:230vh}
+  .wstage{padding:88px 18px 0}
+  .whead{grid-template-columns:minmax(0,1fr)}
+  .whead h2{font-size:30px}
+  .wnote{font-size:14px;margin-top:8px}
+  .wgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,calc((100svh - 88px - 280px) * .6 + 20px))}
+  .wt{border-radius:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .works{height:auto}.wstage{position:relative;height:auto;padding-bottom:90px}
+  .wgrid{--q:0!important;width:min(100%,1240px)}
+}
+
+/* ---------- салон ---------- */
+.salon{background:var(--coral);padding:clamp(90px,11vw,150px) 6vw}
+.salon-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
+.stext{position:sticky;top:120px}
+.salon .kicker{color:var(--navy);opacity:.7}
+.salon h2,.contacts h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.2vw,58px);line-height:1.18;letter-spacing:.02em}
+.sdesc{margin-top:20px;font-size:16px;line-height:1.65;max-width:440px}
+.pull{margin:34px 0 0;padding:26px 28px;border-radius:22px;background:rgba(251,241,234,.9);box-shadow:0 20px 40px -24px rgba(60,20,8,.5)}
+.pull blockquote{font-family:var(--serif);font-size:20px;line-height:1.5}
+.pull figcaption{margin-top:12px;font-size:13px;opacity:.65}
+.amen{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:22px}
+.amen li{padding:7px 16px;border-radius:999px;border:1px solid rgba(30,40,70,.3);font-size:13.5px}
+.sgal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.scol{display:flex;flex-direction:column;gap:18px}
+#scol2{margin-top:90px;transform:translate3d(0,var(--lift,0px),0)}
+.sp{margin:0;overflow:hidden;background:var(--coral-d);box-shadow:0 24px 44px -26px rgba(60,20,8,.6)}
+.sp.tall{aspect-ratio:4/5;border-radius:999px 999px 18px 18px}
+.sp.wide{aspect-ratio:3/2;border-radius:18px}
+.sp img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);opacity:0;transition:transform 1.4s cubic-bezier(.2,.75,.15,1),opacity .9s ease}
+.sgal.in .sp img{transform:none;opacity:1}
+.sgal.in .scol:nth-child(2) .sp img{transition-delay:.15s}
+.sgal.in .sp:nth-child(2) img{transition-delay:.3s}
+
+/* ---------- отзывы: колода карточек ---------- */
+.revs{background:var(--cream);padding:clamp(90px,11vw,150px) 6vw}
+.revs-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:center}
+.revs .kicker{color:var(--coral-d)}
+.big{font-family:var(--serif);font-size:clamp(110px,13vw,190px);line-height:1.1;letter-spacing:.02em}
+.rstars{color:var(--coral);font-size:22px;letter-spacing:.2em}
+.rmeta{margin-top:6px;font-size:15px;opacity:.7}
+.rall{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:14.5px;border-bottom:1px solid currentColor;padding-bottom:2px}
+.rall svg,.croute svg{width:14px;height:14px}
+.deck{position:relative;height:clamp(300px,30vw,360px)}
+.rcard{position:absolute;inset:0;margin:0;padding:clamp(28px,3.4vw,44px);border-radius:26px;background:#fff;display:flex;flex-direction:column;
+  box-shadow:0 26px 50px -30px rgba(60,25,10,.45),0 0 0 1px rgba(30,40,70,.06);
+  transform:translate3d(calc(var(--i) * 18px),calc(var(--i) * -16px),0) rotate(calc(var(--i) * 2.2deg)) scale(calc(1 - var(--i) * .04));
+  z-index:calc(10 - var(--i));transition:transform .7s cubic-bezier(.2,.75,.15,1),opacity .5s}
+.rcard:nth-child(2){background:#FDF6F1}.rcard:nth-child(3){background:#FFF9F5}.rcard:nth-child(4){background:#FCEFE8}
+.rcard.out{transform:translate3d(-60%,40px,0) rotate(-14deg);opacity:0}
+.rtopic{font-family:var(--serif);font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--coral-d)}
+.rcard blockquote{flex:1;display:flex;align-items:center;font-family:var(--serif);font-size:clamp(22px,2.3vw,32px);line-height:1.4;margin:14px 0}
+.rcard figcaption{font-size:13.5px;opacity:.65}
+.rst{color:var(--coral);letter-spacing:.12em;margin-right:8px}
+.dctl{display:flex;align-items:center;gap:20px;margin-top:34px}
+.dbtn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(30,40,70,.25);background:none;color:var(--navy);font:inherit;font-size:14px;cursor:pointer;transition:background .3s,color .3s}
+.dbtn:hover{background:var(--navy);color:var(--cream)}
+.dbtn svg{width:16px;height:16px}
+.dcount{font-family:var(--serif);font-size:15px;letter-spacing:.1em;opacity:.6}
+
+/* ---------- контакты ---------- */
+.contacts{background:var(--navy);color:var(--cream);padding:clamp(90px,11vw,150px) 6vw clamp(70px,8vw,110px)}
+.contacts-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(40px,6vw,96px);align-items:center}
+.contacts .kicker{color:var(--coral-l)}
+.contacts h2{font-size:clamp(42px,5.6vw,80px)}
+.cinfo{margin-top:36px;display:grid;gap:0}
+.cinfo div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid rgba(251,241,234,.14)}
+.cinfo dt{font-family:var(--serif);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--coral-l);padding-top:3px}
+.cinfo dd{font-size:17px;line-height:1.55}
+.cinfo a{border-bottom:1px solid rgba(251,241,234,.35)}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn.coral{background:var(--coral);color:var(--navy)}
+.btn.coral::before{background:var(--cream)}
+.btn.ghost{background:none;border:1px solid rgba(251,241,234,.3)}
+.btn.ghost::before{background:rgba(251,241,234,.12)}
+.cdoor{display:block;justify-self:center;width:min(100%,400px)}
+.cdoor figure{margin:0;aspect-ratio:4/5;border-radius:999px 999px 22px 22px;overflow:hidden;box-shadow:0 0 0 12px var(--coral),0 40px 70px -30px rgba(0,0,0,.7)}
+.cdoor img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.75,.15,1)}
+.cdoor:hover img{transform:scale(1.05)}
+.croute{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:30px;font-size:13.5px;opacity:.7;text-align:center}
+footer{background:var(--navy);color:var(--cream)}
+footer .demo{color:rgba(251,241,234,.5);border-top:1px solid rgba(251,241,234,.1);max-width:1240px;margin:0 auto;padding:24px 0 40px}
+@media (max-width:860px){
+  .salon,.revs,.contacts{padding:84px 18px}
+  .salon-in,.revs-in,.contacts-in{grid-template-columns:minmax(0,1fr)}
+  .stext{position:static}
+  .pull blockquote{font-size:18px}
+  .sgal{gap:10px}.scol{gap:10px}#scol2{margin-top:50px}
+  .rscore{text-align:center}
+  .deck{height:360px;margin-right:22px}
+  .dctl{justify-content:center}
+  .cinfo div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cbtns .btn{flex:1 1 100%;justify-content:center;height:52px}
+  .cdoor{width:min(80%,320px);margin-top:20px}
+  footer .demo{padding:24px 18px 40px}
+}
+@media (prefers-reduced-motion:reduce){.sp img{transform:none;opacity:1;transition:none}.rcard{transition:none}}
+
+/* временная заглушка */
+.next{padding:80px 6vw;color:#6b5a55;font-size:14px}
+.demo{padding:24px 6vw 40px;font-size:12px;color:#6b5a55}
+
+/* ---------- мобильная ---------- */
+@media (max-width:860px){
+  .nav{top:10px;width:calc(100% - 20px);grid-template-columns:1fr auto;padding:6px 6px 6px 20px}
+  .nav ul,.nav .btn{display:none}
+  .logo{justify-self:start;font-size:19px}
+  .burger{display:flex;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}
+  .burger i{width:16px;height:1.5px;background:var(--cream);transition:transform .3s}
+  .menu-open .burger i:first-child{transform:translateY(3.25px) rotate(45deg)}
+  .menu-open .burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+  .mmenu{position:fixed;inset:0;z-index:40;background:rgba(226,133,106,.97);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;opacity:0;pointer-events:none;transition:opacity .35s}
+  .menu-open .mmenu{opacity:1;pointer-events:auto}
+  .mmenu a{font-family:var(--serif);font-size:36px;letter-spacing:.1em;line-height:1.4}
+  .mmenu .btn{margin-top:24px;font-family:var(--sans);letter-spacing:.04em}
+
+}
+@media (min-width:861px){.mmenu{display:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Главное меню">
+  <ul>
+    <li><a href="#uslugi">Услуги</a></li>
+    <li><a href="#raboty">Работы</a></li>
+    <li><a href="#salon">Салон</a></li>
+  </ul>
+  <a class="logo" href="#top">Марафет</a>
+  <a class="btn" href="https://wa.me/79160882948?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F" target="_blank" rel="noopener">Записаться</a>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+</nav>
+<div class="mmenu" id="mmenu">
+  <a href="#uslugi">Услуги</a><a href="#raboty">Работы</a><a href="#salon">Салон</a><a href="#otzyvy">Отзывы</a><a href="#kontakty">Контакты</a>
+  <a class="btn" href="https://wa.me/79160882948" target="_blank" rel="noopener">Записаться в WhatsApp</a>
+</div>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="wall">
+    <header class="htop">
+      <p class="eyebrow rise" style="--d:.05s">Салон красоты · ЖК «Лучи», Солнцево</p>
+      <h1 class="title rise" style="--d:.15s">Марафет</h1>
+      <p class="svcline rise" style="--d:.3s">Стрижки<i>·</i>окрашивание<i>·</i>ногти<i>·</i>брови и ресницы<i>·</i>массаж лица</p>
+    </header>
+    <div class="arches" id="arches">
+      <figure class="arch side" style="--d:.35s" data-depth="10"><img src="img/arch-hall.jpg" alt="Зал с арками и синими креслами"><figcaption>Зал</figcaption></figure>
+      <figure class="arch mid" style="--d:.2s" data-depth="16"><img src="img/arch-stairs.jpg" alt="Лестница и круглое окно в терракотовой стене"><figcaption>Лестница</figcaption></figure>
+      <figure class="arch side" style="--d:.45s" data-depth="10"><img src="img/arch-wash.jpg" alt="Мойки у арки"><figcaption>Мойки</figcaption></figure>
+    </div>
+  </div>
+  <div class="floor">
+    <div class="pill l rise" style="--d:.7s"><b>4,9 <small>★</small></b><span>72 оценки в 2ГИС</span></div>
+    <div class="ctas rise" style="--d:.6s">
+      <a class="btn" href="https://wa.me/79160882948?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F" target="_blank" rel="noopener">Записаться в WhatsApp
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn light" href="tel:+74994600503">+7 499 460-05-03</a>
+    </div>
+    <div class="pill r rise" style="--d:.8s"><b><i class="dot" id="dot"></i><small id="openNow">Открыто</small></b><span id="openTxt">ежедневно 10:00–21:00</span></div>
+  </div>
+</section>
+
+<section class="svc" id="uslugi">
+  <div class="svc-in">
+    <header class="shead">
+      <p class="kicker">Услуги</p>
+      <h2>Навести марафет —<br>в&nbsp;двух шагах от&nbsp;дома</h2>
+      <p class="slead">Волосы, ногти, брови, уход за&nbsp;лицом и&nbsp;телом&nbsp;— в&nbsp;одном салоне на&nbsp;первом этаже ЖК&nbsp;«Лучи». Полный прайс администратор пришлёт в&nbsp;WhatsApp и&nbsp;сразу подберёт мастера и&nbsp;время.</p>
+    </header>
+    <ol class="slist" id="slist">
+      <li class="srow on" data-k="0">
+        <img class="sthumb" src="img/svc-hair.jpg" alt="" loading="lazy">
+        <span class="snum">01</span>
+        <div class="sbody">
+          <h3>Волосы</h3>
+          <p class="stags"><span>стрижки</span><span>окрашивание</span><span>ботокс волос</span><span>укладки</span></p>
+          <p class="sprice">жен. стрижка <b>от 1 550 ₽</b> · муж. <b>от 1 000 ₽</b></p>
+        </div>
+        <a class="sgo" href="https://wa.me/79160882948?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%B2%D0%BE%D0%BB%D0%BE%D1%81%D1%8B" target="_blank" rel="noopener" aria-label="Записаться: волосы">Записаться
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+      </li>
+      <li class="srow" data-k="1">
+        <img class="sthumb" src="img/svc-nails.jpg" alt="" loading="lazy">
+        <span class="snum">02</span>
+        <div class="sbody">
+          <h3>Ногти</h3>
+          <p class="stags"><span>маникюр</span><span>покрытие гель-лаком</span><span>дизайн</span></p>
+          <p class="sprice">цену назовём в WhatsApp</p>
+        </div>
+        <a class="sgo" href="https://wa.me/79160882948?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%BC%D0%B0%D0%BD%D0%B8%D0%BA%D1%8E%D1%80" target="_blank" rel="noopener" aria-label="Записаться: ногти">Записаться
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+      </li>
+      <li class="srow" data-k="2">
+        <img class="sthumb" src="img/svc-brows.jpg" alt="" loading="lazy">
+        <span class="snum">03</span>
+        <div class="sbody">
+          <h3>Брови и взгляд</h3>
+          <p class="stags"><span>брови</span><span>ресницы</span><span>перманент</span></p>
+          <p class="sprice">цену назовём в WhatsApp</p>
+        </div>
+        <a class="sgo" href="https://wa.me/79160882948?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%B1%D1%80%D0%BE%D0%B2%D0%B8%20%D0%B8%20%D1%80%D0%B5%D1%81%D0%BD%D0%B8%D1%86%D1%8B" target="_blank" rel="noopener" aria-label="Записаться: брови и взгляд">Записаться
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+      </li>
+      <li class="srow" data-k="3">
+        <img class="sthumb" src="img/svc-body.jpg" alt="" loading="lazy">
+        <span class="snum">04</span>
+        <div class="sbody">
+          <h3>Лицо и тело</h3>
+          <p class="stags"><span>массаж лица</span><span>косметология</span><span>лазерная эпиляция</span></p>
+          <p class="sprice">цену назовём в WhatsApp</p>
+        </div>
+        <a class="sgo" href="https://wa.me/79160882948?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%BB%D0%B8%D1%86%D0%BE%20%D0%B8%20%D1%82%D0%B5%D0%BB%D0%BE" target="_blank" rel="noopener" aria-label="Записаться: лицо и тело">Записаться
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+      </li>
+      <li class="srow" data-k="4">
+        <img class="sthumb" src="img/svc-feet.jpg" alt="" loading="lazy">
+        <span class="snum">05</span>
+        <div class="sbody">
+          <h3>Стопы</h3>
+          <p class="stags"><span>педикюр</span><span>подолог</span></p>
+          <p class="sprice">цену назовём в WhatsApp</p>
+        </div>
+        <a class="sgo" href="https://wa.me/79160882948?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%3A%20%D0%BF%D0%B5%D0%B4%D0%B8%D0%BA%D1%8E%D1%80" target="_blank" rel="noopener" aria-label="Записаться: стопы">Записаться
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+      </li>
+    </ol>
+    <div class="port" aria-hidden="false">
+      <div class="port-frame">
+        <img src="img/svc-hair.jpg" alt="Рыжие локоны после окрашивания и укладки" class="on">
+        <img src="img/svc-nails.jpg" alt="Красный маникюр">
+        <img src="img/svc-brows.jpg" alt="Макияж с графичными стрелками">
+        <img src="img/svc-body.jpg" alt="Аппаратная процедура">
+        <img src="img/svc-feet.jpg" alt="Педикюр с красным покрытием">
+      </div>
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ringp" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
+        <text><textPath href="#ringp" textLength="549">МАРАФЕТ · ЖК «ЛУЧИ» · СОЛНЦЕВО · ЕЖЕДНЕВНО 10–21 · </textPath></text></svg>
+      <p class="port-cap" id="portCap">Работы мастеров салона</p>
+    </div>
+  </div>
+</section>
+
+<section class="works" id="raboty">
+  <div class="wstage">
+    <header class="whead">
+      <p class="kicker">Работы</p>
+      <h2>Собираем образ по&nbsp;кусочкам</h2>
+      <p class="wnote">Окрашивания, стрижки, укладки и&nbsp;маникюр мастеров «Марафета». Фото&nbsp;— из&nbsp;карточки салона в&nbsp;2ГИС.</p>
+    </header>
+    <div class="wgrid" id="wgrid">
+      <figure class="wt" style="--sx:-27.4vw;--sy:14.8vh;--sr:8deg"><img src="img/w00.jpg" alt="Пепельные локоны"></figure>
+      <figure class="wt" style="--sx:-25.5vw;--sy:19.7vh;--sr:-8deg"><img src="img/w01.jpg" alt="Маникюр с градиентом заката"></figure>
+      <figure class="wt" style="--sx:-16.9vw;--sy:36.5vh;--sr:-26deg"><img src="img/w02.jpg" alt="Ярко-рыжее каре"></figure>
+      <figure class="wt" style="--sx:2.6vw;--sy:15.4vh;--sr:-23deg"><img src="img/w03.jpg" alt="Синий маникюр"></figure>
+      <figure class="wt" style="--sx:11.4vw;--sy:17.4vh;--sr:-21deg"><img src="img/w04.jpg" alt="Мелкие кудри"></figure>
+      <figure class="wt" style="--sx:14.8vw;--sy:21.0vh;--sr:25deg"><img src="img/w05.jpg" alt="Длинные ногти с росписью"></figure>
+      <figure class="wt" style="--sx:-20.3vw;--sy:2.5vh;--sr:27deg"><img src="img/w06.jpg" alt="Пудрово-розовое каре"></figure>
+      <figure class="wt" style="--sx:-26.2vw;--sy:17.5vh;--sr:-12deg"><img src="img/w07.jpg" alt="Голубой маникюр"></figure>
+      <figure class="wt" style="--sx:-14.5vw;--sy:23.0vh;--sr:-11deg"><img src="img/w08.jpg" alt="Холодный блонд"></figure>
+      <figure class="wt" style="--sx:13.4vw;--sy:30.5vh;--sr:5deg"><img src="img/w09.jpg" alt="Радужный маникюр"></figure>
+      <figure class="wt" style="--sx:17.4vw;--sy:-1.7vh;--sr:3deg"><img src="img/w10.jpg" alt="Низкий пучок"></figure>
+      <figure class="wt" style="--sx:10.3vw;--sy:8.0vh;--sr:-16deg"><img src="img/w11.jpg" alt="Мятный и розовый маникюр"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="salon" id="salon">
+  <div class="salon-in">
+    <div class="stext">
+      <p class="kicker">Салон</p>
+      <h2>Терракота, арки и&nbsp;круглые окна</h2>
+      <p class="sdesc">Салон на&nbsp;первом этаже ЖК&nbsp;«Лучи»: тёплые стены, арки, лестница с&nbsp;круглым окном, синие кресла и&nbsp;пол из&nbsp;терраццо.</p>
+      <figure class="pull">
+        <blockquote>«Место приглянулось, чем-то похоже на&nbsp;кадры из&nbsp;фильма „Отель Гранд Будапешт“. Очень чуткий администратор, предложила чай/кофе с&nbsp;вкусными шоколадками…»</blockquote>
+        <figcaption>Отзыв в&nbsp;2ГИС, март 2025</figcaption>
+      </figure>
+      <ul class="amen"><li>Wi-Fi</li><li>Оплата картой</li><li>Вход с&nbsp;коляской</li></ul>
+    </div>
+    <div class="sgal" id="sgal">
+      <div class="scol">
+        <figure class="sp tall"><img src="img/salon-reception.jpg" alt="Белая стойка администратора и терракотовый коридор"></figure>
+        <figure class="sp wide"><img src="img/salon-hall.jpg" alt="Зал с синими креслами и зеркалами"></figure>
+      </div>
+      <div class="scol" id="scol2">
+        <figure class="sp wide"><img src="img/salon-arches.jpg" alt="Арки и мойки"></figure>
+        <figure class="sp tall"><img src="img/salon-window.jpg" alt="Лестница и круглое окно"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="revs" id="otzyvy">
+  <div class="revs-in">
+    <div class="rscore">
+      <p class="kicker">Отзывы</p>
+      <p class="big">4,9</p>
+      <p class="rstars" aria-label="5 звёзд">★★★★★</p>
+      <p class="rmeta">72 оценки и&nbsp;66 отзывов в&nbsp;2ГИС</p>
+      <a class="rall" href="https://2gis.ru/moscow/firm/70000001055089352/tab/reviews" target="_blank" rel="noopener">Все отзывы в&nbsp;2ГИС <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+    </div>
+    <div class="deckwrap">
+      <div class="deck" id="deck" aria-live="polite">
+      <figure class="rcard" style="--i:0">
+        <p class="rtopic">Сервис</p>
+        <blockquote>«Шикарный сервис!! … Очень вежливый персонал и&nbsp;качественная работа»</blockquote>
+        <figcaption><span class="rst">★★★★★</span> Отзыв в&nbsp;2ГИС, июнь 2024</figcaption>
+      </figure>
+      <figure class="rcard" style="--i:1" aria-hidden="true">
+        <p class="rtopic">Постоянные клиенты</p>
+        <blockquote>«Посещаю этот салон очень давно, около двух лет. Была, наверное, на&nbsp;всех услугах»</blockquote>
+        <figcaption><span class="rst">★★★★★</span> Отзыв в&nbsp;2ГИС, май 2024</figcaption>
+      </figure>
+      <figure class="rcard" style="--i:2" aria-hidden="true">
+        <p class="rtopic">Для всей семьи</p>
+        <blockquote>«Цены приемлемые, приходим уже не&nbsp;в&nbsp;первый раз и&nbsp;дети и&nbsp;взрослые довольны»</blockquote>
+        <figcaption><span class="rst">★★★★★</span> Отзыв в&nbsp;2ГИС, июль 2022</figcaption>
+      </figure>
+      <figure class="rcard" style="--i:3" aria-hidden="true">
+        <p class="rtopic">Чистота</p>
+        <blockquote>«Чистый и&nbsp;уютный салон…»</blockquote>
+        <figcaption><span class="rst">★★★★★</span> Отзыв в&nbsp;2ГИС, сентябрь 2021</figcaption>
+      </figure>
+      </div>
+      <div class="dctl">
+        <button class="dbtn" id="dnext" aria-label="Следующий отзыв">Следующий отзыв
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <span class="dcount"><b id="dnum">1</b> / 4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="kontakty">
+  <div class="contacts-in">
+    <div class="ctext">
+      <p class="kicker">Контакты</p>
+      <h2>Запишитесь в&nbsp;«Марафет»</h2>
+      <dl class="cinfo">
+        <div><dt>Адрес</dt><dd>Производственная улица, 10&nbsp;к1, 1&nbsp;этаж<br>ЖК&nbsp;«Лучи», Солнцево</dd></div>
+        <div><dt>Часы</dt><dd>Ежедневно, 10:00–21:00</dd></div>
+        <div><dt>Телефон</dt><dd><a href="tel:+74994600503">+7 499 460-05-03</a></dd></div>
+      </dl>
+      <div class="cbtns">
+        <a class="btn coral" href="https://wa.me/79160882948?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F" target="_blank" rel="noopener">Записаться в WhatsApp
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn ghost" href="https://vk.ru/ckmarafet" target="_blank" rel="noopener">ВКонтакте</a>
+      </div>
+    </div>
+    <a class="cdoor" href="https://2gis.ru/moscow/firm/70000001055089352" target="_blank" rel="noopener">
+      <figure><img src="img/facade.jpg" alt="Вход в салон с вывеской «Салон красоты Марафет»" loading="lazy"></figure>
+      <span class="croute">Ищите вывеску у&nbsp;входа · маршрут в&nbsp;2ГИС <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="demo">Демо-концепт сайта для салона красоты «Марафет» — не официальный сайт. Тексты, фото и отзывы (2021–2025) — из карточки салона в 2ГИС. Сделал Михаил Глазунов.</p>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
+  var burger = document.getElementById('burger');
+  burger.addEventListener('click', function(){
+    var o = document.body.classList.toggle('menu-open'); burger.setAttribute('aria-expanded', o);
+  });
+  document.querySelectorAll('#mmenu a').forEach(function(a){ a.addEventListener('click', function(){ document.body.classList.remove('menu-open'); }); });
+
+  function openState(){
+    var now = new Date(Date.now() + (new Date().getTimezoneOffset() + 180) * 60000);
+    var m = now.getHours() * 60 + now.getMinutes(), open = m >= 600 && m < 1260;
+    document.getElementById('dot').className = 'dot' + (open ? '' : ' off');
+    document.getElementById('openNow').textContent = open ? 'Открыто' : 'Закрыто';
+    document.getElementById('openTxt').textContent = open ? 'сегодня до 21:00' : 'откроемся в 10:00';
+  }
+  openState(); setInterval(openState, 60000);
+
+  /* услуги: круглое окно показывает выбранное направление */
+  var rows = [].slice.call(document.querySelectorAll('.srow')), pimgs = [].slice.call(document.querySelectorAll('.port-frame img'));
+  function pick(i){
+    rows.forEach(function(r, k){ r.classList.toggle('on', k === i); });
+    pimgs.forEach(function(m, k){ m.classList.toggle('on', k === i); });
+  }
+  rows.forEach(function(r, i){
+    r.addEventListener('mouseenter', function(){ pick(i); });
+    r.addEventListener('focusin', function(){ pick(i); });
+  });
+
+  /* работы: прокрутка собирает рассыпанные карточки в сетку */
+  var works = document.querySelector('.works'), wgrid = document.getElementById('wgrid'), wq = -1;
+  function worksTick(){
+    if (reduce) return;
+    var b = works.getBoundingClientRect(), p = Math.min(Math.max(-b.top / (b.height - innerHeight), 0), 1);
+    var t = Math.min(p / .72, 1), q = 1 - t * t * (3 - 2 * t);
+    q = Math.round(q * 1000) / 1000;
+    if (q !== wq){ wq = q; wgrid.style.setProperty('--q', q); }
+  }
+  addEventListener('scroll', function(){ requestAnimationFrame(worksTick); }, {passive:true});
+  addEventListener('resize', worksTick); worksTick();
+
+  /* салон: фото проявляются, правая колонка всплывает при прокрутке */
+  var sgal = document.getElementById('sgal'), scol2 = document.getElementById('scol2');
+  new IntersectionObserver(function(es, o){ es.forEach(function(e){ if (e.isIntersecting){ sgal.classList.add('in'); o.disconnect(); } }); }, {threshold:.15}).observe(sgal);
+  function salonTick(){
+    if (reduce || innerWidth < 861){ scol2.style.removeProperty('--lift'); return; }
+    var b = sgal.getBoundingClientRect(), p = (innerHeight - b.top) / (innerHeight + b.height);
+    scol2.style.setProperty('--lift', (Math.min(Math.max(p, 0), 1) * -120).toFixed(1) + 'px');
+  }
+  addEventListener('scroll', function(){ requestAnimationFrame(salonTick); }, {passive:true}); salonTick();
+
+  /* отзывы: колода — верхняя карточка уходит назад */
+  var deck = [].slice.call(document.querySelectorAll('.rcard')), dnum = document.getElementById('dnum'), cur = 0, busy = false, timer;
+  function nextCard(){
+    if (busy) return; busy = true;
+    var top = deck[cur]; top.classList.add('out');
+    setTimeout(function(){
+      cur = (cur + 1) % deck.length;
+      deck.forEach(function(c, k){
+        var i = (k - cur + deck.length) % deck.length;
+        c.style.setProperty('--i', i); c.setAttribute('aria-hidden', i ? 'true' : 'false');
+      });
+      top.classList.remove('out'); dnum.textContent = cur + 1; busy = false;
+    }, reduce ? 0 : 420);
+  }
+  function arm(){ clearInterval(timer); if (!reduce) timer = setInterval(nextCard, 6500); }
+  document.getElementById('dnext').addEventListener('click', function(){ nextCard(); arm(); });
+  var deckEl = document.getElementById('deck');
+  deckEl.addEventListener('click', function(){ nextCard(); arm(); });
+  deckEl.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  deckEl.addEventListener('mouseleave', arm);
+  arm();
+
+  /* навбар темнеет над тёмными секциями */
+  var nav = document.querySelector('.nav'), darks = [].slice.call(document.querySelectorAll('.svc,.contacts,footer'));
+  function navTone(){
+    var y = 40, d = darks.some(function(s){ var b = s.getBoundingClientRect(); return b.top < y && b.bottom > y; });
+    nav.classList.toggle('dark', d);
+  }
+  addEventListener('scroll', navTone, {passive:true}); navTone();
+
+  /* арки: глубина от курсора */
+  var arches = [].slice.call(document.querySelectorAll('.arch'));
+  if (!reduce && matchMedia('(hover:hover)').matches){
+    document.getElementById('hero').addEventListener('pointermove', function(e){
+      var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      arches.forEach(function(a){
+        var d = +a.dataset.depth;
+        a.style.setProperty('--px', (-x * d) + 'px'); a.style.setProperty('--py', (-y * d * .6) + 'px');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
