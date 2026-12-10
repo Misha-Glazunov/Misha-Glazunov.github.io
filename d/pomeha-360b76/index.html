@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ПОМЕХА — лейбл электроники, который сбивает сигнал</title>
+<meta name="description" content="Концепт: независимый лейбл тяжёлой электроники ПОМЕХА. Релизы, артисты, лайвы.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Tektur;font-weight:700;font-display:swap;src:url(fonts/tektur-cyrillic-700-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Tektur;font-weight:700;font-display:swap;src:url(fonts/tektur-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Tektur;font-weight:900;font-display:swap;src:url(fonts/tektur-cyrillic-900-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Tektur;font-weight:900;font-display:swap;src:url(fonts/tektur-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Unb;font-weight:300 400;font-display:swap;src:url(fonts/unbounded-cyrillic-300-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Unb;font-weight:300 400;font-display:swap;src:url(fonts/unbounded-latin-300-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:JBM;font-weight:400 500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:JBM;font-weight:400 500;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+
+:root{--bg:#050607;--ink:#e6edf0;--mute:#7d878d;--line:rgba(230,237,240,.14);--sig:#2b5bff;--cy:#7ff3ff;
+  --display:Unb,system-ui,sans-serif;--mono:JBM,ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:var(--mono);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+
+/* ---------- шапка ---------- */
+.top{position:fixed;z-index:30;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+  padding:22px 28px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.top .logo{font-family:var(--display);font-weight:300;font-size:13px;letter-spacing:.08em}
+.top .logo sup{font-family:var(--mono);font-weight:400;font-size:8px;margin-left:3px;color:var(--mute)}
+.top nav{display:flex;gap:26px;align-items:center}
+.top nav a,.top nav button{display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.burger{display:inline-grid;gap:3px}.burger i{display:block;width:12px;height:1px;background:currentColor}
+
+/* ---------- меню ---------- */
+.menu{position:fixed;z-index:40;top:14px;right:14px;width:min(330px,calc(100vw - 28px));padding:12px;
+  background:rgba(8,10,12,.86);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.menu.on{clip-path:inset(0 0 0 0);pointer-events:auto}
+.menu .mh{display:flex;justify-content:space-between;color:var(--mute);padding:4px 6px 12px}
+.menu ul{list-style:none}
+.menu li a{display:flex;justify-content:space-between;padding:7px 8px;border-top:1px solid var(--line);transition:background .15s,color .15s}
+.menu li:last-child a{border-bottom:1px solid var(--line)}
+.menu li a:hover,.menu li a.cur{background:var(--sig);color:#fff}
+.menu .soc{display:grid;gap:5px;padding:16px 8px 4px;color:var(--mute)}
+.menu .soc a:hover{color:var(--ink)}
+.menu .soc a::before{content:"— ";opacity:.5}
+
+/* ---------- hero ---------- */
+.hero{position:relative;z-index:10;height:100vh;height:100svh;pointer-events:none}
+.hero .name{position:absolute;left:28px;top:50%;translate:0 -50%}
+.hero h1{font-family:var(--display);font-weight:300;font-size:clamp(34px,4.4vw,72px);line-height:1.25;letter-spacing:.02em;
+  text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.hero .sub{margin-top:8px;font-size:11px;letter-spacing:.16em;color:var(--mute);text-transform:uppercase;line-height:1.6}
+.hero .about{position:absolute;right:28px;top:50%;translate:0 -50%;max-width:310px;font-size:11.5px;line-height:1.75;letter-spacing:.12em;text-transform:uppercase;text-align:left}
+.hero .about b{font-weight:500;color:var(--cy)}
+.hud{position:absolute;bottom:22px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);line-height:1.8}
+.hud.l{left:28px}.hud.r{right:28px;text-align:right}
+.hud .v{color:var(--ink)}
+.scr{display:inline-block;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{translate:0 4px}}
+.hint{position:absolute;left:50%;bottom:22px;translate:-50% 0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);
+  border:1px solid var(--line);padding:6px 10px;transition:opacity .6s}
+.hint.off{opacity:0}
+
+/* ---------- заглушка следующего блока ---------- */
+.next{position:relative;z-index:10;height:60vh;display:grid;place-items:center;color:var(--mute);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  background:linear-gradient(transparent,var(--bg) 40%)}
+
+
+/* ---------- релизы ---------- */
+body{transition:color .4s}
+.top,.top a,.top button{transition:color .4s}
+body.light .top{color:#0d0f11}
+body.light .top .logo sup{color:#6b7177}
+.rel{position:relative;z-index:10;height:560vh;pointer-events:none}
+.rel-st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#0d0f11;pointer-events:none;opacity:0;transition:opacity .5s}
+body.light .rel-st{opacity:1}
+.rel-st a,.rel-st button,.rel-st li{pointer-events:auto}
+.rel-list{position:absolute;left:28px;top:50%;translate:0 -50%;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.rel-list h2{font-family:var(--display);font-weight:300;font-size:clamp(26px,2.4vw,38px);line-height:1.3;letter-spacing:.02em;text-transform:uppercase;margin-bottom:12px}
+.rel-list ol{list-style:none;display:grid;gap:3px}
+.rel-list li{cursor:pointer;color:#7a8187;display:flex;gap:8px;align-items:center;transition:color .2s}
+.rel-list li::before{content:"";width:6px;height:6px;background:currentColor;opacity:0;transition:opacity .2s}
+.rel-list li.on{color:#0d0f11}.rel-list li.on::before{opacity:1}
+.rel-list li:hover{color:#0d0f11}
+.rel-info{position:absolute;right:28px;bottom:64px;width:min(340px,30vw);font-size:11px;line-height:1.7;letter-spacing:.1em;text-transform:uppercase}
+.rel-info .k{color:#6b7177;display:flex;justify-content:space-between;border-bottom:1px solid rgba(13,15,17,.15);padding-bottom:6px;margin-bottom:10px}
+.rel-info .ar{font-size:11px}
+.rel-info h3{font-family:var(--display);font-weight:300;font-size:clamp(22px,2vw,30px);line-height:1.35;letter-spacing:.02em;margin:2px 0 8px}
+.rel-info p{letter-spacing:.06em;font-size:12.5px;line-height:1.6;color:#2b3035}
+.rel-info ul{list-style:none;margin:10px 0 14px;color:#6b7177}
+.rel-info ul li::before{content:attr(data-n) "  "}
+.rel-info .act{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;background:#0d0f11;color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;transition:background .2s}
+.btn:hover{background:var(--sig)}
+.btn.ghost{background:none;color:#0d0f11;border:1px solid rgba(13,15,17,.3)}
+.btn.ghost:hover{background:#0d0f11;color:#fff}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:10px}
+.eq i{width:2px;height:3px;background:currentColor}
+.btn.on .eq i{animation:eq .5s ease-in-out infinite alternate}
+.btn.on .eq i:nth-child(2){animation-delay:-.2s}.btn.on .eq i:nth-child(3){animation-delay:-.35s}.btn.on .eq i:nth-child(4){animation-delay:-.1s}
+@keyframes eq{to{height:10px}}
+.rel-info .sw{animation:sw .6s cubic-bezier(.2,.7,.1,1)}
+@keyframes sw{from{clip-path:inset(0 0 100% 0);translate:0 12px}to{clip-path:inset(0);translate:0}}
+.rel-count{position:absolute;left:28px;bottom:22px;font-size:10px;letter-spacing:.16em;color:#6b7177}
+.rel-count b{font-family:var(--display);font-weight:300;font-size:44px;letter-spacing:0;color:#0d0f11;line-height:1.3;vertical-align:-6px;margin-right:6px}
+.rel-bar{position:absolute;left:50%;bottom:30px;translate:-50% 0;width:180px;height:1px;background:rgba(13,15,17,.15)}
+.rel-bar i{position:absolute;inset:0 auto 0 0;width:0;background:#0d0f11}
+@media (max-width:760px){
+  .rel-list{left:16px;top:70px;translate:none}
+  .rel-list h2{font-size:22px;margin-bottom:6px}.rel-list li{font-size:9.5px;display:none}.rel-list li.on{display:flex}
+  .rel-info{left:16px;right:16px;bottom:20px;width:auto}
+  .rel-info p,.rel-info ul{display:none}
+  .rel-count,.rel-bar{display:none}
+}
+
+/* ---------- полёт ---------- */
+.fly{position:relative;z-index:10;height:800vh;pointer-events:none}
+.fly-st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;opacity:0;transition:opacity .5s}
+body.fly .fly-st{opacity:1}
+.fp{position:absolute;left:28px;top:50%;translate:0 -50%;max-width:380px;padding-left:22px;font-size:11px;line-height:1.75;letter-spacing:.12em;text-transform:uppercase;
+  opacity:0;transition:opacity .5s,translate .7s cubic-bezier(.2,.7,.1,1);text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.fp::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:rgba(230,237,240,.5)}
+.fp::after{content:"";position:absolute;left:-3px;top:0;width:7px;height:7px;background:var(--ink)}
+.fp.on{opacity:1;translate:0 -50%;pointer-events:auto}
+.fp:not(.on){translate:-14px -50%}
+.fp h2{font-size:11px;font-weight:500;letter-spacing:.16em;color:var(--cy);margin-bottom:12px}
+.fp p+p{margin-top:12px}
+.fp .big{font-family:var(--display);font-weight:300;font-size:clamp(26px,2.6vw,40px);line-height:1.3;letter-spacing:.02em;text-transform:uppercase}
+.fp .stats{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline}
+.fp .stats b{font-family:var(--display);font-weight:300;font-size:clamp(30px,3vw,48px);line-height:1.3;letter-spacing:0}
+.fp a{color:var(--cy)}
+.fp.r{left:auto;right:28px}
+.fp ul{list-style:none;display:grid;gap:2px}
+.fp li{display:flex;justify-content:space-between;gap:24px;padding:5px 0;border-bottom:1px solid rgba(230,237,240,.14)}
+.fp li span:last-child{color:var(--mute)}
+.fly-hud{position:absolute;left:28px;right:28px;bottom:22px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.fly-hud .v{color:var(--ink)}
+@media (max-width:760px){
+  .fp{left:16px;right:16px;top:auto;bottom:56px;translate:none;max-width:none;font-size:10px;padding:14px 14px 14px 22px;background:rgba(5,6,7,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .fp.on{translate:none}.fp:not(.on){translate:0 14px}
+  .fp.r{right:16px;left:16px}
+  .fly-hud{left:16px;right:16px}
+}
+
+/* ---------- финал ---------- */
+.fin{position:relative;z-index:10;height:200vh;pointer-events:none}
+.fin-st{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;opacity:0;transition:opacity .6s}
+body.fin .fin-st{opacity:1}
+body.fin .fin-st .fin-c,body.fin .fin-st footer{pointer-events:auto}
+.fin-c{text-align:center;width:min(620px,calc(100vw - 32px));text-shadow:0 2px 18px rgba(30,0,0,.9)}
+.fin-c .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffb39a}
+.fin-c h2{font-family:var(--display);font-weight:300;font-size:clamp(20px,2.9vw,44px);line-height:1.3;letter-spacing:.02em;text-transform:uppercase;margin:10px -80px 12px;
+  text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.fin-c .s{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#e9d2cc}
+form.demo{margin:26px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;
+  background:rgba(14,3,3,.62);border:1px solid rgba(255,140,110,.22);padding:12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+form.demo label{display:grid;gap:4px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#c99a90}
+form.demo input{font:inherit;font-size:13px;letter-spacing:.02em;text-transform:none;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,140,110,.25);padding:10px;outline:0;transition:border-color .2s}
+form.demo input:focus{border-color:#ff5a2a}
+form.demo .g{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+form.demo .g span{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#c99a90;margin-right:4px}
+form.demo .g label{display:block}
+form.demo .g input{position:absolute;opacity:0;pointer-events:none}
+form.demo .g i{display:inline-block;font-style:normal;font-size:10px;letter-spacing:.12em;padding:6px 10px;border:1px solid rgba(255,140,110,.3);color:#f2d9d2;cursor:pointer;transition:background .15s,color .15s}
+form.demo .g input:checked+i{background:#ff3b1f;border-color:#ff3b1f;color:#fff}
+form.demo .g input:focus-visible+i{outline:1px solid #fff}
+form.demo button{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:13px 14px;background:#ff3b1f;color:#fff;font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s}
+form.demo button:hover{background:#fff;color:#c4140c}
+form.demo button .dot{background:#fff;box-shadow:0 0 10px #fff}
+.sent{display:none;margin:26px auto 0;padding:18px;border:1px solid rgba(255,140,110,.3);background:rgba(14,3,3,.62);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.sent b{display:block;font-family:var(--display);font-weight:300;font-size:26px;letter-spacing:.02em;margin-bottom:6px}
+.sent .bar{height:2px;background:rgba(255,255,255,.15);margin:12px 0 8px;position:relative;overflow:hidden}
+.sent .bar i{position:absolute;inset:0;background:#ff3b1f;transform-origin:left;animation:tx 2.2s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes tx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sent small{color:#c99a90;font-size:9.5px}
+.done form.demo{display:none}.done .sent{display:block}
+.fin footer{position:absolute;left:28px;right:28px;bottom:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c99a90}
+.fin footer nav{display:flex;gap:18px}
+.fin footer a:hover{color:#fff}
+@media (max-width:760px){
+  form.demo{grid-template-columns:1fr}
+  .fin footer{left:16px;right:16px;bottom:12px;font-size:9px}
+  .fin-c h2{font-size:19px;margin:10px 0 12px;-webkit-mask-size:2px 2px;mask-size:2px 2px}
+}
+
+@media (max-width:760px){
+  .top{padding:16px 16px}.top nav{gap:16px}.top nav .demo span{display:none}
+  .hero .name{left:16px;top:auto;bottom:118px;translate:none}
+  .hero .about{right:auto;left:16px;top:84px;translate:none;max-width:260px;font-size:10px}
+  .hud.l{left:16px}.hud.r{right:16px}.hint{display:none}
+}
+
+/* буквы из точек, как на светодиодном табло */
+.top .logo,.hero h1,.rel-list h2,.rel-info h3,.rel-count b,.fp .big,.fp .stats b,.fin-c h2,.sent b{
+  -webkit-mask:radial-gradient(circle,#000 50%,transparent 68%) 0 0/3px 3px;mask:radial-gradient(circle,#000 50%,transparent 68%) 0 0/3px 3px}
+.top .logo{-webkit-mask-size:2px 2px;mask-size:2px 2px}
+/* весь текст капсом, как на референсе; ввод в форму — как набрал (ссылки) */
+body{text-transform:uppercase}
+input::placeholder,textarea::placeholder{text-transform:uppercase}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="logo" href="#">ПОМЕХА<sup>®</sup></a>
+  <nav>
+    <a class="demo" href="#demo" data-scr><span>Прислать демо</span><i class="dot"></i></a>
+    <button id="mOpen" aria-expanded="false" aria-controls="menu"><span data-scr>Меню</span> <span class="burger"><i></i><i></i></span></button>
+  </nav>
+</header>
+
+<aside class="menu" id="menu" aria-label="Меню">
+  <div class="mh"><span>Навигация</span><button id="mClose">Закрыть ×</button></div>
+  <ul>
+    <li><a class="cur" href="#"><span data-scr>Главная</span><span>01</span></a></li>
+    <li><a href="#releases"><span data-scr>Релизы</span><span>02</span></a></li>
+    <li><a href="#artists"><span data-scr>Артисты</span><span>03</span></a></li>
+    <li><a href="#live"><span data-scr>Лайвы</span><span>04</span></a></li>
+    <li><a href="#demo"><span data-scr>Прислать демо</span><span>05</span></a></li>
+  </ul>
+  <div class="soc"><a href="#">Bandcamp</a><a href="#">SoundCloud</a><a href="#">Telegram</a></div>
+</aside>
+
+<main>
+  <section class="hero" aria-label="ПОМЕХА">
+    <div class="name">
+      <h1 data-scr>ПОМЕХА</h1>
+      <p class="sub" data-scr>// независимый лейбл<br>// с 2019 · 47 релизов</p>
+    </div>
+    <p class="about" data-scr>Тяжёлая электроника, которая <b>сбивает сигнал</b>. Выпускаем техно, индастриал и&nbsp;шум для&nbsp;тех, кто слушает громко.</p>
+    <div class="hud l">Сигнал <span class="v" id="hSig">—</span><br>X/Y <span class="v" id="hXY">000 · 000</span></div>
+    <div class="hint" id="hint">Проведи курсором по лицу</div>
+    <div class="hud r">Каталог 2019—2026<br><span class="scr">↓</span> Листай</div>
+  </section>
+  <section class="rel" id="releases" aria-label="Релизы">
+    <div class="rel-st">
+      <div class="rel-list"><h2>Релизы</h2><ol id="relList"></ol></div>
+      <div class="rel-info" id="relInfo" aria-live="polite"></div>
+      <div class="rel-count"><b id="relN">01</b>/ 05 · каталог</div>
+      <div class="rel-bar"><i id="relBar"></i></div>
+    </div>
+  </section>
+  <section class="fly" id="fly" aria-label="О лейбле и артисты">
+    <div class="fly-st">
+      <div class="fp" data-a="0.04" data-b="0.24">
+        <h2 data-scr>// О лейбле</h2>
+        <p class="big" data-scr>Это цех, а&nbsp;не&nbsp;офис.</p>
+        <p>Свой пресс винила, своя комната мастеринга и&nbsp;одна политика: никаких хитов. Ищем звук, после которого колонки нужно проверять.</p>
+        <p><a href="#demo">› Как мы работаем</a></p>
+      </div>
+      <div class="fp r" data-a="0.26" data-b="0.46">
+        <h2 data-scr>// В цифрах</h2>
+        <div class="stats"><b>47</b><span>релизов с&nbsp;2019</span><b>19</b><span>артистов в&nbsp;ростере</span><b>3</b><span>тиража раскуплены за&nbsp;сутки</span><b>0</b><span>компромиссов на&nbsp;мастеринге</span></div>
+      </div>
+      <div class="fp" data-a="0.56" data-b="0.8" id="artists">
+        <h2 data-scr>// Артисты</h2>
+        <ul>
+          <li><span data-scr>Ноль Кельвин</span><span>техно</span></li>
+          <li><span data-scr>Цех №9</span><span>индастриал</span></li>
+          <li><span data-scr>Октава-Х</span><span>рейв</span></li>
+          <li><span data-scr>Тихий час</span><span>эмбиент</span></li>
+          <li><span data-scr>ГУЛ</span><span>нойз</span></li>
+          <li><span data-scr>Мира Ток</span><span>электро</span></li>
+          <li><span data-scr>Сигнал/Шум</span><span>брейкс</span></li>
+        </ul>
+      </div>
+      <div class="fp r" data-a="0.84" data-b="1.01">
+        <h2 data-scr>// Внизу горит свет</h2>
+        <p class="big" data-scr>Там ждут твоё демо.</p>
+      </div>
+      <div class="fly-hud"><span id="fZone">Цех</span><span>Высота <span class="v" id="fAlt">+000 м</span></span></div>
+    </div>
+  </section>
+  <section class="fin" id="demo" aria-label="Прислать демо">
+    <div class="fin-st">
+      <div class="fin-c" id="finC">
+        <p class="k" data-scr>// Приём демо открыт</p>
+        <h2 data-scr>Пришли демо.<br>Послушаем громко.</h2>
+        <p class="s">Отвечаем каждому за&nbsp;7&nbsp;дней. Без&nbsp;шаблонных&nbsp;отказов.</p>
+        <form class="demo" id="demoF">
+          <label>Имя или проект<input name="n" required autocomplete="nickname" placeholder="Сигнал/Шум"></label>
+          <label>Ссылка на трек<input name="u" type="url" required placeholder="https://…"></label>
+          <div class="g" role="radiogroup" aria-label="Жанр"><span>Жанр</span>
+            <label><input type="radio" name="g" value="техно" checked><i>Техно</i></label>
+            <label><input type="radio" name="g" value="индастриал"><i>Индастриал</i></label>
+            <label><input type="radio" name="g" value="эмбиент"><i>Эмбиент</i></label>
+            <label><input type="radio" name="g" value="нойз"><i>Нойз</i></label>
+            <label><input type="radio" name="g" value="другое"><i>Другое</i></label>
+          </div>
+          <button type="submit"><span>Отправить сигнал</span><i class="dot"></i></button>
+        </form>
+        <div class="sent" role="status"><b>Сигнал принят</b><span id="sentTxt">Слушаем на полной громкости</span><div class="bar"><i></i></div><small>Это концепт-сайт: форма ничего никуда не отправляет</small></div>
+      </div>
+      <footer><span>© ПОМЕХА 2019—2026 · концепт</span><nav><a href="#">Bandcamp</a><a href="#">SoundCloud</a><a href="#">Telegram</a></nav><a href="https://glazdesign.ru">Дизайн и код — glazdesign.ru</a></footer>
+    </div>
+  </section>
+</main>
+
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
