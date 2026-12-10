@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Красный Лёд — крафтовый тоник без алкоголя</title>
+<meta name="description" content="Концепт: крафтовый тоник «Красный Лёд». История бармена, который искал вкус, от которого просыпаешься.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/dela-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="story/w/01_hall-bg.webp" as="image">
+<style>
+@font-face{font-family:Dela;font-display:swap;src:url(fonts/dela-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Dela;font-display:swap;src:url(fonts/dela-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:Geologica;font-weight:300 500;font-display:swap;src:url(fonts/geologica-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;font-weight:300 500;font-display:swap;src:url(fonts/geologica-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:JBM;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:JBM;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:JBM;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:JBM;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+
+:root{
+  --red:#e1251b; --ink:#111; --cream:#f2ead9; --paper:#ece3cf; --cyan:#3ee6e0;
+  --display:Dela,system-ui,sans-serif; --body:Geologica,system-ui,sans-serif; --mono:JBM,ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --wrap:min(1240px,92vw);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;-webkit-font-smoothing:antialiased}
+body{min-height:100vh}
+main{overflow-x:clip;position:relative}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* бумажное зерно поверх всей ленты */
+body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- вступление: лист уезжает вверх, нижняя кромка — штрихами ---------- */
+#intro{position:fixed;inset:0;z-index:50;background:var(--cream);pointer-events:none;transition:translate 1.5s cubic-bezier(.7,0,.2,1)}
+#intro::after{content:"";position:absolute;left:0;right:0;top:100%;height:40vh;background:var(--cream);
+  -webkit-mask:url(story/w/streak.webp) top/100% 100%;mask:url(story/w/streak.webp) top/100% 100%;transform:scaleY(-1)}
+#intro b{position:absolute;left:50%;top:50%;translate:-50% -50%;font:400 14px/1 var(--mono);letter-spacing:.2em;color:var(--red)}
+.ready #intro{translate:0 -145vh}
+
+/* ---------- навбар: манга-плашка ---------- */
+.nav{position:fixed;z-index:30;top:16px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:4px;
+  padding:5px 5px 5px 16px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+.logo{font:15px/1 var(--display);margin-right:12px;padding-top:2px}
+.logo b{font-weight:400;color:var(--red)}
+.nav a.l{font-size:14px;font-weight:500;padding:9px 12px}
+.nav a.l:hover{color:var(--red)}
+.tag{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--cream);background:var(--ink);padding:9px 12px;margin-left:4px}
+.ls{display:inline-flex;overflow:hidden;vertical-align:top}
+.ls span{display:inline-block;position:relative;transition:transform .45s var(--ease);transition-delay:calc(var(--i)*18ms)}
+.ls span::after{content:attr(data-c);position:absolute;left:0;top:100%}
+a:hover>.ls span{transform:translateY(-100%)}
+
+/* ---------- лента: панели разного размера, наезжают друг на друга ---------- */
+.strip{width:var(--wrap);margin:0 auto;padding:110px 0 0;position:relative}
+.pn{position:relative;margin:0;width:var(--w,100%);margin-left:var(--ml,0)}
+.stage{position:relative;aspect-ratio:var(--ar,16/9);overflow:hidden;container-type:size;background:#111;
+  border:3px solid var(--ink);box-shadow:9px 9px 0 var(--ink)}
+/* .art — весь кадр 16:9 с запасом 12 % под параллакс, кадрируется точкой --fx/--fy */
+.art{--aw:max(calc(var(--z,1.12)*100cqw),calc(var(--z,1.12)*177.78cqh));position:absolute;aspect-ratio:16/9;width:var(--aw);
+  left:calc((100cqw - var(--aw))*var(--fx,.5));top:calc((100cqh - var(--aw)*.5625)*var(--fy,.5));will-change:transform}
+.art>img{position:absolute;width:100%;height:auto}
+.art>img.bg{inset:0;height:100%;object-fit:cover}
+.art>img.ly{will-change:transform}
+/* «растянутые пиксели» над верхней кромкой панели: первый ряд картинки тянется полосами */
+.str{position:absolute;left:3px;right:3px;bottom:calc(100% - 3px);height:var(--sh,14vw);pointer-events:none;z-index:1;
+  background-repeat:no-repeat;background-size:100% 40000%;background-position:50% 0;
+  -webkit-mask:url(story/w/streak.webp) bottom/100% 100%;mask:url(story/w/streak.webp) bottom/100% 100%;
+  transform-origin:50% 100%;transform:scaleY(0);will-change:transform}
+
+/* пузыри и звукоподражания */
+.bub{position:absolute;z-index:4;max-width:330px;padding:13px 17px 15px;background:var(--cream);color:var(--ink);
+  border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font:500 clamp(16px,1.35vw,20px)/1.32 var(--body);rotate:var(--r,-1.2deg);will-change:transform}
+.bub .no{display:block;margin-bottom:6px;font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--red)}
+.bub a{display:inline-block;margin-top:12px;padding:10px 16px;background:var(--red);color:var(--cream);border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);font:400 15px/1 var(--display);transition:translate .2s,box-shadow .2s}
+.bub a:hover{translate:-2px -2px;box-shadow:5px 5px 0 var(--ink)}
+.sfx{position:absolute;z-index:4;font:400 clamp(40px,6.4vw,110px)/1 var(--display);color:var(--cream);-webkit-text-stroke:2px var(--ink);
+  paint-order:stroke fill;text-shadow:.05em .05em 0 var(--ink);rotate:var(--r);white-space:nowrap;scale:.3;opacity:0;pointer-events:none;
+  transition:opacity .2s,scale .5s cubic-bezier(.3,1.8,.5,1)}
+.sfx.on{opacity:1;scale:1;animation:shake .5s steps(4) infinite}
+@keyframes shake{0%{translate:0 0}25%{translate:-3px 2px}50%{translate:2px -2px}75%{translate:-1px -3px}100%{translate:3px 1px}}
+.sfx.cy{color:var(--cyan)}.sfx.rd{color:var(--red)}
+
+/* 01 — обложка */
+.p1 h1{position:absolute;z-index:5;left:0;right:0;top:-.42em;text-align:center;pointer-events:none;
+  font:400 clamp(54px,10.6vw,170px)/1.08 var(--display);letter-spacing:-.01em;color:var(--cream);
+  -webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:.045em .045em 0 var(--ink);will-change:transform}
+.p1 h1 .w{display:inline-block;padding:0 .06em;white-space:nowrap}
+.p1 h1 .c{display:inline-block;opacity:0;translate:0 -.6em;rotate:-8deg;transition:opacity .25s,translate .7s cubic-bezier(.3,1.6,.5,1),rotate .7s cubic-bezier(.3,1.6,.5,1)}
+.p1 h1 .w+.w .c{color:var(--cyan)}
+.ready .p1 h1 .c{opacity:1;translate:0 0;rotate:0deg;transition-delay:calc(.9s + var(--i)*55ms)}
+.glow{position:absolute;z-index:1;left:54.4%;top:57%;width:30%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(62,230,224,.55),rgba(62,230,224,.16) 45%,transparent);mix-blend-mode:screen;opacity:var(--g,.5)}
+.p1 .bub{left:-1.5%;bottom:7%;--r:-1.5deg}
+/* 02 — полоса с глазами, наезжает на обложку */
+.p2{--w:74%;--ml:26%;margin-top:-8%;z-index:2}
+.p2 .stage{--ar:16/4.6}
+.p2 .art{--fy:.47}
+.p2 .bub{left:-27%;top:52%;--r:1.4deg}
+/* 03 — налив */
+.p3{--w:66%;margin-top:9%;z-index:3}
+.p3 .bub{right:-6%;top:-10%;--r:-1.4deg}
+.p3 .sfx{left:50%;top:8%}
+/* 04 — лёд, высокая панель справа, наезжает на налив */
+.p4{--w:40%;--ml:60%;margin-top:-20%;z-index:4}
+.p4 .stage{--ar:4/5}
+.p4 .art{--fx:.52;--fy:.3}
+.p4 .bub{left:-42%;bottom:6%;--r:1.2deg}
+.p4 .sfx{right:-4%;top:5%}
+/* 05 — вихрь во всю ширину окна, ломает ленту */
+.p5{width:100vw;margin-left:calc((var(--wrap) - 100vw)/2);margin-top:12%;z-index:5}
+.p5 .stage{border-left:0;border-right:0;box-shadow:none}
+.art canvas.amb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.art canvas.pour{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.p5 canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.p5 .bub{right:6vw;top:14%;--r:-1deg}
+.p5 .sfx{left:7vw;top:12%}
+/* 06 — линейка */
+.p6{--w:84%;--ml:8%;margin-top:-5%;z-index:6}
+.p6 .art{--fy:.55}
+.p6 .bub{left:-7%;top:10%;--r:1.4deg}
+/* 07 — тост + врезка с портретом */
+.p7{margin-top:10%;z-index:7}
+.p7 .art{--fx:.3}
+.p7 .bub{right:4%;bottom:8%;--r:-1.2deg}
+.ins{position:absolute;z-index:5;left:-2.5%;top:-11%;width:22%;will-change:transform}
+.ins .stage{--ar:1/1;box-shadow:6px 6px 0 var(--ink)}
+.ins .art{--z:4;--fx:.273;--fy:.39}
+.ly.x{clip-path:inset(var(--cl,100%) 0 0 0)}
+
+/* ---------- блок «Вкусы»: три карточки, цвет заливает от курсора ---------- */
+.tastes{width:var(--wrap);margin:16vh auto 0;position:relative}
+.t-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
+.t-head .k{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.t-head h2{font:400 clamp(40px,6.2vw,96px)/1.08 var(--display);letter-spacing:-.01em;padding-bottom:.06em}
+.t-head h2 em{font-style:normal;color:var(--cream);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:.05em .05em 0 var(--ink)}
+.t-head p{max-width:300px;font:500 16px/1.4 var(--body);padding-bottom:10px}
+.tg{display:flex;gap:18px;height:min(78vh,720px);min-height:560px}
+.tc{--c:var(--cyan);position:relative;flex:1;min-width:0;overflow:hidden;container-type:inline-size;background:var(--cream);
+  border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);cursor:pointer;
+  transition:flex-grow .7s var(--ease),translate .9s var(--ease),opacity .5s;translate:0 18vh;opacity:0}
+.tc:nth-child(2){--c:#a6e22e;transition-delay:0s,.12s,.12s}.tc:nth-child(3){--c:#f5d21f;transition-delay:0s,.24s,.24s}
+.tastes.in .tc{translate:0 0;opacity:1}
+.tc.on{flex-grow:1.75}
+/* заливка цветом: круг растёт из точки курсора; в нём — манга-линии скорости */
+.tc .fl{position:absolute;inset:0;background:var(--c);clip-path:circle(0% at var(--x,50%) var(--y,45%));transition:clip-path .75s cubic-bezier(.6,0,.2,1)}
+.tc .fl::after{content:"";position:absolute;inset:-20%;opacity:.16;
+  background:repeating-conic-gradient(from 0deg at 50% 45%,#111 0 1.2deg,transparent 1.2deg 6deg);animation:spin 40s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.tc.on .fl{clip-path:circle(150% at var(--x,50%) var(--y,45%))}
+/* клякса за бутылкой в обычном состоянии */
+.tc .blob{position:absolute;left:50%;top:44%;width:min(118%,64cqh);aspect-ratio:1;translate:-50% -50%;background:var(--c);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M88.6%2050.0%20L89.0%2054.4%20L94.5%2060.2%20L89.1%2063.7%20L84.7%2066.7%20L83.6%2071.1%20L81.1%2074.8%20L77.0%2077.0%20L75.9%2082.5%20L71.8%2084.7%20L66.4%2084.0%20L63.3%2088.0%20L58.4%2086.6%20L54.4%2089.5%20L50.0%2091.7%20L45.3%2091.6%20L40.8%2090.2%20L36.2%2089.6%20L30.0%2091.6%20L27.6%2085.6%20L24.8%2081.6%20L21.8%2078.2%20L19.4%2074.4%20L15.9%2071.4%20L13.3%2067.7%20L10.8%2063.7%20L3.5%2060.6%20L8.2%2054.7%20L9.8%2050.0%20L11.8%2045.7%20L10.8%2041.1%20L14.4%2037.5%20L7.2%2029.4%20L10.8%2025.4%20L17.8%2024.4%20L23.4%2023.4%20L26.5%2020.6%20L29.2%2017.0%20L31.7%2012.0%20L36.1%2010.1%20L41.6%2013.1%20L44.8%203.7%20L50.0%204.3%20L54.7%208.7%20L59.4%209.0%20L63.0%2012.9%20L67.3%2014.0%20L71.4%2015.9%20L75.2%2018.4%20L78.2%2021.8%20L82.0%2024.5%20L82.9%2029.3%20L86.0%2032.7%20L85.4%2037.6%20L95.9%2039.5%20L96.8%2044.7Z%22/%3E%3Ccircle%20cx%3D%225.0%22%20cy%3D%2259.7%22%20r%3D%221.4%22/%3E%3Ccircle%20cx%3D%2230.1%22%20cy%3D%228.5%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2222.4%22%20cy%3D%2286.8%22%20r%3D%221.9%22/%3E%3Ccircle%20cx%3D%2237.6%22%20cy%3D%225.7%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%2246.4%22%20cy%3D%224.1%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2295.6%22%20cy%3D%2256.4%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%2292.7%22%20cy%3D%2267.1%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2229.3%22%20cy%3D%228.9%22%20r%3D%222.0%22/%3E%3Ccircle%20cx%3D%2294.8%22%20cy%3D%2239.4%22%20r%3D%221.5%22/%3E%3C/svg%3E") center/100% 100%;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M88.6%2050.0%20L89.0%2054.4%20L94.5%2060.2%20L89.1%2063.7%20L84.7%2066.7%20L83.6%2071.1%20L81.1%2074.8%20L77.0%2077.0%20L75.9%2082.5%20L71.8%2084.7%20L66.4%2084.0%20L63.3%2088.0%20L58.4%2086.6%20L54.4%2089.5%20L50.0%2091.7%20L45.3%2091.6%20L40.8%2090.2%20L36.2%2089.6%20L30.0%2091.6%20L27.6%2085.6%20L24.8%2081.6%20L21.8%2078.2%20L19.4%2074.4%20L15.9%2071.4%20L13.3%2067.7%20L10.8%2063.7%20L3.5%2060.6%20L8.2%2054.7%20L9.8%2050.0%20L11.8%2045.7%20L10.8%2041.1%20L14.4%2037.5%20L7.2%2029.4%20L10.8%2025.4%20L17.8%2024.4%20L23.4%2023.4%20L26.5%2020.6%20L29.2%2017.0%20L31.7%2012.0%20L36.1%2010.1%20L41.6%2013.1%20L44.8%203.7%20L50.0%204.3%20L54.7%208.7%20L59.4%209.0%20L63.0%2012.9%20L67.3%2014.0%20L71.4%2015.9%20L75.2%2018.4%20L78.2%2021.8%20L82.0%2024.5%20L82.9%2029.3%20L86.0%2032.7%20L85.4%2037.6%20L95.9%2039.5%20L96.8%2044.7Z%22/%3E%3Ccircle%20cx%3D%225.0%22%20cy%3D%2259.7%22%20r%3D%221.4%22/%3E%3Ccircle%20cx%3D%2230.1%22%20cy%3D%228.5%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2222.4%22%20cy%3D%2286.8%22%20r%3D%221.9%22/%3E%3Ccircle%20cx%3D%2237.6%22%20cy%3D%225.7%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%2246.4%22%20cy%3D%224.1%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2295.6%22%20cy%3D%2256.4%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%2292.7%22%20cy%3D%2267.1%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2229.3%22%20cy%3D%228.9%22%20r%3D%222.0%22/%3E%3Ccircle%20cx%3D%2294.8%22%20cy%3D%2239.4%22%20r%3D%221.5%22/%3E%3C/svg%3E") center/100% 100%;transition:scale .6s var(--ease)}
+.tc.on .blob{scale:1.6}
+.tc .fz{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .4s}
+.tc.on .fz{opacity:1}
+.tc .fz i{position:absolute;left:var(--x);top:104%;width:var(--s);aspect-ratio:1;border:2px solid #fff;border-radius:50%;
+  box-shadow:0 0 0 1.5px rgba(17,17,17,.55);animation:fz var(--d) linear var(--w) infinite;animation-play-state:paused}
+.tc.on .fz i{animation-play-state:running}
+@keyframes fz{0%{top:104%;translate:0;opacity:0}10%{opacity:.9}50%{translate:8px}100%{top:-6%;translate:-6px;opacity:0}}
+@media (prefers-reduced-motion:reduce){.tc .fz{display:none}}
+.tc .num{position:absolute;left:18px;top:12px;font:400 clamp(44px,5vw,76px)/1 var(--display);color:transparent;-webkit-text-stroke:2px var(--ink)}
+.tc .bt{position:absolute;left:50%;top:44%;height:62%;width:auto;translate:-50% -50%;filter:drop-shadow(8px 8px 0 rgba(17,17,17,.9));
+  transform:rotate(var(--rot,0deg)) translateY(var(--fy,0px));transition:transform .5s var(--ease);animation:bob 3.4s ease-in-out infinite}
+.tc:nth-child(2) .bt{animation-delay:-1.1s}.tc:nth-child(3) .bt{animation-delay:-2.2s}
+@keyframes bob{50%{translate:-50% calc(-50% - 10px)}}
+.tc .info{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 20px;background:var(--cream);border-top:3px solid var(--ink)}
+.tc h3{font:400 min(34px,calc((100cqi - 44px)/10.8))/1.1 var(--display);white-space:nowrap;padding-bottom:.06em}
+.tc .note{margin-top:6px;font:500 14px/1.35 var(--body)}
+.tc .meters{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.tc.on .meters{grid-template-rows:1fr}
+.tc .meters>div{overflow:hidden}
+.tc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:14px;font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;align-items:center}
+.tc dd{display:flex;gap:4px}
+.tc dd i{width:16px;height:10px;border:1.5px solid var(--ink)}
+.tc dd i.f{background:var(--ink)}
+.tc .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.tc .price{font:400 22px/1 var(--display)}
+.tc .row a{padding:10px 14px;background:var(--red);color:var(--cream);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:400 14px/1 var(--display);white-space:nowrap}
+.tc .pss{position:absolute;right:8%;top:10%;font:400 clamp(30px,4vw,56px)/1 var(--display);color:var(--cream);-webkit-text-stroke:2px var(--ink);
+  paint-order:stroke fill;text-shadow:.05em .05em 0 var(--ink);rotate:12deg;scale:0;transition:scale .45s cubic-bezier(.3,1.8,.5,1) .15s}
+.tc.on .pss{scale:1;animation:shake .5s steps(4) infinite}
+.t-foot{margin-top:30px;font:500 12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+
+/* ---------- блок «Где попробовать»: карта-схема + панели баров ---------- */
+.where{margin-top:18vh;background:var(--red);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);position:relative;overflow:clip}
+.where::before{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg at 30% 0%,#111 0 1deg,transparent 1deg 5deg)}
+.w-in{width:var(--wrap);margin:0 auto;padding:12vh 0 14vh;position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4vw;align-items:start}
+.w-head{grid-column:1/-1}
+.w-head .k{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cream);margin-bottom:14px}
+.w-head h2{font:400 clamp(44px,7vw,110px)/1.06 var(--display);color:var(--cream);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;
+  text-shadow:.05em .05em 0 var(--ink);padding-bottom:.06em}
+.map{position:sticky;top:96px;background:var(--cream);border:3px solid var(--ink);box-shadow:9px 9px 0 var(--ink);rotate:-1deg}
+.map svg{display:block;width:100%;height:auto}
+.map .cap{position:absolute;left:14px;bottom:12px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.pin{cursor:pointer}
+.pin circle{fill:var(--red);stroke:#111;stroke-width:2.5;transition:r .35s cubic-bezier(.3,1.8,.5,1),fill .3s}
+.pin text{font:400 12px var(--display);fill:#f2ead9;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pin .lb{opacity:0;transition:opacity .25s}
+.pin .lb rect{fill:#111}.pin .lb text{fill:#f2ead9;font:500 11px var(--mono);text-anchor:start;letter-spacing:.04em}
+.pin.on circle{r:17;fill:#111}.pin.on .lb{opacity:1}
+.pin.on .ring{animation:ping 1.2s ease-out infinite}
+.pin .ring{fill:none;stroke:#111;stroke-width:2;opacity:0}
+@keyframes ping{from{r:14;opacity:.9}to{r:38;opacity:0}}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px}
+.bar{position:relative;padding:20px 20px 18px;background:var(--cream);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);rotate:var(--r,0deg);
+  cursor:pointer;transition:background .25s,color .25s,translate .3s var(--ease),box-shadow .3s;
+  opacity:0;scale:1.35;filter:blur(0)}
+.bar:nth-child(odd){--r:-.8deg}.bar:nth-child(even){--r:.9deg;margin-top:28px}
+.where.in .bar{animation:slam .55s cubic-bezier(.2,1.4,.4,1) forwards;animation-delay:calc(var(--i)*110ms)}
+@keyframes slam{0%{opacity:0;scale:1.35}60%{opacity:1;scale:.97}80%{scale:1.01;translate:2px -2px}100%{opacity:1;scale:1;translate:0 0}}
+.bar .n{font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--red)}
+.bar h3{margin:10px 0 6px;font:400 clamp(22px,2.2vw,32px)/1.1 var(--display);padding-bottom:.06em}
+.bar p{font:500 14px/1.4 var(--body)}
+.bar .fl{display:flex;gap:6px;margin-top:12px;align-items:center;font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.bar .fl i{width:14px;height:14px;border:2px solid var(--ink);border-radius:50%}
+.bar.on{background:#111;color:var(--cream);translate:-4px -4px;box-shadow:10px 10px 0 var(--ink)}
+.bar.on .n{color:var(--cyan)}
+/* оживление блока: течёт река, крутятся линии скорости, плывут кубики льда, маршрут с каплей, звук на баре, живой статус */
+@property --wa{syntax:"<angle>";inherits:false;initial-value:0deg}
+.where::before{background:repeating-conic-gradient(from var(--wa) at 30% 0%,#111 0 1deg,transparent 1deg 5deg)!important;animation:wa 60s linear infinite}
+@keyframes wa{to{--wa:360deg}}
+.map .flow{animation:flow 1.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}
+.rt-l{fill:none;stroke:#111;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:rt .6s ease-out forwards}
+@keyframes rt{to{stroke-dashoffset:0}}
+.rt-d{fill:#3ee6e0;stroke:#111;stroke-width:2.5}
+.rt-s{fill:#3ee6e0;stroke:#111;stroke-width:1.5;animation:sp .6s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+.rt{transition:opacity .6s}.rt.out{opacity:0}
+.bar .pop{position:absolute;right:-14px;top:-20px;z-index:2;font:400 26px/1.3 var(--display);color:var(--cyan);-webkit-text-stroke:2px #111;paint-order:stroke fill;
+  text-shadow:3px 3px 0 #111;rotate:var(--r);pointer-events:none;animation:pop 1.3s cubic-bezier(.2,1.6,.4,1) forwards;white-space:nowrap;padding:0 .1em}
+@keyframes pop{0%{scale:0;opacity:1}18%{scale:1.15}30%{scale:1}75%{opacity:1;translate:0 -6px}100%{opacity:0;translate:0 -18px}}
+.bar .live{display:flex;align-items:center;gap:6px;margin-top:8px;font:500 10.5px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.bar .live::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:#2fd15a;box-shadow:0 0 0 2px #111;animation:blink 1.4s ease-in-out infinite}
+.bar .live.off::before{background:#888;animation:none}
+@keyframes blink{50%{opacity:.25}}
+.where .ice{position:absolute;z-index:0;width:var(--s);aspect-ratio:1;border:3px solid #111;background:rgba(242,234,217,.16);border-radius:14%;
+  box-shadow:inset 6px 6px 0 rgba(255,255,255,.35);left:var(--x);top:var(--y);animation:ice var(--d) ease-in-out infinite alternate;pointer-events:none}
+@keyframes ice{from{translate:0 0;rotate:var(--r0)}to{translate:var(--mx) -40px;rotate:var(--r1)}}
+.w-in{z-index:1}
+@media (prefers-reduced-motion:reduce){.where::before,.map .flow,.where .ice,.bar .live::before{animation:none}}.bar.on .fl i{border-color:var(--cream)}
+
+/* финал: полоса с глазами и последняя фраза */
+.fin{width:var(--wrap);margin:16vh auto 12vh;position:relative}
+.fin .stage{--ar:16/6}
+.fin .art{--fy:.47}
+.fin h2{position:relative;z-index:3;margin-top:-.62em;text-align:center;font:400 clamp(40px,7.4vw,118px)/1.05 var(--display);color:var(--cream);
+  -webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:.05em .05em 0 var(--ink);pointer-events:none;padding-bottom:.06em}
+.fin h2 em{font-style:normal;color:var(--cyan)}
+.fin .cta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:6vh}
+.fin .cta a{padding:16px 22px;background:var(--red);color:var(--cream);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font:400 18px/1 var(--display);
+  transition:translate .2s,box-shadow .2s}
+.fin .cta a.gh{background:var(--cream);color:var(--ink)}
+.fin .cta a:hover{translate:-3px -3px;box-shadow:8px 8px 0 var(--ink)}
+
+/* временный финал */
+.next{margin-top:14vh;padding:16vh 20px;display:grid;place-items:center;text-align:center;background:var(--red);color:var(--ink);border-top:3px solid var(--ink)}
+.next p{font:400 clamp(28px,4vw,56px)/1.15 var(--display)}
+.next span{display:block;margin-top:14px;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.demo{padding:18px 20px;text-align:center;font:400 12px/1.5 var(--mono);color:rgba(242,234,217,.6);background:var(--ink)}
+
+@media (max-width:760px){
+  .w-in{grid-template-columns:1fr;gap:34px}
+  .map{position:relative;top:0}
+  .bars{grid-template-columns:1fr}.bar:nth-child(even){margin-top:0}
+  .fin .stage{--ar:16/9}.fin .art{--fx:.3}
+  .t-head{display:block}.t-head p{margin-top:12px}
+  .tg{flex-direction:column;height:auto;min-height:0;gap:26px}
+  .tc{height:540px;flex:none}
+  .tc.on{flex-grow:0}
+  .tc .bt{height:56%;top:40%}.tc .blob{top:40%}
+  :root{--wrap:calc(100vw - 28px)}
+  .nav{padding-left:12px}.nav a.l{display:none}
+  .strip{padding-top:92px}
+  .stage{box-shadow:6px 6px 0 var(--ink)}
+  .p1 .stage{--ar:3/4}
+  .p1 h1{top:7%;font-size:12.6vw}.p1 h1 .w{display:block}
+  .p1 .bub{left:10px;right:10px;bottom:-22px;max-width:none}
+  .p2{--w:94%;--ml:6%;margin-top:16%}.p2 .stage{--ar:16/7}.p2 .art{--fx:.3}
+  .p2 .bub{left:-4%;top:auto;bottom:-38%}
+  .p3{--w:100%;--ml:0;margin-top:40%}.p3 .stage{--ar:4/5}.p3 .art{--fx:.62}
+  .p3 .bub{right:auto;left:8px;top:-12%}
+  .p3 .sfx{left:8%;top:30%}
+  .p4{--w:68%;--ml:32%;margin-top:-16%}
+  .p4 .bub{left:-46%;bottom:-14%}
+  .p5{margin-top:34%}.p5 .stage{--ar:3/4}.p5 .art{--fx:.55}
+  .p5 .bub{left:14px;right:14px;top:auto;bottom:6%}
+  .p6{--w:100%;--ml:0;margin-top:22%}.p6 .stage{--ar:1/1}
+  .p6 .bub{left:8px;top:-12%}
+  .p7{margin-top:34%}.p7 .stage{--ar:3/4}.p7 .art{--fx:.3}
+  .p7 .bub{right:10px;left:10px;bottom:4%}
+  .ins{width:36%;top:-9%;left:auto;right:-2%}
+  .bub{max-width:300px}
+  .sfx{font-size:12vw}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><b>КРАСНЫЙ ЛЁД</b></div>
+
+<nav class="nav" aria-label="Главное меню">
+  <a class="logo" href="#top">КРАСНЫЙ <b>ЛЁД</b></a>
+  <a class="l" href="#story"><span class="ls">История</span></a>
+  <a class="l" href="#tastes"><span class="ls">Вкусы</span></a>
+  <a class="l" href="#where"><span class="ls">Где попробовать</span></a>
+  <span class="tag" title="Сайт-концепт для портфолио. Бренд выдуман.">концепт</span>
+</nav>
+
+<main id="top">
+<div class="strip" id="story">
+
+  <figure class="pn p1" data-fx="hero">
+    <h1 data-sp="-.22"><span class="sr">Красный Лёд — крафтовый тоник без алкоголя</span><span aria-hidden="true"><span class="w">КРАСНЫЙ</span> <span class="w">ЛЁД</span></span></h1>
+    <div class="stage"><div class="art" data-sp="-.1">
+      <img class="bg" src="story/w/01_hall-bg.webp" alt="Красный зал с колоннами, бармен за мраморной стойкой" width="1920" height="1080">
+      <div class="glow" aria-hidden="true"></div>
+      <img class="ly" data-k="man" src="story/w/01_hall-man.webp" alt="" style="left:38.18%;top:50.93%;width:10.94%;transform-origin:50% 100%">
+    </div></div>
+    <p class="bub" data-sp=".08"><span class="no">ТОНИК · 0,0 % · 330 МЛ</span>Крафтовый тоник без алкоголя. Холоднее, чем кажется.</p>
+  </figure>
+
+  <figure class="pn p2" data-fx="pan">
+    <div class="str"></div>
+    <div class="stage"><div class="art" data-sp="-.06"><img class="bg" src="story/w/02_eyes.webp" alt="Глаза бармена крупным планом, в зрачках голубая бутылка" width="1920" height="1080" loading="lazy"></div></div>
+    <p class="bub" data-sp=".14"><span class="no">02 / 07</span>Он искал вкус, от которого просыпаешься.</p>
+  </figure>
+
+  <figure class="pn p3" data-fx="pour">
+    <div class="str"></div>
+    <div class="stage"><div class="art" data-sp="-.08">
+      <img class="bg" src="story/w/03_pour-bg.webp" alt="" width="1920" height="1080" loading="lazy">
+      <img class="ly" data-k="glass" src="story/w/03_pour-glass-empty.webp" alt="" loading="lazy" style="left:55.99%;top:22.13%;width:33.33%">
+      <canvas class="pour" aria-hidden="true"></canvas>
+      <img class="ly" data-k="hand" src="story/w/03_pour-hand.webp" alt="Рука наливает голубой тоник в бокал" loading="lazy" style="left:6.93%;top:4.63%;width:58.96%;transform-origin:100% 30%">
+    </div></div>
+    <b class="sfx cy" style="--r:-10deg" aria-hidden="true">БУЛЬ-БУЛЬ</b>
+    <p class="bub" data-sp=".12"><span class="no">03 / 07</span>Хинин, цедра грейпфрута, щепоть соли. Ни грамма спирта.</p>
+  </figure>
+
+  <figure class="pn p4" data-fx="punch">
+    <div class="str"></div>
+    <div class="stage"><div class="art" data-sp="-.04"><img class="bg" src="story/w/04_ice.webp" alt="Кубик льда падает в стакан с голубым тоником" width="1920" height="1080" loading="lazy"></div></div>
+    <b class="sfx" style="--r:8deg" aria-hidden="true">ДЗЫНЬ!</b>
+    <p class="bub" data-sp=".16"><span class="no">04 / 07</span>Лёд — последним. Ровно минус два.</p>
+  </figure>
+
+  <figure class="pn p5" data-fx="vortex">
+    <div class="str"></div>
+    <div class="stage"><div class="art" data-sp="-.12">
+      <img class="bg" src="story/w/05_vortex-bg.webp" alt="" width="1920" height="1080" loading="lazy">
+      <img class="ly" data-k="hero" src="story/w/05_vortex-hero.webp" alt="Бармен в голубом пончо прыгает сквозь вихрь туши" loading="lazy" style="left:41.35%;top:32.5%;width:27.66%">
+    </div><canvas aria-hidden="true"></canvas></div>
+    <b class="sfx rd" style="--r:-6deg" aria-hidden="true">ВЖУХ</b>
+    <p class="bub" data-sp=".1"><span class="no">05 / 07</span>Первый глоток — и зал рассыпается.</p>
+  </figure>
+
+  <figure class="pn p6" data-fx="bottles">
+    <div class="str"></div>
+    <div class="stage"><div class="art" data-sp="-.06">
+      <img class="bg" src="story/w/06_bottles-bg.webp" alt="" width="1920" height="1080" loading="lazy">
+      <img class="ly" data-k="b1" src="story/w/06_bottles-b1.webp" alt="Голубая бутылка" loading="lazy" style="left:31.41%;top:24.17%;width:11.25%">
+      <img class="ly" data-k="b2" src="story/w/06_bottles-b2.webp" alt="Лаймовая бутылка" loading="lazy" style="left:44.06%;top:22.59%;width:11.88%">
+      <img class="ly" data-k="b3" src="story/w/06_bottles-b3.webp" alt="Жёлтая бутылка" loading="lazy" style="left:56.98%;top:24.35%;width:11.46%">
+    </div></div>
+    <p class="bub" data-sp=".14"><span class="no">06 / 07</span>Три характера. Один холод.</p>
+  </figure>
+
+  <figure class="pn p7" data-fx="toast">
+    <div class="str"></div>
+    <div class="stage"><div class="art" data-sp="-.08">
+      <img class="bg" src="story/w/07_toast-bg.webp" alt="" width="1920" height="1080" loading="lazy">
+      <img class="ly" data-k="man" src="story/w/07_toast-man.webp" alt="Бармен поднимает бокал среди разрушенных колонн" loading="lazy" style="left:23.33%;top:36.85%;width:15.62%">
+      <img class="ly x" data-k="man" src="story/w/07_toast-man-x.webp" alt="" loading="lazy" style="left:23.33%;top:36.85%;width:15.62%">
+    </div></div>
+    <div class="ins" data-sp=".22" aria-hidden="true"><div class="stage"><div class="art">
+      <img class="bg" src="story/07.webp" alt="" width="1920" height="1080" loading="lazy">
+    </div></div></div>
+    <p class="bub" data-sp=".1"><span class="no">07 / 07</span>Остальное — за вами.<br><a href="#tastes">Выбрать вкус ↓</a></p>
+  </figure>
+
+</div>
+
+<section class="tastes" id="tastes" aria-label="Вкусы">
+  <div class="t-head">
+    <div><div class="k">Вкусы · 330 мл · 0,0 %</div><h2>Три характера.<br><em>Один холод.</em></h2></div>
+    <p>Наведите на бутылку — и она откроется. Всё, что внутри, честно написано на этикетке.</p>
+  </div>
+  <div class="tg">
+    <article class="tc" tabindex="0">
+      <div class="fl" aria-hidden="true"></div>
+      <div class="blob" aria-hidden="true"></div>
+      <span class="num" aria-hidden="true">01</span>
+      <img class="bt" src="story/w/06_bottles-b1.webp" alt="Бутылка «Голубой Лёд»" loading="lazy">
+      <b class="pss" aria-hidden="true">ПШШ!</b>
+      <div class="info">
+        <h3>ГОЛУБОЙ ЛЁД</h3>
+        <p class="note">Хинин, цедра грейпфрута, щепоть соли. Тот самый, из истории.</p>
+        <div class="meters"><div>
+          <dl><dt>Горечь</dt><dd><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></dd><dt>Кислинка</dt><dd><i class="f"></i><i class="f"></i><i></i><i></i><i></i></dd><dt>Холод</dt><dd><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></dd></dl>
+        </div></div>
+        <div class="row"><span class="price">190 ₽</span><a href="#where">Где попробовать →</a></div>
+      </div>
+    </article>
+    <article class="tc" tabindex="0">
+      <div class="fl" aria-hidden="true"></div>
+      <div class="blob" aria-hidden="true"></div>
+      <span class="num" aria-hidden="true">02</span>
+      <img class="bt" src="story/w/06_bottles-b2.webp" alt="Бутылка «Зелёный Шип»" loading="lazy">
+      <b class="pss" aria-hidden="true">ПШШ!</b>
+      <div class="info">
+        <h3>ЗЕЛЁНЫЙ ШИП</h3>
+        <p class="note">Лайм, листья мяты, капля халапеньо. Колется — в хорошем смысле.</p>
+        <div class="meters"><div>
+          <dl><dt>Горечь</dt><dd><i class="f"></i><i class="f"></i><i></i><i></i><i></i></dd><dt>Кислинка</dt><dd><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></dd><dt>Холод</dt><dd><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></dd></dl>
+        </div></div>
+        <div class="row"><span class="price">190 ₽</span><a href="#where">Где попробовать →</a></div>
+      </div>
+    </article>
+    <article class="tc" tabindex="0">
+      <div class="fl" aria-hidden="true"></div>
+      <div class="blob" aria-hidden="true"></div>
+      <span class="num" aria-hidden="true">03</span>
+      <img class="bt" src="story/w/06_bottles-b3.webp" alt="Бутылка «Жёлтый Гром»" loading="lazy">
+      <b class="pss" aria-hidden="true">ПШШ!</b>
+      <div class="info">
+        <h3>ЖЁЛТЫЙ ГРОМ</h3>
+        <p class="note">Юдзу, имбирь, гречишный мёд. Тёплый вкус в ледяной бутылке.</p>
+        <div class="meters"><div>
+          <dl><dt>Горечь</dt><dd><i class="f"></i><i></i><i></i><i></i><i></i></dd><dt>Кислинка</dt><dd><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></dd><dt>Холод</dt><dd><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></dd></dl>
+        </div></div>
+        <div class="row"><span class="price">190 ₽</span><a href="#where">Где попробовать →</a></div>
+      </div>
+    </article>
+  </div>
+  <p class="t-foot">Без сахара в составе · подаётся при +2 °C · лёд — последним</p>
+</section>
+
+<section class="where" id="where" aria-label="Где попробовать">
+  <i class="ice" aria-hidden="true" style="--s:70px;--x:4%;--y:8%;--d:7s;--r0:-12deg;--r1:14deg;--mx:20px"></i><i class="ice" aria-hidden="true" style="--s:44px;--x:46%;--y:4%;--d:9s;--r0:20deg;--r1:-10deg;--mx:-26px"></i><i class="ice" aria-hidden="true" style="--s:90px;--x:88%;--y:30%;--d:8s;--r0:8deg;--r1:-18deg;--mx:-18px"></i><i class="ice" aria-hidden="true" style="--s:52px;--x:2%;--y:70%;--d:10s;--r0:-20deg;--r1:8deg;--mx:24px"></i><i class="ice" aria-hidden="true" style="--s:64px;--x:93%;--y:82%;--d:6.5s;--r0:14deg;--r1:32deg;--mx:-14px"></i><i class="ice" aria-hidden="true" style="--s:38px;--x:40%;--y:92%;--d:8.5s;--r0:0deg;--r1:24deg;--mx:18px"></i>
+  <div class="w-in">
+    <div class="w-head"><div class="k">Где попробовать · 6 баров</div><h2>Где налить<br>холод</h2></div>
+    <div class="map"><svg viewBox="0 0 400 330" role="img" aria-label="Схема: шесть баров на карте города">
+        <path d="M-10 210 C60 190 90 240 150 220 S240 150 300 190 S380 240 420 200" fill="none" stroke="#111" stroke-width="16" stroke-linecap="round" opacity=".9"/>
+        <path d="M-10 210 C60 190 90 240 150 220 S240 150 300 190 S380 240 420 200" fill="none" stroke="#f2ead9" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" class="flow"/>
+        <ellipse cx="205" cy="165" rx="150" ry="118" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="10 7"/>
+        <ellipse cx="205" cy="165" rx="72" ry="56" fill="none" stroke="#111" stroke-width="2.5"/>
+        <path d="M205 0V330M0 165H400M60 20L350 310M350 20L60 310" stroke="#111" stroke-width="1.5" opacity=".35"/>
+        <g fill="#111" opacity=".5"><circle cx="40" cy="300" r="3"/><circle cx="380" cy="30" r="2"/><circle cx="330" cy="90" r="4"/><circle cx="70" cy="110" r="2.5"/></g>
+        <g class="pin" data-i="0" transform="translate(232 178)"><circle class="ring" r="14"/><circle r="13"/><text>1</text><g class="lb"><rect x="22" y="-11" width="83" height="22"/><text x="30" y="0">Минус два</text></g></g><g class="pin" data-i="1" transform="translate(150 150)"><circle class="ring" r="14"/><circle r="13"/><text>2</text><g class="lb"><rect x="22" y="-11" width="46" height="22"/><text x="30" y="0">Тушь</text></g></g><g class="pin" data-i="2" transform="translate(300 272)"><circle class="ring" r="14"/><circle r="13"/><text>3</text><g class="lb"><rect x="-89.80000000000001" y="-11" width="68" height="22"/><text x="-81.80000000000001" y="0">Колонна</text></g></g><g class="pin" data-i="3" transform="translate(170 70)"><circle class="ring" r="14"/><circle r="13"/><text>4</text><g class="lb"><rect x="22" y="-11" width="53" height="22"/><text x="30" y="0">Пончо</text></g></g><g class="pin" data-i="4" transform="translate(110 250)"><circle class="ring" r="14"/><circle r="13"/><text>5</text><g class="lb"><rect x="22" y="-11" width="53" height="22"/><text x="30" y="0">Хинин</text></g></g><g class="pin" data-i="5" transform="translate(208 40)"><circle class="ring" r="14"/><circle r="13"/><text>6</text><g class="lb"><rect x="22" y="-11" width="97" height="22"/><text x="30" y="0">Красный зал</text></g></g>
+      </svg><span class="cap">Схема без масштаба · бары выдуманы</span></div>
+    <div class="bars">
+      <article class="bar" data-i="0" style="--i:0" tabindex="0">
+        <span class="n">01 · КИТАЙ-ГОРОД · 24/7</span>
+        <h3>Минус два</h3>
+        <p>Бар на подвальном этаже, где тоник наливают из крана.</p>
+        <div class="fl"><i style="background:#3ee6e0" title="голубой"></i><i style="background:#a6e22e" title="зелёный"></i><i style="background:#f5d21f" title="жёлтый"></i><span>&nbsp;в наличии</span></div>
+      </article>
+      <article class="bar" data-i="1" style="--i:1" tabindex="0">
+        <span class="n">02 · ПАТРИАРШИЕ · до 01:00</span>
+        <h3>Тушь</h3>
+        <p>Шесть стульев и стойка из чёрного мрамора.</p>
+        <div class="fl"><i style="background:#3ee6e0" title="голубой"></i><i style="background:#f5d21f" title="жёлтый"></i><span>&nbsp;в наличии</span></div>
+      </article>
+      <article class="bar" data-i="2" style="--i:2" tabindex="0">
+        <span class="n">03 · ТАГАНКА · до 03:00</span>
+        <h3>Колонна</h3>
+        <p>Зал с колоннами — почти как в истории.</p>
+        <div class="fl"><i style="background:#3ee6e0" title="голубой"></i><i style="background:#a6e22e" title="зелёный"></i><i style="background:#f5d21f" title="жёлтый"></i><span>&nbsp;в наличии</span></div>
+      </article>
+      <article class="bar" data-i="3" style="--i:3" tabindex="0">
+        <span class="n">04 · ХЛЕБОЗАВОД · до 00:00</span>
+        <h3>Пончо</h3>
+        <p>Летняя веранда и плед на каждом стуле.</p>
+        <div class="fl"><i style="background:#a6e22e" title="зелёный"></i><span>&nbsp;в наличии</span></div>
+      </article>
+      <article class="bar" data-i="4" style="--i:4" tabindex="0">
+        <span class="n">05 · АРБАТ · до 23:00</span>
+        <h3>Хинин</h3>
+        <p>Безалкогольная карта на 40 позиций.</p>
+        <div class="fl"><i style="background:#3ee6e0" title="голубой"></i><i style="background:#a6e22e" title="зелёный"></i><span>&nbsp;в наличии</span></div>
+      </article>
+      <article class="bar" data-i="5" style="--i:5" tabindex="0">
+        <span class="n">06 · СОКОЛ · 24/7</span>
+        <h3>Красный зал</h3>
+        <p>Коктейли на тонике и ночные показы аниме.</p>
+        <div class="fl"><i style="background:#3ee6e0" title="голубой"></i><i style="background:#a6e22e" title="зелёный"></i><i style="background:#f5d21f" title="жёлтый"></i><span>&nbsp;в наличии</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<figure class="fin pn" data-fx="fin">
+  <div class="stage"><div class="art" data-sp="-.08"><img class="bg" src="story/w/02_eyes.webp" alt="" width="1920" height="1080" loading="lazy"></div></div>
+  <h2 data-sp="-.03">Холоднее,<br><em>чем кажется.</em></h2>
+  <div class="cta"><a href="#tastes">Выбрать вкус</a><a class="gh" href="#top">↑ К началу истории</a></div>
+</figure>
+</main>
+
+<footer class="demo">Демо-концепт для портфолио. Бренд «Красный Лёд» выдуман. Сделал Михаил Глазунов</footer>
+
+<script src="main.js" defer></script>
+<script src="tastes.js" defer></script>
+<script src="where.js" defer></script>
+</body>
+</html>
