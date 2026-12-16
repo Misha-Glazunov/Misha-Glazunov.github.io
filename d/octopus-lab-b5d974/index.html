@@ -14,37 +14,37 @@ h3{margin:14px 0 2px;font-size:12px;color:#667;text-transform:uppercase}
 <video id="v" src="ref.mp4" autoplay loop muted playsinline></video>
 <div id="ui"></div>
 <script>
-// Та же формула, что в scripts/phase7/build_hover_serp.py: изгиб каждой кости = волна, бегущая от основания к кончику.
-// Кость k: 0..5 целые, 6..11.5 половинки (как в риге: k06..k11 разбиты на _kk/_kkb, каждая берёт половину угла).
-const P={amp:50,wl:0.14,period:1.8,ramp0:0,ramp1:1,ramp2:5,base:0.4,twist:0.15,spin:0.5,wob:0.4,flat:0.35,droop:4,
-         tipCurl:10,uncurl:0,envMin:0.6,envPeriod:5.5,count:3,speed:1,az:35,el:20};
-const UI=[["Волна",[["amp","размах, °/кость",0,60,1],["wl","длина волны (волн на кость)",0.05,0.5,0.01],["period","период волны, с",0.4,5,0.05],["flat","сплющенность в плоскости",0,1,0.05]]],
- ["Основание",[["ramp0","неподвижно до кости",0,8,0.5],["ramp1","20 % движения к кости",1,9,0.5],["ramp2","полное движение с кости",3,11.5,0.5],["base","доля у основания",0,1,0.05]]],
- ["Плоскость изгиба",[["twist","закрутка вдоль руки, рад/кость",0,1.5,0.05],["spin","оборотов плоскости за 11 с",0,3,0.25],["wob","покачивание плоскости",0,1.5,0.05]]],
- ["Кончик и ритм",[["droop","провис вниз, °/кость",0,12,0.5],["tipCurl","завиток кончика в покое, °",0,60,1],["uncurl","раскрутка кончика, °",0,40,1],["envMin","сила в тихие моменты",0,1,0.05],["envPeriod","период силы, с",1,12,0.5]]],
+// Модель «лента»: волной задаётся угол отклонения руки от её оси θ(s,t) = A(s)·sin(2π(λ·s − t/T)),
+// s = 0 у корня … 1 у кончика. Поворот кости = θ(s_i) − θ(s_{i−1}), поэтому форма всегда S вокруг спокойной оси,
+// а движение начинается с корня (первая кость получает θ(s_0)) и бежит к кончику.
+const P={amp:58,rootAmp:9,grow:1.1,wl:1.3,period:2.2,side:0.3,droop:3,tipCurl:12,envMin:0.7,envPeriod:7,count:3,speed:1,az:35,el:20};
+const UI=[["Волна",[["amp","размах у кончика, °",0,70,1],["rootAmp","размах у корня, °",0,25,0.5],["grow","как быстро растёт к кончику",0.3,3,0.1],["wl","волн на руку",0.3,2.5,0.05],["period","период, с",0.8,6,0.1],["side","вторая плоскость (объём)",0,1,0.05]]],
+ ["Форма",[["droop","провис вниз, °/кость",0,12,0.5],["tipCurl","завиток кончика, °",0,60,1]]],
+ ["Ритм",[["envMin","сила в тихие моменты",0,1,0.05],["envPeriod","период силы, с",2,15,0.5]]],
  ["Вид",[["count","щупалец",1,5,1],["speed","скорость показа",0.1,2,0.05],["az","поворот камеры",-180,180,1],["el","наклон камеры",-80,80,1]]]];
 const ui=document.getElementById('ui');
 for(const [h,rows] of UI){ui.insertAdjacentHTML('beforeend',`<h3>${h}</h3>`);
  for(const [k,t,a,b,s] of rows){const l=document.createElement('label');l.innerHTML=`${t} <b id="o_${k}"></b><input type=range min=${a} max=${b} step=${s} value=${P[k]}>`;
   l.querySelector('input').oninput=e=>{P[k]=+e.target.value;show()};ui.appendChild(l)}}
 ui.insertAdjacentHTML('beforeend',`<button id=cp>Скопировать параметры</button><button id=rs>Сброс</button><textarea id=out readonly></textarea>`);
-const D0={...P};
 function show(){for(const k in P){const o=document.getElementById('o_'+k);if(o)o.textContent=P[k]}document.getElementById('out').value=JSON.stringify(P)}
 document.getElementById('cp').onclick=()=>{const cp=document.getElementById('cp');navigator.clipboard.writeText(JSON.stringify(P)).then(()=>cp.textContent='Скопировано ✓',()=>{document.getElementById('out').select();cp.textContent='Скопируйте из поля ниже'})};
-document.getElementById('rs').onclick=()=>{Object.assign(P,D0);ui.querySelectorAll('input').forEach((x,i)=>{});location.reload()};
+document.getElementById('rs').onclick=()=>location.reload();
 show();
 const ss=(a,b,x)=>{const t=Math.min(Math.max((x-a)/(b-a),0),1);return t*t*(3-2*t)};
-const K=[0,1,2,3,4,5];for(let k=6;k<12;k+=0.5)K.push(k);           // 18 костей
-const LEN=K.map(k=>k<6?1:0.5), HALF=K.map(k=>k<6?1:0.5);
-const VAR=[{pm:1,ph:0,pl:0.3,dir:0},{pm:1.17,ph:2.1,pl:4.0,dir:-55},{pm:0.86,ph:4.4,pl:1.9,dir:55},{pm:1.3,ph:1.2,pl:5.1,dir:-76},{pm:0.93,ph:3.3,pl:2.6,dir:76}];
-const TAU=Math.PI*2, LOOP=11;
-function fn(k,t,v){                                                 // -> [yaw, pitch] в градусах для кости k
+const K=[0,1,2,3,4,5];for(let k=6;k<12;k+=0.5)K.push(k);           // 18 костей, как в риге
+const LEN=K.map(k=>k<6?1:0.5), TOT=LEN.reduce((a,b)=>a+b);
+const SPOS=LEN.map((l,i)=>(LEN.slice(0,i).reduce((a,b)=>a+b,0)+l)/TOT);   // s на конце каждой кости
+const VAR=[{pm:1,ph:0,dir:0},{pm:1.17,ph:2.1,dir:-55},{pm:0.86,ph:4.4,dir:55},{pm:1.3,ph:1.2,dir:-76},{pm:0.93,ph:3.3,dir:76}];
+const TAU=Math.PI*2;
+function theta(s,t,v){                                               // [боковой, вертикальный] угол оси в точке s, °
   const per=P.period*v.pm, env=P.envMin+(1-P.envMin)*(0.5+0.5*Math.sin(TAU*t/(P.envPeriod*v.pm)+v.ph));
-  const ramp=P.base*ss(P.ramp0,P.ramp1,k)+(1-P.base)*ss(P.ramp1,P.ramp2,k);
-  const ph=TAU*(t/per-P.wl*k)+v.ph;
-  const pl=v.pl+P.twist*k+P.spin*TAU*t/LOOP+P.wob*Math.sin(TAU*2*t/LOOP+v.ph);
-  const kap=P.amp*env*ramp*Math.sin(ph)*(1+0.15*ss(8,11,k));
-  return [kap*Math.sin(pl)*P.flat, kap*Math.cos(pl)+(P.tipCurl-P.uncurl)*ss(8.5,10.5,k)+P.droop*(1-ss(6,11,k))];
+  const A=env*(P.rootAmp+(P.amp-P.rootAmp)*Math.pow(s,P.grow));
+  return [A*Math.sin(TAU*(P.wl*s-t/per)+v.ph), A*P.side*Math.sin(TAU*(P.wl*s-t/(per*1.27))+v.ph+1.7)];
+}
+function fn(i,t,v){                                                  // поворот кости i относительно предыдущей, °
+  const a=theta(SPOS[i],t,v), b=i?theta(SPOS[i-1],t,v):[0,0], k=K[i];
+  return [a[0]-b[0], a[1]-b[1]+P.droop*LEN[i]*(1-ss(6,11,k))+P.tipCurl*LEN[i]*ss(9,11.5,k)/3];
 }
 // 3D: кость смотрит вдоль локального +X, yaw — вокруг локальной Z (вверх), pitch — вокруг локальной Y.
 const mul=(A,B)=>A.map((r,i)=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
@@ -52,7 +52,7 @@ const Rz=a=>{const c=Math.cos(a),s=Math.sin(a);return[[c,-s,0],[s,c,0],[0,0,1]]}
 const Ry=a=>{const c=Math.cos(a),s=Math.sin(a);return[[c,0,s],[0,1,0],[-s,0,c]]};
 const rad=Math.PI/180;
 function chain(t,v){let R=mul(Rz(v.dir*rad),Ry(40*rad)),p=[0,0,0],pts=[p];
-  K.forEach((k,i)=>{const[y,pi]=fn(k,t,v);R=mul(R,mul(Rz(y*HALF[i]*rad),Ry(pi*HALF[i]*rad)));
+  K.forEach((k,i)=>{const[y,pi]=fn(i,t,v);R=mul(R,mul(Rz(y*rad),Ry(pi*rad)));
     p=[p[0]+R[0][0]*LEN[i],p[1]+R[1][0]*LEN[i],p[2]+R[2][0]*LEN[i]];pts.push(p)});return pts}
 function smooth(p,m=5){const o=[];for(let i=0;i<p.length-1;i++){const a=p[Math.max(i-1,0)],b=p[i],c=p[i+1],d=p[Math.min(i+2,p.length-1)];
   for(let j=0;j<m;j++){const t=j/m,t2=t*t,t3=t2*t;o.push([0,1,2].map(q=>0.5*(2*b[q]+(-a[q]+c[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t2+(-a[q]+3*b[q]-3*c[q]+d[q])*t3)))}}o.push(p[p.length-1]);return o}
