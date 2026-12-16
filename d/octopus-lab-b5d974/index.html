@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Щупальце — лаборатория</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;font:13px system-ui;background:#e9ecf2;color:#222;display:grid;grid-template-columns:1fr 1fr 300px;height:100vh}
+canvas,video{width:100%;height:100vh;object-fit:contain;display:block;background:#dfe3ec}
+#ui{overflow:auto;padding:12px;background:#f6f7fa;border-left:1px solid #ccd}
+label{display:block;margin:7px 0 0}label b{float:right;font-weight:600}
+input[type=range]{width:100%}button{margin:10px 4px 0 0;padding:6px 10px}
+textarea{width:100%;height:120px;font:11px monospace;margin-top:8px}
+@media(max-width:700px){body{grid-template-columns:1fr;height:auto}canvas,video{height:55vh}#ui{border:0}}
+h3{margin:14px 0 2px;font-size:12px;color:#667;text-transform:uppercase}
+</style></head><body>
+<canvas id="c"></canvas>
+<video id="v" src="ref.mp4" autoplay loop muted playsinline></video>
+<div id="ui"></div>
+<script>
+// Та же формула, что в scripts/phase7/build_hover_serp.py: изгиб каждой кости = волна, бегущая от основания к кончику.
+// Кость k: 0..5 целые, 6..11.5 половинки (как в риге: k06..k11 разбиты на _kk/_kkb, каждая берёт половину угла).
+const P={amp:26,wl:0.21,period:2.2,ramp0:3.5,ramp1:5,ramp2:7.5,base:0.2,twist:0.45,spin:1,wob:0.5,flat:0.75,
+         tipCurl:20,uncurl:14,envMin:0.45,envPeriod:5.5,count:3,speed:1,az:35,el:20};
+const UI=[["Волна",[["amp","размах, °/кость",0,60,1],["wl","длина волны (волн на кость)",0.05,0.5,0.01],["period","период волны, с",0.4,5,0.05],["flat","сплющенность в плоскости",0,1,0.05]]],
+ ["Основание",[["ramp0","неподвижно до кости",0,8,0.5],["ramp1","20 % движения к кости",1,9,0.5],["ramp2","полное движение с кости",3,11.5,0.5],["base","доля у основания",0,1,0.05]]],
+ ["Плоскость изгиба",[["twist","закрутка вдоль руки, рад/кость",0,1.5,0.05],["spin","оборотов плоскости за 11 с",0,3,0.25],["wob","покачивание плоскости",0,1.5,0.05]]],
+ ["Кончик и ритм",[["tipCurl","завиток кончика в покое, °",0,60,1],["uncurl","раскрутка кончика, °",0,40,1],["envMin","сила в тихие моменты",0,1,0.05],["envPeriod","период силы, с",1,12,0.5]]],
+ ["Вид",[["count","щупалец",1,5,1],["speed","скорость показа",0.1,2,0.05],["az","поворот камеры",-180,180,1],["el","наклон камеры",-80,80,1]]]];
+const ui=document.getElementById('ui');
+for(const [h,rows] of UI){ui.insertAdjacentHTML('beforeend',`<h3>${h}</h3>`);
+ for(const [k,t,a,b,s] of rows){const l=document.createElement('label');l.innerHTML=`${t} <b id="o_${k}"></b><input type=range min=${a} max=${b} step=${s} value=${P[k]}>`;
+  l.querySelector('input').oninput=e=>{P[k]=+e.target.value;show()};ui.appendChild(l)}}
+ui.insertAdjacentHTML('beforeend',`<button id=cp>Скопировать параметры</button><button id=rs>Сброс</button><textarea id=out readonly></textarea>`);
+const D0={...P};
+function show(){for(const k in P){const o=document.getElementById('o_'+k);if(o)o.textContent=P[k]}document.getElementById('out').value=JSON.stringify(P)}
+document.getElementById('cp').onclick=()=>{const cp=document.getElementById('cp');navigator.clipboard.writeText(JSON.stringify(P)).then(()=>cp.textContent='Скопировано ✓',()=>{document.getElementById('out').select();cp.textContent='Скопируйте из поля ниже'})};
+document.getElementById('rs').onclick=()=>{Object.assign(P,D0);ui.querySelectorAll('input').forEach((x,i)=>{});location.reload()};
+show();
+const ss=(a,b,x)=>{const t=Math.min(Math.max((x-a)/(b-a),0),1);return t*t*(3-2*t)};
+const K=[0,1,2,3,4,5];for(let k=6;k<12;k+=0.5)K.push(k);           // 18 костей
+const LEN=K.map(k=>k<6?1:0.5), HALF=K.map(k=>k<6?1:0.5);
+const VAR=[{pm:1,ph:0,pl:0.3,dir:0},{pm:1.17,ph:2.1,pl:4.0,dir:-38},{pm:0.86,ph:4.4,pl:1.9,dir:38},{pm:1.3,ph:1.2,pl:5.1,dir:-76},{pm:0.93,ph:3.3,pl:2.6,dir:76}];
+const TAU=Math.PI*2, LOOP=11;
+function fn(k,t,v){                                                 // -> [yaw, pitch] в градусах для кости k
+  const per=P.period*v.pm, env=P.envMin+(1-P.envMin)*(0.5+0.5*Math.sin(TAU*t/(P.envPeriod*v.pm)+v.ph));
+  const ramp=P.base*ss(P.ramp0,P.ramp1,k)+(1-P.base)*ss(P.ramp1,P.ramp2,k);
+  const ph=TAU*(t/per-P.wl*k)+v.ph;
+  const pl=v.pl+P.twist*k+P.spin*TAU*t/LOOP+P.wob*Math.sin(TAU*2*t/LOOP+v.ph);
+  const kap=P.amp*env*ramp*Math.sin(ph)*(1+0.15*ss(8,11,k));
+  return [kap*Math.sin(pl)*P.flat, kap*Math.cos(pl)+(P.tipCurl-P.uncurl)*ss(8.5,10.5,k)];
+}
+// 3D: кость смотрит вдоль локального +X, yaw — вокруг локальной Z (вверх), pitch — вокруг локальной Y.
+const mul=(A,B)=>A.map((r,i)=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+const Rz=a=>{const c=Math.cos(a),s=Math.sin(a);return[[c,-s,0],[s,c,0],[0,0,1]]};
+const Ry=a=>{const c=Math.cos(a),s=Math.sin(a);return[[c,0,s],[0,1,0],[-s,0,c]]};
+const rad=Math.PI/180;
+function chain(t,v){let R=mul(Rz(v.dir*rad),Ry(70*rad)),p=[0,0,0],pts=[p];
+  K.forEach((k,i)=>{const[y,pi]=fn(k,t,v);R=mul(R,mul(Rz(y*HALF[i]*rad),Ry(pi*HALF[i]*rad)));
+    p=[p[0]+R[0][0]*LEN[i],p[1]+R[1][0]*LEN[i],p[2]+R[2][0]*LEN[i]];pts.push(p)});return pts}
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+function proj(p){const a=P.az*rad,e=P.el*rad;const x=p[0]*Math.cos(a)-p[1]*Math.sin(a),y=p[0]*Math.sin(a)+p[1]*Math.cos(a);
+  return[x, -(p[2]*Math.cos(e)-y*Math.sin(e)), p[2]*Math.sin(e)+y*Math.cos(e)]}
+let t0=performance.now(),tt=0,last=t0;
+function frame(now){tt+=(now-last)/1000*P.speed;last=now;
+  const W=cv.width=cv.clientWidth*devicePixelRatio,H=cv.height=cv.clientHeight*devicePixelRatio;
+  g.fillStyle='#dfe3ec';g.fillRect(0,0,W,H);const S=Math.min(H/15,W/14),cx=W*0.5,cy=H*0.12;
+  const arms=[];for(let n=0;n<P.count;n++){const pts=chain(tt,VAR[n]).map(proj);arms.push({pts,z:pts.reduce((a,p)=>a+p[2],0)})}
+  arms.sort((a,b)=>b.z-a.z);g.lineCap=g.lineJoin='round';
+  for(const {pts} of arms) for(const [col,add] of [['#1f6e4a',3],['#3aa275',0]]){ g.strokeStyle=col;
+    for(let i=0;i<pts.length-1;i++){const w=1-i/pts.length;g.lineWidth=S*0.32*w+add;g.beginPath();
+      g.moveTo(cx+pts[i][0]*S,cy+pts[i][1]*S);g.lineTo(cx+pts[i+1][0]*S,cy+pts[i+1][1]*S);g.stroke()}}
+  g.fillStyle='#5b4a6b';g.beginPath();g.ellipse(cx,cy-S*0.3,S*1.1,S*0.8,0,0,TAU);g.fill();
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
