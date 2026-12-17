@@ -347,7 +347,18 @@ footer::before{background:linear-gradient(90deg,#f0a58d,#f3d08e 35%,#c4f08f 65%,
 .footer__cols{font-size:clamp(11px,.68vw,13px);letter-spacing:.04em;line-height:1.4}
 .footer__cols>div{border-left:1px solid rgba(0,0,0,.45);min-height:clamp(64px,5vw,96px)}
 .footer__cols .soc{font-size:inherit}
-.nw{white-space:nowrap}</style>
+.nw{white-space:nowrap}
+/* ===== v4: палитра и обводка, замер с кадра живого сайта ===== */
+:root{
+  --grad:linear-gradient(90deg,#e48686 0%,#f6b094 17%,#fdd0ab 33%,#f5ebb9 50%,#e5f6b7 67%,#bef5c4 83%,#b6f6de 100%);
+  --g1:linear-gradient(90deg,#e48686,#f6b094);--g2:linear-gradient(90deg,#fdd0ab,#f5ebb9);
+  --g3:linear-gradient(90deg,#f5ebb9,#e5f6b7);--g4:linear-gradient(90deg,#bef5c4,#b6f6de);
+  --stroke:#666;
+  --bevel:inset 0 0 0 1.5px rgba(255,255,255,.85),0 1px 3px rgba(0,0,0,.06);
+}
+.box,.hero__card,.agent,.card,.price,.offer,.vs>div,.rail>div,.badge,.steps li,.limits li,.faq details,dialog,
+.btn,input,select,textarea,.agents__list{box-shadow:var(--bevel);border-width:1.5px}
+</style>
 </head>
 <body>
 
