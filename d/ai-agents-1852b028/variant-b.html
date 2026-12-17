@@ -239,21 +239,86 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== Сверка с главной 3x3.team (Figma «Site 1.0000», макет 1920 → контент 1680) ===== */
+:root{
+  --bg:#f3f3f3; --card:#fff; --input:#fff; --text:#282828; --muted:#4f4f4f; --stroke:#282828; --line:#cfcfcf;
+  /* градиент кнопок главной: #e33c3c → #ffbc94 → #89ffcc, высветлен */
+  --grad:linear-gradient(90deg,#ed8584 0%,#f8b6a6 30%,#f4dcc4 55%,#d0f0d2 78%,#b8fcdc 100%);
+  --g1:linear-gradient(90deg,#ed8584,#f8b6a6); --g2:linear-gradient(90deg,#f8b6a6,#f4dcc4);
+  --g3:linear-gradient(90deg,#f4dcc4,#d0f0d2); --g4:linear-gradient(90deg,#d0f0d2,#b8fcdc);
+  --radius:30px; --r-sm:24px;
+  --wrap:1920px; --gap:20px; --section:clamp(80px,10.6vw,204px);
+  --fs-body:clamp(15px,1.05vw,20px); --fs-label:clamp(12px,.84vw,16px); --fs-btn:clamp(14px,1.25vw,24px);
+}
+body{font-size:var(--fs-body);line-height:1.5}
+.wrap{padding:0 clamp(16px,6.25vw,120px)}
+h1,h2{font-weight:400;letter-spacing:0}
+h1{font-size:clamp(34px,4.17vw,80px);line-height:1.2}
+h2{font-size:clamp(32px,3.75vw,72px);line-height:1.167;margin-bottom:56px}
+h3{font-size:clamp(17px,1.46vw,28px);line-height:1.37;letter-spacing:0}
+.mono,.label{font-size:var(--fs-label);letter-spacing:0}
+.box{border-radius:var(--radius)}
+.btn{min-height:clamp(44px,2.81vw,54px);padding:10px 20px;font-size:var(--fs-btn);line-height:1.33;letter-spacing:0;border-color:var(--stroke)}
+.btn:hover{filter:saturate(1.15)}
+svg{stroke:var(--text)!important;stroke-width:1.5!important}
+
+/* Шапка: лого 101×23, меню 16px с шагом 90, кнопка 254×54 r35 */
+header{position:static;background:none;backdrop-filter:none}
+header .wrap{height:94px}
+.logo{display:block;-webkit-text-stroke:0}.logo img{display:block;width:101px;height:23px}
+nav{gap:clamp(24px,4.7vw,90px);font-size:16px;letter-spacing:0}
+nav a{color:var(--text)}
+header .btn{width:254px;border-radius:35px;font-weight:400;font-size:20px;line-height:1.3;background:var(--grad)}
+@media(max-width:700px){header .btn{width:auto;font-size:14px}}
+.hero{padding-top:clamp(40px,6.77vw,130px)}
+
+/* Подвал: свечение пятнами, колонки с вертикальной линией 96px */
+footer{padding:80px 0 40px;margin-top:var(--section)}
+footer::before{background:
+  radial-gradient(22% 120% at 8% 100%,#e33c3c 0,transparent 70%),
+  radial-gradient(20% 120% at 28% 100%,#f9a282 0,transparent 70%),
+  radial-gradient(24% 100% at 48% 100%,#ffbf77 0,transparent 70%),
+  radial-gradient(25% 120% at 70% 100%,#abfa93 0,transparent 70%),
+  radial-gradient(25% 140% at 92% 100%,#93fac8 0,transparent 70%);opacity:.75}
+.footer__cols{font-size:16px;letter-spacing:0;line-height:18px}
+.footer__cols>div{border-left:1px solid #000;padding:0 0 0 15px;min-height:96px}
+.footer__cols>div:first-child{border-left:1px solid #000;padding-left:15px}
+.footer__cols .soc{display:flex;gap:20px;font-size:10px}
+/* Igra Sans: без стилистических лигатур («ДЛЯ», «ИЗ»), как на главной */
+h1,h2,h3,b,dd,.pros li,.rail .num,.intro b{font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0,"calt" 0,"ss01" 0}
+/* Мелкие кегли из первой версии → шкала главной (тело 20, подписи 16) */
+.card p,.steps p,.why p,.faq details p,.limits li,.agent li,.agent__pr>div,.agent__result,.price p,.order p,.quote p,
+.badge__pain,.intro p,.vs .big,.rail p,.fine ol,.bubble,.job__cols p,.job__cols li,.job__result,.offer dd small,.hero__sub,.hero__card p{font-size:var(--fs-body)}
+.agents__list button,.filter button,.vs li,.faq summary,.bubble--me,.badge__tags span,.badge__status,.stamp,.offer dt,.consent,.benefits div,.pros li span{font-size:var(--fs-label);letter-spacing:0}
+.agents__list button span,.agent__num,.mono{font-size:var(--fs-label)}
+.agent h3,.badge h3,dialog h3,.vs h3{font-family:var(--head);font-weight:400;font-size:clamp(24px,2.5vw,48px);line-height:1.17}
+.badge h3{font-size:clamp(22px,1.7vw,32px)}
+.card h3,.steps h3,.why h3,.limits h3{font-size:clamp(17px,1.56vw,30px);font-weight:800;line-height:1.2}
+.agent,.card,.hero__card,.price,.offer,.vs>div,.rail>div,.badge,.steps li,.why>div,.limits li{padding:40px}
+.agent__result,.agent:nth-child(n) .agent__result,.job__result{background:var(--grad)}
+.why div svg,.why svg{width:65px;height:65px;stroke-width:1.2!important}
+input,select,textarea{font:500 clamp(13px,.89vw,17px)/1.4 var(--mono);padding:12px 20px;border-radius:30px}
+textarea{border-radius:30px}
+form .btn{font-size:18px;font-weight:500}
+.order .consent,.consent{font-size:12px;line-height:16px}
+@media(max-width:700px){.agent,.card,.hero__card,.price,.offer,.vs>div,.rail>div,.badge,.steps li,.why>div,.limits li{padding:24px}}
+.badge::before{display:none}
+.fan .mini h3{font-weight:400}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="logo" href="/" aria-label="3x3 — на главную">3<span>×</span>3</a>
+    <a class="logo" href="/" aria-label="3x3 — на главную"><img src="img/logo-3x3.png" alt="3×3" width="101" height="23"></a>
     <nav>
       <a href="/#services">Услуги</a>
       <a href="/#portfolio">Портфолио</a>
-      <a href="/blog">Блог</a>
+      <a href="/about">О нас</a>
       <a href="#contact">Контакты</a>
-      <span class="lang"><b>RU</b><a href="/en">EN</a></span>
     </nav>
-    <a class="btn" href="#contact">Написать нам</a>
+    <a class="btn btn--grad" href="#contact">Написать нам</a>
   </div>
 </header>
 
@@ -719,7 +784,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear
 
 <footer>
   <div class="wrap footer__cols">
-    <div><span>Написать:</span><span><a href="mailto:hello@3x3.team">hello@3x3.team</a> &nbsp; <a href="https://vk.com/">VK</a></span></div>
+    <div><span>Написать:</span><span class="soc"><a href="https://t.me/">Telegram</a><a href="#">MAX</a><a href="mailto:hello@3x3.team">Email</a><a href="https://vk.com/">VKontakte</a></span></div>
     <div><span>Встретиться:</span><a href="https://yandex.ru/maps/?text=Москва, улица Щепкина, 47с1">Москва, улица Щепкина, 47с1</a></div>
     <div><span>Позвонить:</span><a href="tel:+79935339543">+7 (993) 533-95-43</a></div>
     <div><span>Все права защищены 2026</span><a href="#">Политика конфиденциальности</a></div>
