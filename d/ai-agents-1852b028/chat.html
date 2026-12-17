@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3x3 — блок «Агенты в работе»</title>
+<style>
+@font-face{font-family:Mono;font-weight:400;src:url(fonts/jetbrains-mono-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Mono;font-weight:400;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Mono;font-weight:500;src:url(fonts/jetbrains-mono-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Mono;font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+:root{
+  --bg:#e6e6e6;--card:#eeeeec;--input:#f4f3f1;--text:#282828;--muted:#6b6b6b;--stroke:#666;--line:#d2d2d0;
+  --head:"Igra Sans","Manrope",system-ui,sans-serif;--mono:"JetBrains Mono",Mono,ui-monospace,monospace;
+  --grad:linear-gradient(90deg,#e48686 0%,#f6b094 17%,#fdd0ab 33%,#f5ebb9 50%,#e5f6b7 67%,#bef5c4 83%,#b6f6de 100%);
+  --bevel:inset 0 0 0 1.5px rgba(255,255,255,.85),0 1px 3px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:400 19px/1.55 var(--mono);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1920px;margin:0 auto;padding:130px 92px}
+h2{font:400 68px/1.1 var(--head);text-transform:uppercase;font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0,"salt" 0,"ss01" 0}
+.lead{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:50px}
+.lead p{max-width:620px;color:var(--muted);text-wrap:pretty}
+.label{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a}
+
+/* окно */
+.win{display:grid;grid-template-columns:520px 1fr;height:1110px;background:var(--card);border:1.5px solid var(--stroke);border-radius:44px;box-shadow:var(--bevel);overflow:hidden}
+.side{border-right:1px solid var(--line);padding:32px 24px 24px;display:flex;flex-direction:column;gap:22px;min-height:0}
+.side__top{display:flex;justify-content:space-between;align-items:center;padding:0 8px}
+.dots{display:flex;gap:9px}.dots i{width:13px;height:13px;border-radius:50%;background:#e48686}.dots i:nth-child(2){background:#fdd0ab}.dots i:nth-child(3){background:#b6f6de}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--stroke);display:grid;place-items:center;background:var(--input);box-shadow:var(--bevel)}
+.search{display:flex;align-items:center;gap:12px;height:56px;padding:0 22px;border:1.5px solid var(--stroke);border-radius:999px;background:var(--input);box-shadow:var(--bevel);color:#8a8a8a;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+.list{display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:0 16px;align-items:center;padding:14px 16px;border-radius:28px;border:1.5px solid transparent}
+.item.on{background:#fff;border-color:var(--stroke);box-shadow:var(--bevel)}
+.item b{font-weight:500;font-size:18px;letter-spacing:.04em;text-transform:uppercase}
+.item time{font-size:14px;color:#8a8a8a;align-self:start;margin-top:6px}
+.item span{grid-column:2/4;font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .av{grid-row:1/3}
+
+/* аватар-маскот: чёрная голова, три глаза, цвет отдела снизу */
+.av{position:relative;width:64px;height:64px;border-radius:50%;background:#1d1d1d;box-shadow:inset 0 -7px 0 var(--c,#b6f6de)}
+.av::before,.av::after,.av i{content:"";position:absolute;top:21px;width:15px;height:15px;border-radius:50%;background:#fff;background:radial-gradient(circle at 58% 58%,#1d1d1d 0 32%,#fff 34%)}
+.av::before{left:10px}.av i{left:24.5px;top:17px;width:16px;height:16px}.av::after{right:10px}
+.av.sm{width:52px;height:52px;box-shadow:inset 0 -6px 0 var(--c,#b6f6de)}
+.av.sm::before,.av.sm::after,.av.sm i{top:17px;width:12px;height:12px}.av.sm::before{left:8px}.av.sm::after{right:8px}.av.sm i{left:20px;top:14px;width:13px;height:13px}
+.av.online::marker{}
+.dot-on{position:absolute;right:-1px;top:-1px;width:16px;height:16px;border-radius:50%;background:#9ff0bf;border:3px solid var(--card)}
+
+/* чат */
+.chat{display:flex;flex-direction:column;min-width:0}
+.chat__head{display:flex;align-items:center;gap:20px;padding:26px 40px;border-bottom:1px solid var(--line)}
+.chat__head h3{font:500 22px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.chat__head p{font-size:16px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 34px;border-radius:999px;border:1.5px solid var(--stroke);background:var(--input);box-shadow:var(--bevel);font:500 18px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text);white-space:nowrap}
+.btn--grad{background:var(--grad)}
+.chat__head .btn{margin-left:auto}
+.feed{flex:1;padding:36px 40px 0 40px;display:flex;flex-direction:column;gap:30px;overflow:hidden}
+.msg{display:grid;grid-template-columns:52px 1fr;gap:0 22px}
+.msg__who{display:flex;align-items:center;gap:12px;font-size:16px;color:#8a8a8a;margin-bottom:10px}
+.msg__who b{font-weight:500;color:var(--text);letter-spacing:.04em;text-transform:uppercase;font-size:17px}
+.tag{padding:3px 10px;border:1px solid var(--stroke);border-radius:999px;font-size:12px;letter-spacing:.06em;color:var(--text)}
+.msg h4{font:500 28px/1.3 var(--mono);margin-bottom:14px;text-wrap:balance}
+.msg ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.msg li{padding-left:22px;position:relative}.msg li::before{content:"";position:absolute;left:0;top:.7em;width:9px;height:9px;border-radius:50%;background:var(--grad)}
+.res{display:flex;align-items:center;gap:28px;padding:16px;border:1.5px solid var(--stroke);border-radius:30px;background:#fff;box-shadow:var(--bevel);max-width:960px;margin:18px 0 16px}
+.res__num{width:290px;padding:18px 26px;border-radius:20px;background:linear-gradient(90deg,#e5f6b7,#bef5c4 50%,#b6f6de)}
+.res__num strong{display:block;font:400 64px/1 var(--head);letter-spacing:.02em}
+.res__num small{font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.file{display:flex;align-items:center;gap:18px}
+.file__ic{width:64px;height:64px;border-radius:18px;border:1.5px solid var(--stroke);display:grid;place-items:center;background:var(--input)}
+.file b{font-weight:500;font-size:19px}.file p{font-size:15px;color:var(--muted)}
+.acts{display:flex;gap:12px}
+.me{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--stroke);display:grid;place-items:center;background:var(--input)}
+.step{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border:1px solid var(--line);border-radius:999px;background:var(--input);font-size:15px;margin-bottom:12px}
+.step i{width:30px;height:30px;border-radius:50%;background:var(--grad);display:grid;place-items:center}
+.compose{display:flex;align-items:center;gap:16px;margin:24px 40px 32px;padding:10px;border:1.5px solid var(--stroke);border-radius:999px;background:var(--input);box-shadow:var(--bevel)}
+.compose span{flex:1;color:#8a8a8a;font-size:17px}
+.mic{width:60px;height:60px;border-radius:50%;background:#1d1d1d;display:grid;place-items:center}
+svg{display:block}
+a{text-decoration:none;color:inherit}
+.msg li::before{background:#9ff0bf;border:1px solid var(--stroke);width:10px;height:10px}
+</style>
+</head>
+<body>
+<section class="wrap">
+  <div class="lead">
+    <div>
+      <div class="label">как это выглядит</div>
+      <h2>Агенты в&nbsp;работе</h2>
+    </div>
+    <p>Каждый агент — отдельный сотрудник в&nbsp;одном окне. Он&nbsp;сам делает рутину, показывает результат и&nbsp;ждёт вашего «да» там, где нужно решение человека.</p>
+  </div>
+
+  <div class="win">
+    <aside class="side">
+      <div class="side__top">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="icon-btn"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#282828" stroke-width="1.6"><path d="M9 2v14M2 9h14"/></svg></div>
+      </div>
+      <div class="search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8a8a8a" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 4 4"/></svg>Поиск</div>
+      <div class="list">
+        <div class="item"><div class="av" style="--c:#e48686"><i></i></div><b>Консультант</b><time>10:24</time><span>Ответил на&nbsp;14 вопросов о&nbsp;доставке</span></div>
+        <div class="item"><div class="av" style="--c:#f6b094"><i></i></div><b>Продажи</b><time>09:58</time><span>Собрал историю клиента и&nbsp;черновик КП</span></div>
+        <div class="item on"><div class="av" style="--c:#b6f6de"><i></i></div><b>Поддержка</b><time>09:31</time><span>Подготовил ответы на&nbsp;7 отзывов</span></div>
+        <div class="item"><div class="av" style="--c:#fdd0ab"><i></i></div><b>Аналитик</b><time>08:47</time><span>Трафик из&nbsp;поиска упал на&nbsp;12%: причина…</span></div>
+        <div class="item"><div class="av" style="--c:#e5f6b7"><i></i></div><b>CRM</b><time>08:15</time><span>Перенёс 23 заявки из&nbsp;почты в&nbsp;CRM</span></div>
+        <div class="item"><div class="av" style="--c:#f5ebb9"><i></i></div><b>Документы</b><time>07:52</time><span>Сверил договор с&nbsp;шаблоном: 3 правки</span></div>
+        <div class="item"><div class="av" style="--c:#bef5c4"><i></i><span class="dot-on"></span></div><b>Рекрутер</b><time>07:20</time><span>Отобрал 5 резюме из&nbsp;48</span></div>
+      </div>
+    </aside>
+
+    <div class="chat">
+      <div class="chat__head">
+        <div class="av sm" style="--c:#b6f6de"><i></i></div>
+        <div><h3>Поддержка</h3><p>Быстрые и&nbsp;вежливые ответы, которые возвращают покупателей</p></div>
+        <a class="btn btn--grad" href="#">Подключить агента</a>
+      </div>
+
+      <div class="feed">
+        <div class="msg">
+          <div class="av sm" style="--c:#b6f6de"><i></i></div>
+          <div>
+            <div class="msg__who"><b>Поддержка</b><span class="tag">ИИ</span>09:30</div>
+            <h4>Подготовил ответы на&nbsp;7&nbsp;отзывов — 4&nbsp;из&nbsp;них про доставку</h4>
+            <ul>
+              <li>4 отзыва — про доставку, 2 — про размер, 1 — про брак</li>
+              <li>В&nbsp;ответах извинение и&nbsp;понятное решение, без шаблонов</li>
+              <li>Двум покупателям предложил замену товара</li>
+            </ul>
+            <p>Опубликовать ответы?</p>
+            <div class="res">
+              <div class="res__num"><strong>7 / 7</strong><small>отзывов с&nbsp;ответом</small></div>
+              <div class="file">
+                <div class="file__ic"><svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="#282828" stroke-width="1.6"><path d="M13 1H3a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9z"/><path d="M13 1v8h8M6 15h10M6 19h7"/></svg></div>
+                <div><b>Ответы на&nbsp;отзывы.docx</b><p>7 ответов · вежливо и&nbsp;по&nbsp;делу</p></div>
+              </div>
+            </div>
+            <div class="acts"><a class="btn btn--grad" href="#">Опубликовать</a><a class="btn" href="#">Посмотреть ответы</a></div>
+          </div>
+        </div>
+
+        <div class="msg">
+          <div class="me"><svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="#282828" stroke-width="1.6"><circle cx="11" cy="7" r="5"/><path d="M1 23c0-5.5 4.5-9 10-9s10 3.5 10 9"/></svg></div>
+          <div><div class="msg__who"><b>Вы</b>09:31</div><p>Да, публикуй</p></div>
+        </div>
+
+        <div class="msg">
+          <div class="av sm" style="--c:#b6f6de"><i></i></div>
+          <div>
+            <div class="msg__who"><b>Поддержка</b><span class="tag">ИИ</span>09:31</div>
+            <div class="step"><i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#282828" stroke-width="2"><path d="m2 7 3.5 3.5L12 3"/></svg></i>2 шага · готово за&nbsp;6&nbsp;с</div>
+            <p>Готово: все 7 ответов опубликованы. Покупателям с&nbsp;браком отправил замену и&nbsp;напомню, если не&nbsp;заберут.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="compose">
+        <div class="icon-btn"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#282828" stroke-width="1.6"><path d="M9 2v14M2 9h14"/></svg></div>
+        <span>Сообщение агенту «Поддержка»</span>
+        <div class="mic"><svg width="18" height="24" viewBox="0 0 18 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="5" y="1" width="8" height="14" rx="4"/><path d="M1 11a8 8 0 0 0 16 0M9 19v4"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
