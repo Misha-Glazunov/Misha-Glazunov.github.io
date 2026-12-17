@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разработка ИИ-агентов для бизнеса — Веб-студия 3x3</title>
+<meta name="description" content="Разрабатываем и внедряем ИИ-агентов: консультанты для сайта, поддержка, обработка заявок и документов, аналитика, голосовые агенты. Первая версия за 2–4 недели.">
+<link rel="canonical" href="https://3x3.team/services/web-development/llm-systems">
+<style>
+/* Шрифты подобраны по видео сайта. На проде заменить на шрифты основного сайта 3x3.team */
+@font-face{font-family:Head;font-weight:600;font-display:swap;src:url(fonts/Manrope-600-cyrillic.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Head;font-weight:600;font-display:swap;src:url(fonts/Manrope-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:Mono;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Mono;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:Mono;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-04FF}
+@font-face{font-family:Mono;font-weight:500;font-display:swap;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+
+:root{
+  --bg:#e6e6e6; --card:#efeeec; --input:#f4f3f1; --text:#282828; --muted:#5c5c5c; --stroke:#4a4a4a; --line:#c9c9c9;
+  /* градиент 3x3: красный → жёлтый → зелёный */
+  --grad:linear-gradient(90deg,#de8784 0%,#f3c3a0 28%,#f4efc4 52%,#c8f3a6 76%,#a9efd2 100%);
+  --g1:linear-gradient(90deg,#e08884,#efb19a); --g2:linear-gradient(90deg,#f1c39b,#f2e2a6);
+  --g3:linear-gradient(90deg,#eef0b4,#cdf2a6); --g4:linear-gradient(90deg,#c6f2ad,#a9efd2);
+  --radius:26px; --r-sm:18px;
+  --head:"Igra Sans",Head,"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",Mono,ui-monospace,monospace;
+  --wrap:1200px; --gap:clamp(14px,1.8vw,22px); --section:clamp(72px,9vw,120px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 15px/1.6 var(--mono);-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding-top:var(--section)}
+h1,h2{font-family:var(--head);font-weight:600;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15}
+h1{font-size:clamp(30px,3.6vw,46px)}
+h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:clamp(28px,3.5vw,44px)}
+h3{font-family:var(--mono);font-weight:500;text-transform:uppercase;font-size:clamp(16px,1.4vw,19px);line-height:1.3;letter-spacing:.01em}
+.mono,.label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.label{display:block;margin-bottom:12px}
+.box{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 26px;border-radius:999px;border:1px solid var(--stroke);background:var(--card);color:var(--text);font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:filter .2s,transform .2s}
+.btn:hover{transform:translateY(-1px);filter:saturate(1.25)}
+.btn--grad{background:var(--grad)}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+
+/* Шапка как на 3x3.team */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{font-family:var(--head);font-weight:600;font-size:28px;letter-spacing:-.04em;text-decoration:none;line-height:1;-webkit-text-stroke:1.2px currentColor}
+.logo span{font-size:.55em;vertical-align:.25em;margin:0 1px}
+nav{display:flex;gap:clamp(18px,3vw,44px);font:400 12px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--text)}
+.lang{display:flex;gap:8px}.lang b{font-weight:400;color:var(--text);text-decoration:underline}
+@media(max-width:900px){nav{display:none}}
+
+
+/* ===== Вариант B ===== */
+/* Хиро: крупный заголовок + веер бейджей */
+.hero{padding-top:clamp(20px,3vw,40px)}
+.hero__box{padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,56px);align-items:center;overflow:hidden;position:relative}
+.hero h1{font-size:clamp(40px,6.2vw,84px);line-height:1.02}
+.hero h1 em{font-style:normal;background:var(--grad);border:1px solid var(--stroke);border-radius:999px;padding:0 .28em;display:inline-block;line-height:1.1}
+.hero__sub{color:var(--muted);margin:26px 0 30px;max-width:50ch}
+.hero__actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero__actions .btn{min-height:52px;padding-inline:32px}
+.fan{position:relative;height:360px}
+.fan .mini{position:absolute;left:50%;top:50%;width:250px;padding:18px 20px 20px;background:var(--card);border:1px solid var(--stroke);border-radius:var(--r-sm);box-shadow:0 18px 40px -24px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fan .mini h3{font-family:var(--head);font-weight:600;font-size:17px;margin:14px 0 12px}
+.fan .mini i{display:block;height:6px;border-radius:9px;background:var(--grad);margin-top:6px;opacity:.9}
+.fan .mini i+i{width:70%;opacity:.5}
+.fan .mini:nth-child(1){transform:translate(-50%,-50%) translate(-70px,-30px) rotate(-12deg)}
+.fan .mini:nth-child(2){transform:translate(-50%,-50%) translate(60px,10px) rotate(9deg)}
+.fan .mini:nth-child(3){transform:translate(-50%,-50%) translate(-5px,40px) rotate(-2deg)}
+.hero__box:hover .mini:nth-child(1){transform:translate(-50%,-50%) translate(-110px,-60px) rotate(-16deg)}
+.hero__box:hover .mini:nth-child(2){transform:translate(-50%,-50%) translate(100px,-10px) rotate(13deg)}
+.hero__box:hover .mini:nth-child(3){transform:translate(-50%,-50%) translate(-5px,70px) rotate(-3deg)}
+.badge__status{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;display:inline-flex;align-items:center;gap:6px}
+.badge__status::before{content:"";width:7px;height:7px;border-radius:50%;background:#62c886;box-shadow:0 0 0 3px #62c88633;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:var(--gap)}
+.intro>div{padding:clamp(22px,3vw,34px)}
+.intro b{font-family:var(--head);font-weight:600;font-size:clamp(20px,2vw,26px);text-transform:uppercase;line-height:1.2;display:block}
+.intro p{color:var(--muted);font-size:14px}
+@media(max-width:900px){.hero__box,.intro{grid-template-columns:1fr}.fan{height:300px}}
+
+/* Каталог-бейджи с фильтром */
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--gap)}
+.filter button{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:10px 18px;border-radius:999px;border:1px solid var(--stroke);background:var(--card);cursor:pointer;color:var(--text)}
+.filter button[aria-pressed=true]{background:var(--grad)}
+.filter button sup{font-size:9px;margin-left:4px;color:var(--muted)}
+.staff{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+@media(max-width:1000px){.staff{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.staff{grid-template-columns:1fr}}
+.badge{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);padding:22px 22px 22px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.badge::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--g4)}
+.badge:nth-child(4n+1)::before{background:var(--g1)}.badge:nth-child(4n+2)::before{background:var(--g2)}.badge:nth-child(4n+3)::before{background:var(--g3)}
+.badge[hidden]{display:none}
+.badge__top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.badge h3{font-family:var(--head);font-weight:600;font-size:20px;line-height:1.2;min-height:2.4em}
+.badge__pain{font-size:13.5px;color:var(--muted);flex:1}
+.badge__pain .mono{display:block;margin-bottom:4px}
+.badge__tags{display:flex;gap:6px;flex-wrap:wrap}
+.badge__tags span{font-size:10.5px;text-transform:uppercase;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.badge__actions .btn{width:100%}
+.badge:hover .badge__actions .btn{background:var(--grad)}
+@media(max-width:600px){.fan{display:none}}
+
+/* Модалка «должностная инструкция» */
+dialog{border:1px solid var(--stroke);border-radius:var(--radius);background:var(--card);color:var(--text);width:min(880px,calc(100% - 24px));max-height:calc(100% - 24px);padding:clamp(24px,4vw,44px);margin:auto}
+dialog::backdrop{background:rgba(40,40,40,.45);backdrop-filter:blur(6px)}
+dialog .job{display:block}
+dialog h3{font-family:var(--head);font-weight:600;font-size:clamp(24px,3vw,34px);line-height:1.15;margin:8px 0 24px}
+.job__cols{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-bottom:22px}
+.job__cols>div:last-child{grid-column:1/-1}
+.job__cols .mono{display:block;margin-bottom:6px}
+.job__cols p{font-size:14px}
+.job__cols ul{list-style:none;columns:2;column-gap:28px}
+.job__cols li{break-inside:avoid;padding:5px 0 5px 16px;position:relative;font-size:14px}
+.job__cols li::before{content:"•";position:absolute;left:2px}
+.job__result{padding:16px 20px;border:1px solid var(--stroke);border-radius:var(--r-sm);background:var(--grad);margin-bottom:22px;font-size:14px}
+.job__result .mono{display:block;color:var(--text);margin-bottom:4px}
+.job__actions{display:flex;gap:10px;flex-wrap:wrap}
+.x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--stroke);background:var(--card);cursor:pointer;font:400 20px/1 var(--mono)}
+@media(max-width:640px){.job__cols{grid-template-columns:1fr}.job__cols ul{columns:1}}
+
+/* Бот vs агент */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.vs>div{padding:clamp(24px,3.5vw,40px)}
+.vs h3{font-family:var(--head);font-weight:600;font-size:clamp(22px,2.6vw,32px);margin-bottom:6px}
+.vs .big{font-size:15px;margin-bottom:20px}
+.vs ul{list-style:none;display:grid;gap:10px}
+.vs li{padding:12px 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;text-transform:uppercase;display:flex;gap:10px}
+.vs .bot{background:transparent;border-style:dashed}
+.vs .bot li{color:var(--muted)}
+.vs .bot li::before{content:"—"}
+.vs .agent-col{background:var(--grad)}
+.vs .agent-col li{border-color:var(--stroke);background:rgba(255,255,255,.45)}
+.vs .agent-col li::before{content:"✓"}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+
+/* Карусель «Что входит» — как «Услуги» на главной */
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(28px,3.5vw,44px)}
+.head-row h2{margin:0}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--stroke);background:var(--card);cursor:pointer;font:400 18px var(--mono)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--gap))/3);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail::-webkit-scrollbar{display:none}
+.rail>div{scroll-snap-align:start;padding:26px;display:flex;flex-direction:column;gap:12px;min-height:280px}
+.rail .num{font-family:var(--head);font-weight:600;font-size:46px;line-height:1;-webkit-text-stroke:1px var(--text);color:transparent}
+.rail p{color:var(--muted);font-size:14px}
+@media(max-width:900px){.rail{grid-auto-columns:80%}}
+
+/* Преимущества — крупные строки */
+.pros{list-style:none;border-top:1px solid var(--stroke)}
+.pros li{display:grid;grid-template-columns:60px 1fr;align-items:center;gap:10px;padding:18px 0;border-bottom:1px solid var(--stroke);font-family:var(--head);font-weight:600;font-size:clamp(24px,3.6vw,46px);text-transform:uppercase;line-height:1.1;transition:padding .3s,background .3s}
+.pros li span{font:400 12px var(--mono);color:var(--muted)}
+.pros li:hover{background:var(--grad);padding-left:18px;border-radius:12px}
+
+/* Этапы — сетка 4×2 */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);counter-reset:s}
+.steps li{padding:22px;display:flex;flex-direction:column;gap:10px;position:relative}
+.step__n{width:40px;height:40px;border-radius:50%;border:1px solid var(--stroke);display:grid;place-items:center;font-size:12px;background:var(--card)}
+.steps li:nth-child(-n+3) .step__n{background:var(--g1)}
+.steps li:nth-child(n+4):nth-child(-n+5) .step__n{background:var(--g2)}
+.steps li:nth-child(n+6):nth-child(-n+7) .step__n{background:var(--g3)}
+.steps li:nth-child(8) .step__n{background:var(--g4)}
+.steps h3{font-size:15px}
+.steps p{color:var(--muted);font-size:13px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* Условия найма (стоимость) */
+.offer{padding:clamp(26px,4.5vw,56px)}
+.offer__head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;border-bottom:1px dashed var(--stroke);padding-bottom:20px;margin-bottom:8px}
+.offer__head h2{margin:0}
+.offer dl{display:grid}
+.offer dl div{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:18px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.offer dt{font-size:12px;text-transform:uppercase;color:var(--muted)}
+.offer dd{font-family:var(--head);font-weight:600;font-size:clamp(20px,2.4vw,30px);text-transform:uppercase;line-height:1.2}
+.offer dd small{display:block;font:400 13px/1.5 var(--mono);text-transform:none;color:var(--muted);margin-top:4px}
+.offer__foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px}
+.stamp{font-size:11px;text-transform:uppercase;border:1.5px solid var(--text);border-radius:999px;padding:8px 16px;transform:rotate(-4deg)}
+@media(max-width:640px){.offer dl div{grid-template-columns:1fr;gap:4px}}
+
+/* Почему 3x3 */
+.why{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap)}
+.why>div{padding:22px;display:flex;flex-direction:column;gap:10px}
+.why svg{width:28px;height:28px;stroke:var(--text);fill:none;stroke-width:1.3}
+.why h3{font-size:14px}
+.why p{color:var(--muted);font-size:13px}
+@media(max-width:1100px){.why{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.why{grid-template-columns:1fr}}
+
+/* Мелкий шрифт */
+.fine{border:1px dashed var(--stroke);border-radius:var(--radius);padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:220px 1fr;gap:var(--gap)}
+.fine ol{padding-left:20px;display:grid;gap:10px;font-size:14px}
+@media(max-width:760px){.fine{grid-template-columns:1fr}}
+
+/* FAQ как чат */
+.chat{max-width:880px;margin:0 auto;display:grid;gap:14px}
+.msg summary{list-style:none;cursor:pointer;display:flex;justify-content:flex-end}
+.msg summary::-webkit-details-marker{display:none}
+.bubble{display:block;max-width:80%;padding:14px 18px;border:1px solid var(--stroke);font-size:14px}
+.bubble--me{background:var(--card);border-radius:20px 20px 4px 20px;font-weight:500;text-transform:uppercase;font-size:13px}
+.bubble--me::after{content:" +";color:var(--muted)}
+.msg[open] .bubble--me::after{content:""}
+.msg[open] .bubble--me,.msg summary:hover .bubble--me{background:var(--grad)}
+.bubble--team{background:var(--card);border-radius:20px 20px 20px 4px;margin-top:12px;color:var(--muted);animation:in .35s ease}
+.bubble--team .mono{display:block;margin-bottom:4px;color:var(--text)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+/* Заявка — как форма на главной */
+.order{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,72px);align-items:start}
+.order p{color:var(--muted);margin-bottom:26px;max-width:44ch}
+.order__contacts{display:grid;gap:10px;justify-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form .full{grid-column:1/-1}
+input,select,textarea{width:100%;font:400 13px var(--mono);text-transform:uppercase;color:var(--text);background:var(--input);border:1px solid var(--stroke);border-radius:999px;padding:12px 18px;appearance:none}
+select{background:var(--input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231a1a1a' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 18px center}
+textarea{border-radius:var(--r-sm);min-height:110px;resize:vertical;text-transform:none}
+::placeholder{color:#8a8a8a;text-transform:uppercase}
+.file{position:relative}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file .btn{width:100%}
+form .btn--grad{width:100%}
+.consent{grid-column:1/-1;font-size:10.5px;color:var(--muted);line-height:1.5}
+@media(max-width:860px){.order{grid-template-columns:1fr}}
+@media(max-width:480px){form .btn{padding-inline:12px;letter-spacing:0}}
+
+/* Подвал с градиентным свечением */
+footer{margin-top:var(--section);position:relative;padding:60px 0 28px;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f2b78f,#e6d48c 35%,#b6ee97 65%,#a6ecbd);-webkit-mask:linear-gradient(transparent,#000 80%);mask:linear-gradient(transparent,#000 80%)}
+.footer__cols{display:grid;grid-template-columns:repeat(4,1fr);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+.footer__cols>div{padding:0 16px;border-left:1px solid rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.footer__cols>div:first-child{border:0;padding-left:0}
+.footer__cols a{text-decoration:underline}
+@media(max-width:700px){.footer__cols{grid-template-columns:1fr 1fr;gap:24px 0}.footer__cols>div:nth-child(3){border:0;padding-left:0}}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="3x3 — на главную">3<span>×</span>3</a>
+    <nav>
+      <a href="/#services">Услуги</a>
+      <a href="/#portfolio">Портфолио</a>
+      <a href="/blog">Блог</a>
+      <a href="#contact">Контакты</a>
+      <span class="lang"><b>RU</b><a href="/en">EN</a></span>
+    </nav>
+    <a class="btn" href="#contact">Написать нам</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="box hero__box">
+      <div>
+        <span class="label">Услуги / LLM-системы</span>
+        <h1>ИИ-агенты для вашего <em>бизнеса</em></h1>
+        <p class="hero__sub">Разрабатываем и внедряем ИИ-ассистентов, которые отвечают клиентам, обрабатывают заявки, анализируют данные и готовят документы.</p>
+        <div class="hero__actions">
+          <a class="btn btn--grad" href="#staff">Подобрать агента</a>
+          <a class="btn" href="#contact">Обсудить задачу</a>
+        </div>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <div class="mini"><span class="badge__status">на смене 24/7</span><i style="margin-top:58px"></i><i></i></div>
+        <div class="mini"><span class="badge__status">на смене 24/7</span><i style="margin-top:58px"></i><i></i></div>
+        <div class="mini"><span class="badge__status">на смене 24/7</span><h3>ИИ-консультант для сайта</h3><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="intro">
+      <div class="box"><span class="label">Что такое ИИ-агент</span><b>Цифровой сотрудник, который не берёт отпускных и больничных</b></div>
+      <div class="box"><p>Исключает человеческий фактор и не путается в регламентах: моментально отвечает, работает круглосуточно, делает однотипные задачи именно так, как написано в инструкции. Всё, что выходит за рамки сценариев или требует человеческого решения, агент передаёт живым сотрудникам.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="staff">
+  <div class="wrap">
+    <h2>Подберите агента под отдел</h2>
+    <div class="filter" role="group" aria-label="Фильтр по отделам">
+      <button type="button" aria-pressed="true" data-f="">Все<sup>15</sup></button>
+      <button type="button" aria-pressed="false" data-f="Клиенты">Клиенты</button>
+      <button type="button" aria-pressed="false" data-f="Продажи">Продажи</button>
+      <button type="button" aria-pressed="false" data-f="Маркетинг">Маркетинг</button>
+      <button type="button" aria-pressed="false" data-f="Аналитика">Аналитика</button>
+      <button type="button" aria-pressed="false" data-f="Документы">Документы</button>
+      <button type="button" aria-pressed="false" data-f="Операции">Операции</button>
+      <button type="button" aria-pressed="false" data-f="HR">HR</button>
+    </div>
+    <div class="staff"><article class="badge reveal" data-tags="Клиенты Продажи">
+  <div class="badge__top"><span class="mono">Сотрудник №01</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-консультант для сайта</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Посетители не находят нужную информацию на сайте.</p>
+  <div class="badge__tags"><span>Клиенты</span><span>Продажи</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job01">Должностная инструкция</button></div>
+  <div class="job" id="job01" hidden>
+    <span class="mono">Сотрудник №01 · Клиенты · Продажи</span>
+    <h3>ИИ-консультант для сайта</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Посетители не находят нужную информацию на сайте.</p></div>
+      <div><span class="mono">Решение</span><p>Ассистент, встроенный в сайт, консультирует посетителей на основе данных о компании, товарах и услугах.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>отвечать на вопросы посетителей</li><li>подбирать товары и услуги по запросу</li><li>сравнивать предложения</li><li>собирать контакты и заявки</li><li>передавать диалог менеджеру при сложных вопросах</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Посетители получают ответы мгновенно, в том числе ночью и в выходные, не ожидая менеджера.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/website-consultant">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Клиенты">
+  <div class="badge__top"><span class="mono">Сотрудник №02</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-агент клиентской поддержки</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>В поддержку поступает много повторяющихся обращений, на которые уходит львиная доля времени команды.</p>
+  <div class="badge__tags"><span>Клиенты</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job02">Должностная инструкция</button></div>
+  <div class="job" id="job02" hidden>
+    <span class="mono">Сотрудник №02 · Клиенты</span>
+    <h3>ИИ-агент клиентской поддержки</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>В поддержку поступает много повторяющихся обращений, на которые уходит львиная доля времени команды.</p></div>
+      <div><span class="mono">Решение</span><p>Агент, подключённый к вашим каналам поддержки и базе знаний.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>классифицировать входящие обращения</li><li>готовить и отправлять ответы на типовые вопросы</li><li>сообщать статус заказов</li><li>распределять обращения между специалистами</li><li>эскалировать нестандартные ситуации живым сотрудникам</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Обращения обрабатываются в разы быстрее, а служба поддержки не так загружена.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/customer-support">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Аналитика Маркетинг">
+  <div class="badge__top"><span class="mono">Сотрудник №03</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-аналитик трафика сайта</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Данные о посещениях, рекламе и поведении пользователей есть, но их некому регулярно анализировать.</p>
+  <div class="badge__tags"><span>Аналитика</span><span>Маркетинг</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job03">Должностная инструкция</button></div>
+  <div class="job" id="job03" hidden>
+    <span class="mono">Сотрудник №03 · Аналитика · Маркетинг</span>
+    <h3>ИИ-аналитик трафика сайта</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Данные о посещениях, рекламе и поведении пользователей есть, но их некому регулярно анализировать.</p></div>
+      <div><span class="mono">Решение</span><p>Агент, который забирает данные из систем веб-аналитики и превращает их в понятные отчёты.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>анализировать источники трафика</li><li>сравнивать эффективность рекламных каналов</li><li>разбирать воронки конверсии</li><li>замечать изменения и отклонения в показателях</li><li>готовить регулярные отчёты и гипотезы для оптимизации сайта</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Вы быстрее видите проблему и принимаете решения без еженедельных ручных сверок статистики.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/traffic-analytics">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Аналитика Клиенты">
+  <div class="badge__top"><span class="mono">Сотрудник №04</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-аналитик отзывов</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Когда отзывов много, повторяющиеся жалобы от клиентов теряются и остаются без ответа и анализа.</p>
+  <div class="badge__tags"><span>Аналитика</span><span>Клиенты</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job04">Должностная инструкция</button></div>
+  <div class="job" id="job04" hidden>
+    <span class="mono">Сотрудник №04 · Аналитика · Клиенты</span>
+    <h3>ИИ-аналитик отзывов</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Когда отзывов много, повторяющиеся жалобы от клиентов теряются и остаются без ответа и анализа.</p></div>
+      <div><span class="mono">Решение</span><p>Система, которая собирает отзывы из доступных источников и анализирует их.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>определять тональность отзывов</li><li>группировать их по темам и проблемам</li><li>выделять самые частые жалобы и пожелания</li><li>готовить ответы на отзывы</li><li>отслеживать, как меняется обратная связь</li><li>формировать отчёты по товарам и услугам</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Структурированная обратная связь вместо кучи скриншотов. Недостатки продуктов и рабочих процессов видны сразу.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/reviews-analytics">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Продажи">
+  <div class="badge__top"><span class="mono">Сотрудник №05</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-ассистент отдела продаж</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Менеджеры тратят рабочее время на изучение истории общения с клиентами и подготовку предложений.</p>
+  <div class="badge__tags"><span>Продажи</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job05">Должностная инструкция</button></div>
+  <div class="job" id="job05" hidden>
+    <span class="mono">Сотрудник №05 · Продажи</span>
+    <h3>ИИ-ассистент отдела продаж</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Менеджеры тратят рабочее время на изучение истории общения с клиентами и подготовку предложений.</p></div>
+      <div><span class="mono">Решение</span><p>Ассистент, который помогает менеджерам на каждом этапе работы с клиентом.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>готовить коммерческие предложения</li><li>составлять персонализированные сообщения</li><li>анализировать историю взаимодействия с клиентом</li><li>подбирать подходящие товары и услуги</li><li>фиксировать договорённости и следующие шаги</li><li>готовить повторные обращения к клиентам</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Менеджеры успевают обработать больше лидов.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/sales-assistant">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Продажи Операции">
+  <div class="badge__top"><span class="mono">Сотрудник №06</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-агент обработки заявок и автоматизации CRM</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Сотрудники вручную (часто медленно и с ошибками) переносят данные из писем, мессенджеров и форм в CRM.</p>
+  <div class="badge__tags"><span>Продажи</span><span>Операции</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job06">Должностная инструкция</button></div>
+  <div class="job" id="job06" hidden>
+    <span class="mono">Сотрудник №06 · Продажи · Операции</span>
+    <h3>ИИ-агент обработки заявок и автоматизации CRM</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Сотрудники вручную (часто медленно и с ошибками) переносят данные из писем, мессенджеров и форм в CRM.</p></div>
+      <div><span class="mono">Решение</span><p>Агент, который обрабатывает входящие данные и выполняет нужные операции в корпоративных системах.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>извлекать контакты и требования клиента</li><li>создавать и заполнять карточки в CRM</li><li>классифицировать заявки</li><li>распределять их между ответственными</li><li>создавать задачи и уведомления</li><li>синхронизировать данные между сервисами</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Меньше ручного ввода, ошибок и потерянных заявок.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/crm-automation">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Операции HR">
+  <div class="badge__top"><span class="mono">Сотрудник №07</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>Корпоративный ИИ-ассистент</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Информация о процессах компании разбросана по документам, инструкциям и разным сервисам, каждый раз её приходится искать заново.</p>
+  <div class="badge__tags"><span>Операции</span><span>HR</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job07">Должностная инструкция</button></div>
+  <div class="job" id="job07" hidden>
+    <span class="mono">Сотрудник №07 · Операции · HR</span>
+    <h3>Корпоративный ИИ-ассистент</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Информация о процессах компании разбросана по документам, инструкциям и разным сервисам, каждый раз её приходится искать заново.</p></div>
+      <div><span class="mono">Решение</span><p>Ассистент, работающий с внутренней базой знаний с учётом прав доступа сотрудников.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>искать информацию во внутренних документах</li><li>отвечать на вопросы со ссылками на источники</li><li>объяснять регламенты и инструкции</li><li>помогать адаптации новых сотрудников</li><li>готовить краткие сводки по документам</li><li>искать данные сразу в нескольких корпоративных системах</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Сотрудники тратят меньше времени на поиск нужной информации.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/corporate-assistant">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Документы">
+  <div class="badge__top"><span class="mono">Сотрудник №08</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-агент обработки документов</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Счета, акты и договоры требуют ручного извлечения данных и переноса в системы.</p>
+  <div class="badge__tags"><span>Документы</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job08">Должностная инструкция</button></div>
+  <div class="job" id="job08" hidden>
+    <span class="mono">Сотрудник №08 · Документы</span>
+    <h3>ИИ-агент обработки документов</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Счета, акты и договоры требуют ручного извлечения данных и переноса в системы.</p></div>
+      <div><span class="mono">Решение</span><p>Система, которая распознаёт содержание документов, структурирует информацию и передаёт её в нужные сервисы.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>классифицировать документы</li><li>извлекать реквизиты, даты, суммы и другие данные</li><li>проверять наличие обязательных полей</li><li>сравнивать содержание документов</li><li>заполнять таблицы и корпоративные системы</li><li>передавать спорные случаи на ручную проверку</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Документооборот ускоряется, а объём ручной работы сокращается.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/document-processing">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Аналитика Маркетинг">
+  <div class="badge__top"><span class="mono">Сотрудник №09</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-агент мониторинга рынка и конкурентов</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Отслеживать цены, ассортимент и предложения конкурентов вручную — это отнимает время.</p>
+  <div class="badge__tags"><span>Аналитика</span><span>Маркетинг</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job09">Должностная инструкция</button></div>
+  <div class="job" id="job09" hidden>
+    <span class="mono">Сотрудник №09 · Аналитика · Маркетинг</span>
+    <h3>ИИ-агент мониторинга рынка и конкурентов</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Отслеживать цены, ассортимент и предложения конкурентов вручную — это отнимает время.</p></div>
+      <div><span class="mono">Решение</span><p>Агент, который собирает информацию из открытых источников и сообщает о значимых изменениях.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>мониторить цены и ассортимент</li><li>отслеживать новые предложения конкурентов</li><li>собирать отраслевые новости</li><li>сравнивать характеристики товаров и услуг</li><li>присылать уведомления о существенных изменениях</li><li>готовить сравнительные отчёты</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Актуальная картина рынка на вашем столе и возможность реагировать раньше конкурентов.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/market-monitoring">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Продажи Маркетинг">
+  <div class="badge__top"><span class="mono">Сотрудник №10</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-ассистент для маркетплейсов</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Сотни карточек товаров, вопросы покупателей и постоянное обновление контента — весь этот объём держится на ручной работе.</p>
+  <div class="badge__tags"><span>Продажи</span><span>Маркетинг</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job10">Должностная инструкция</button></div>
+  <div class="job" id="job10" hidden>
+    <span class="mono">Сотрудник №10 · Продажи · Маркетинг</span>
+    <h3>ИИ-ассистент для маркетплейсов</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Сотни карточек товаров, вопросы покупателей и постоянное обновление контента — весь этот объём держится на ручной работе.</p></div>
+      <div><span class="mono">Решение</span><p>Ассистент, интегрированный с инструментами продавца на маркетплейсах.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>готовить описания и характеристики товаров</li><li>проверять заполненность карточек</li><li>адаптировать контент под разные площадки</li><li>готовить ответы на вопросы покупателей</li><li>анализировать показатели продаж</li><li>формировать рекомендации по улучшению карточек</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Управление ассортиментом и контентом занимает меньше времени даже при большом каталоге.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/marketplace-assistant">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="HR">
+  <div class="badge__top"><span class="mono">Сотрудник №11</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-рекрутер и HR-ассистент</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>HR-специалисты тратят львиную долю времени на первичный скрининг сотен резюме и ответы на типовые вопросы кандидатов, упуская из виду стратегические задачи.</p>
+  <div class="badge__tags"><span>HR</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job11">Должностная инструкция</button></div>
+  <div class="job" id="job11" hidden>
+    <span class="mono">Сотрудник №11 · HR</span>
+    <h3>ИИ-рекрутер и HR-ассистент</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>HR-специалисты тратят львиную долю времени на первичный скрининг сотен резюме и ответы на типовые вопросы кандидатов, упуская из виду стратегические задачи.</p></div>
+      <div><span class="mono">Решение</span><p>Агент, который автоматизирует верхнюю воронку найма и общается с кандидатами 24/7.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>анализировать резюме на соответствие требованиям вакансии и ранжировать кандидатов</li><li>проводить первичные текстовые или голосовые скрининг-интервью по заданному скрипту</li><li>отвечать на вопросы о компании, соцпакете и этапах собеседования</li><li>автоматически планировать встречи в календаре нанимающего менеджера</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Сокращение времени закрытия вакансии на 40–60%. HR фокусируется на оценке soft skills и культуре, а не на рутинном отсеве.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/hr-recruiter">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Документы">
+  <div class="badge__top"><span class="mono">Сотрудник №12</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-агент для юридической проверки документов</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Юристы и менеджеры тратят часы на вычитку стандартных договоров, поиск рисков и сверку с внутренними шаблонами компании.</p>
+  <div class="badge__tags"><span>Документы</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job12">Должностная инструкция</button></div>
+  <div class="job" id="job12" hidden>
+    <span class="mono">Сотрудник №12 · Документы</span>
+    <h3>ИИ-агент для юридической проверки документов</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Юристы и менеджеры тратят часы на вычитку стандартных договоров, поиск рисков и сверку с внутренними шаблонами компании.</p></div>
+      <div><span class="mono">Решение</span><p>Интеллектуальный агент для анализа и аудита юридических документов.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>сверять входящие договоры с утверждёнными шаблонами компании</li><li>подсвечивать рискованные пункты (штрафы, нестандартные сроки, условия форс-мажора)</li><li>извлекать ключевые обязательства, суммы и даты в структурированную таблицу</li><li>генерировать черновики типовых документов (акты, счета) по запросу</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Согласование документов ускоряется в разы, а юридических рисков из-за человеческого фактора становится меньше.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/legal-documents">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Операции">
+  <div class="badge__top"><span class="mono">Сотрудник №13</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-агент для логистики и управления запасами</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Менеджеры по закупкам и логистике вручную отслеживают остатки, что приводит к нехватке товара или затовариванию склада.</p>
+  <div class="badge__tags"><span>Операции</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job13">Должностная инструкция</button></div>
+  <div class="job" id="job13" hidden>
+    <span class="mono">Сотрудник №13 · Операции</span>
+    <h3>ИИ-агент для логистики и управления запасами</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Менеджеры по закупкам и логистике вручную отслеживают остатки, что приводит к нехватке товара или затовариванию склада.</p></div>
+      <div><span class="mono">Решение</span><p>Агент, интегрированный с системой складского учёта (1С, МойСклад) и CRM.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>прогнозировать необходимость закупки на основе истории продаж и сезонности</li><li>автоматически формировать и отправлять заказы поставщикам при достижении минимального остатка</li><li>отслеживать статусы доставок и заблаговременно уведомлять клиентов о возможных задержках</li><li>отвечать на внутренние запросы о наличии товара</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Оптимизация оборотных средств, никакой упущенной выгоды из-за отсутствия товара и разгрузка логистов.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/logistics">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Маркетинг">
+  <div class="badge__top"><span class="mono">Сотрудник №14</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>ИИ-агент для мультипликации маркетингового контента</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Создание качественного контента для разных каналов требует много времени, а штат копирайтеров ограничен.</p>
+  <div class="badge__tags"><span>Маркетинг</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job14">Должностная инструкция</button></div>
+  <div class="job" id="job14" hidden>
+    <span class="mono">Сотрудник №14 · Маркетинг</span>
+    <h3>ИИ-агент для мультипликации маркетингового контента</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Создание качественного контента для разных каналов требует много времени, а штат копирайтеров ограничен.</p></div>
+      <div><span class="mono">Решение</span><p>Агент-мультипликатор, работающий в едином Tone of Voice бренда и знающий все продукты компании.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>превращать одну исходную статью или видео в серию постов для Telegram, треды для VC, сценарии для Reels и email-рассылки</li><li>генерировать идеи для контент-плана на основе актуальных отраслевых трендов</li><li>адаптировать технические описания продуктов под язык целевой аудитории</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Публикаций больше и охват шире без расширения штата маркетинга.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/content-multiplication">Страница агента</a></div>
+  </div>
+</article>
+<article class="badge reveal" data-tags="Клиенты Продажи">
+  <div class="badge__top"><span class="mono">Сотрудник №15</span><span class="badge__status">на смене 24/7</span></div>
+  <h3>Голосовой ИИ-агент для телефонии</h3>
+  <p class="badge__pain"><span class="mono">Решает проблему</span>Колл-центры перегружены рутинными звонками (подтверждение заказов, запись на услуги, опросы), что ведёт к очередям и росту ФОТ.</p>
+  <div class="badge__tags"><span>Клиенты</span><span>Продажи</span></div>
+  <div class="badge__actions"><button class="btn" type="button" data-open="job15">Должностная инструкция</button></div>
+  <div class="job" id="job15" hidden>
+    <span class="mono">Сотрудник №15 · Клиенты · Продажи</span>
+    <h3>Голосовой ИИ-агент для телефонии</h3>
+    <div class="job__cols">
+      <div><span class="mono">Проблема</span><p>Колл-центры перегружены рутинными звонками (подтверждение заказов, запись на услуги, опросы), что ведёт к очередям и росту ФОТ.</p></div>
+      <div><span class="mono">Решение</span><p>Голосовой ИИ-агент, способный вести естественный диалог по телефону с минимальной задержкой.</p></div>
+      <div><span class="mono">Обязанности</span><ul><li>принимать входящие звонки, отвечать на частые вопросы и консультировать</li><li>делать исходящие обзвоны (подтверждение записи, напоминание об оплате, сбор NPS)</li><li>переводить сложные или эмоциональные звонки на живого оператора, передавая ему краткое саммари разговора</li></ul></div>
+    </div>
+    <p class="job__result"><span class="mono">Что это даёт</span>Обработка 100% входящих звонков без очередей и существенная экономия на содержании колл-центра.</p>
+    <div class="job__actions"><a class="btn btn--grad" href="#contact" data-close>Нанять агента</a><a class="btn" href="/services/web-development/llm-systems/voice-ai">Страница агента</a></div>
+  </div>
+</article></div>
+  </div>
+</section>
+
+<dialog id="dlg" aria-label="Должностная инструкция агента">
+  <button class="x" type="button" aria-label="Закрыть" data-close>×</button>
+  <div id="dlgBody"></div>
+</dialog>
+
+<section>
+  <div class="wrap">
+    <h2>Бот умеет отвечать, агент умеет делать</h2>
+    <div class="vs">
+      <div class="box bot">
+        <span class="label">Чат-бот</span>
+        <h3>Отвечает</h3>
+        <p class="big">Работает по заранее написанным фразам и сценариям.</p>
+        <ul><li>Заранее написанные фразы</li><li>Жёсткие сценарии</li><li>Только отвечает</li></ul>
+      </div>
+      <div class="box agent-col">
+        <span class="label" style="color:var(--text)">ИИ-агент</span>
+        <h3>Делает</h3>
+        <p class="big">Понимает контекст и свободный язык, опирается на данные и бизнес-правила компании.</p>
+        <ul><li>Понимает контекст и свободный язык</li><li>Опирается на данные и правила компании</li><li>Принимает решения и выполняет действия в CRM, базах и сервисах</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head-row"><h2>Что входит в разработку</h2><div class="arrows"><button type="button" aria-label="Назад" data-dir="-1">←</button><button type="button" aria-label="Вперёд" data-dir="1">→</button></div></div>
+    <div class="rail" tabindex="0" aria-label="Состав работ">
+      <div class="box"><span class="num">01</span><h3>Проектирование и разработка под ключ</h3><p>Проводим аудит процессов, формируем требования, проектируем архитектуру и разрабатываем ядро агента. Настраиваем логику, подключаем данные, тестируем сценарии. На выходе вы получите рабочую версию, готовую к реальным процессам вашего бизнеса.</p></div>
+      <div class="box"><span class="num">02</span><h3>Разработка логики и сценариев</h3><p>Строим поведение агента: обработка запросов, бизнес-правила, исключения, обработка ошибок и передача человеку в нестандартных ситуациях.</p></div>
+      <div class="box"><span class="num">03</span><h3>Интеграции с корпоративной инфраструктурой</h3><p>Подключаем агента к CRM, ERP, базам данных, API и мессенджерам так, чтобы он корректно работал внутри вашей инфраструктуры. Обеспечиваем правильный обмен данными и безопасность взаимодействий.</p></div>
+      <div class="box"><span class="num">04</span><h3>Подготовка данных и базы знаний</h3><p>Собираем и структурируем источники: справочники, регламенты, внутренние документы. Настраиваем обновление и индексацию информации, на которой агент будет отвечать и принимать решения.</p></div>
+      <div class="box"><span class="num">05</span><h3>Тестирование и запуск</h3><p>Проверяем типичные и нестандартные сценарии, тестируем под нагрузкой, запускаем пилот и доводим решение до продакшена.</p></div>
+      <div class="box"><span class="num">06</span><h3>Поддержка и развитие</h3><p>Следим за работой, обновляем логику и расширяем сценарии по мере роста задач.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Преимущества для бизнеса</h2>
+    <ul class="pros">
+      <li><span>01</span>Работают 24/7</li>
+      <li><span>02</span>Снимают рутину с людей</li>
+      <li><span>03</span>Действуют по единым правилам</li>
+      <li><span>04</span>Снижают издержки</li>
+      <li><span>05</span>Растут вместе с бизнесом</li>
+    </ul>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <h2>Этапы создания агента</h2>
+    <ol class="steps"><li class="box reveal"><span class="step__n">01</span><h3>Предпроектный анализ</h3><p>Определяем процессы для автоматизации, формируем цели и показатели внедрения. Анализируем инфраструктуру: CRM, ERP, базы данных, API, мессенджеры и документооборот.</p></li>
+<li class="box reveal"><span class="step__n">02</span><h3>Проектирование логики и сценариев</h3><p>Описываем шаги, условия и действия агента, проектируем ветки диалога, обработку ошибок и точки передачи человеку. Определяем доступ к базе знаний.</p></li>
+<li class="box reveal"><span class="step__n">03</span><h3>Подготовка данных и базы знаний</h3><p>Собираем источники, очищаем и нормализуем данные, формируем структуру базы знаний с настройкой обновления.</p></li>
+<li class="box reveal"><span class="step__n">04</span><h3>Разработка ядра и интеграций</h3><p>Выбираем модели, программируем сценарии и бизнес-логику, подключаем корпоративные сервисы и каналы коммуникации.</p></li>
+<li class="box reveal"><span class="step__n">05</span><h3>Тестирование</h3><p>Проверяем ветки логики и интеграции, типичные и нестандартные сценарии, работу под нагрузкой, безопасность и права доступа.</p></li>
+<li class="box reveal"><span class="step__n">06</span><h3>Пилотное внедрение</h3><p>Запускаем агента в тестовой среде с ограниченным кругом пользователей, отслеживаем метрики, собираем обратную связь и корректируем сценарии.</p></li>
+<li class="box reveal"><span class="step__n">07</span><h3>Продакшен</h3><p>Подключаем системы в рабочем контуре, настраиваем мониторинг и логирование, обучаем команду работе с агентом.</p></li>
+<li class="box reveal"><span class="step__n">08</span><h3>Поддержка и масштабирование</h3><p>Исправляем, обновляем, расширяем сценарии и интеграции по мере роста задач и нагрузки.</p></li></ol>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="box offer reveal">
+      <div class="offer__head"><h2>Стоимость и сроки</h2><span class="stamp">Расчёт после аудита</span></div>
+      <dl>
+        <div><dt>Первая рабочая версия</dt><dd>2–4 недели<small>Обычно столько нужно до первой версии, готовой к работе.</small></dd></div>
+        <div><dt>Полный проект</dt><dd>от 1 до 2 месяцев<small>С интеграциями и обкатанными сценариями.</small></dd></div>
+        <div><dt>Стоимость</dt><dd>Индивидуально<small>Рассчитываем после аудита, так как всё очень индивидуально и от бизнеса к бизнесу.</small></dd></div>
+      </dl>
+      <div class="offer__foot"><p class="mono" style="color:var(--text)">Оставьте заявку — подготовим расчёт под вашу задачу уже сегодня</p><a class="btn btn--grad" href="#contact">Получить расчёт</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Почему выбирают 3×3</h2>
+    <div class="why">
+      <div class="box reveal"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><h3>Продуктовый подход</h3><p>Задача разработки — инструмент, эффективность которого вы увидите сразу после запуска.</p></div>
+      <div class="box reveal"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><h3>Полный цикл</h3><p>Мы ведём проект от идеи до полноценного работающего решения.</p></div>
+      <div class="box reveal"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Безопасность</h3><p>Разворачиваем агентов в контуре заказчика, работаем с учётом требований 152-ФЗ «О персональных данных» и корпоративных политик безопасности.</p></div>
+      <div class="box reveal"><svg viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg><h3>Живое общение</h3><p>Вы взаимодействуете не с менеджером, а с командой студии, поэтому все вопросы решаются быстро.</p></div>
+      <div class="box reveal"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 2.8 3 6"/></svg><h3>Долгосрочность</h3><p>Мы разрабатываем ИИ-агентов, которые органично растут вместе с компанией. После запуска вы не останетесь один на один с непонятным нововведением — мы поможем!</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="fine reveal">
+      <div><span class="label">Ограничения</span><h3>Важно знать до старта проекта</h3></div>
+      <ol>
+        <li>Аналитика трафика и рынка — это работа с существующими данными, а не разработка предиктивных моделей.</li>
+        <li>Возможности интеграций зависят от доступности API используемых клиентом сервисов (мы проверим это на этапе аудита).</li>
+        <li>Для критичных операций предусматривается подтверждение человеком.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 style="text-align:center">Спросите — мы ответим</h2>
+    <div class="chat"><details class="msg"><summary><span class="bubble bubble--me">Чем ИИ-агент отличается от чат-бота?</span></summary><div class="bubble bubble--team"><span class="mono">Команда 3×3</span>Чат-бот работает по заранее написанным фразам и сценариям. ИИ-агент понимает контекст и свободный язык, опирается на данные и бизнес-правила компании, принимает решения и выполняет действия в CRM, базах и внутренних сервисах. Проще говоря: бот умеет отвечать, агент умеет делать.</div></details>
+<details class="msg"><summary><span class="bubble bubble--me">Можно ли внедрить агента в закрытую корпоративную инфраструктуру?</span></summary><div class="bubble bubble--team"><span class="mono">Команда 3×3</span>Да. Разворачиваем агента в вашем контуре — on-premise или в облаке по вашему выбору. Доступ к базам данных, API и документам регулируется политиками безопасности вашей компании, а вся информация остаётся внутри контура.</div></details>
+<details class="msg"><summary><span class="bubble bubble--me">Какие задачи может выполнять агент?</span></summary><div class="bubble bubble--team"><span class="mono">Команда 3×3</span>От клиентской поддержки и обработки заявок до анализа данных, документооборота и мониторинга рынка. Выше мы собрали пятнадцать типовых агентов — но это не жёсткий список: агента можно спроектировать под любой процесс, где есть повторяемость и данные.</div></details>
+<details class="msg"><summary><span class="bubble bubble--me">Насколько сложно интегрировать агента с нашими системами?</span></summary><div class="bubble bubble--team"><span class="mono">Команда 3×3</span>Зависит от того, что уже используется: CRM, ERP, база данных, мессенджеры, самописные сервисы. На этапе аудита проверяем доступность API и выбираем способ подключения (прямая интеграция, адаптеры или готовые коннекторы). Если у какого-то сервиса нет API, мы скажем об этом на старте и предложим обходное решение.</div></details>
+<details class="msg"><summary><span class="bubble bubble--me">Сколько времени занимает внедрение?</span></summary><div class="bubble bubble--team"><span class="mono">Команда 3×3</span>Первую рабочую версию обычно получаем через 2–4 недели. Полноценное решение с интеграциями и обкатанными сценариями — от 1 до 2 месяцев, в зависимости от сложности процессов и количества подключённых систем.</div></details>
+<details class="msg"><summary><span class="bubble bubble--me">Какие есть риски и ограничения?</span></summary><div class="bubble bubble--team"><span class="mono">Команда 3×3</span>Главные три: качество ваших данных, точность бизнес-правил и доступность API внешних сервисов. Критичные операции всегда проходят через подтверждение человека — ИИ готовит и предлагает, финальное решение за сотрудником. Все ограничения мы фиксируем на этапе аналитики, до запуска проекта, а не после.</div></details>
+<details class="msg"><summary><span class="bubble bubble--me">Как контролировать работу агента?</span></summary><div class="bubble bubble--team"><span class="mono">Команда 3×3</span>Настраиваем мониторинг, логирование и отчётность: вы видите, что агент сделал, с какими данными и почему принял то или иное решение. В чувствительных процессах работает принцип human-in-the-loop — рутина автоматизирована, а решения, влияющие на клиентов и деньги, остаются за людьми.</div></details></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap order">
+    <div>
+      <h2>Как начать</h2>
+      <p>Оставьте заявку и расскажите о вашем проекте — мы в короткие сроки свяжемся с вами, ответим на все вопросы и предложим варианты автоматизации именно для вашего бизнеса.</p>
+      <div class="order__contacts">
+        <a class="btn" href="mailto:hello@3x3.team">hello@3x3.team</a>
+        <a class="btn" href="tel:+79935339543">+7 (993) 533-95-43</a>
+      </div>
+    </div>
+    <!-- ВНИМАНИЕ разработчику: подключить к тому же обработчику, что и форма на главной 3x3.team -->
+    <form action="#" method="post" enctype="multipart/form-data">
+      <select class="full" name="service" aria-label="Услуга">
+        <option>ИИ-агенты</option><option>Консультация</option>
+      </select>
+      <input name="name" placeholder="Имя *" required aria-label="Имя">
+      <input name="phone" type="tel" placeholder="Телефон *" required aria-label="Телефон">
+      <input name="company" placeholder="Компания" aria-label="Компания">
+      <input name="email" type="email" placeholder="Email" aria-label="Email">
+      <textarea class="full" name="comment" placeholder="Комментарий" aria-label="Комментарий"></textarea>
+      <label class="file"><span class="btn">Прикрепить бриф ↑</span><input type="file" name="brief" aria-label="Прикрепить бриф"></label>
+      <button class="btn btn--grad" type="submit">Отправить</button>
+      <p class="consent">Нажимая на кнопку «Отправить», вы даёте <a href="#">согласие на обработку своих персональных данных</a> в соответствии с <a href="#">Политикой в отношении обработки персональных данных</a></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap footer__cols">
+    <div><span>Написать:</span><span><a href="mailto:hello@3x3.team">hello@3x3.team</a> &nbsp; <a href="https://vk.com/">VK</a></span></div>
+    <div><span>Встретиться:</span><a href="https://yandex.ru/maps/?text=Москва, улица Щепкина, 47с1">Москва, улица Щепкина, 47с1</a></div>
+    <div><span>Позвонить:</span><a href="tel:+79935339543">+7 (993) 533-95-43</a></div>
+    <div><span>Все права защищены 2026</span><a href="#">Политика конфиденциальности</a></div>
+  </div>
+</footer>
+
+<script>
+// Фильтр по отделам
+(() => {
+  const btns = document.querySelectorAll('.filter button'), cards = document.querySelectorAll('.badge');
+  btns.forEach(b => {
+    const f = b.dataset.f;
+    if (f) b.insertAdjacentHTML('beforeend', `<sup>${[...cards].filter(c => c.dataset.tags.split(' ').includes(f)).length}</sup>`);
+    b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      cards.forEach(c => { c.hidden = f && !c.dataset.tags.split(' ').includes(f); c.classList.add('in'); });
+    });
+  });
+})();
+
+// «Должностная инструкция» в модальном окне
+(() => {
+  const dlg = document.getElementById('dlg'), body = document.getElementById('dlgBody');
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+    body.innerHTML = '';
+    body.append(document.getElementById(b.dataset.open).cloneNode(true));
+    body.firstChild.hidden = false; body.firstChild.removeAttribute('id');
+    dlg.showModal();
+  }));
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+})();
+
+// Карусель «Что входит»
+(() => {
+  const rail = document.querySelector('.rail');
+  document.querySelectorAll('.arrows button').forEach(b => b.addEventListener('click', () =>
+    rail.scrollBy({ left: b.dataset.dir * rail.firstElementChild.offsetWidth, behavior: 'smooth' })));
+})();
+
+// Появление блоков
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
