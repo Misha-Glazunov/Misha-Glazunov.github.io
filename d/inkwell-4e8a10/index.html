@@ -16,8 +16,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon-D7AFISTx.svg" />
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/Anton-latin-BbqyLdY8.woff2" />
-  <script type="module" crossorigin src="./assets/index-BWREuTok.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-3LftAP3G.css">
+  <script type="module" crossorigin src="./assets/index-CZ3IYmLV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CkIKcK0l.css">
 </head>
 <body class="theme-dark intro flow ink">
   <canvas id="gl" aria-hidden="true"></canvas>
@@ -37,5 +37,31 @@
   <div class="spacer" aria-hidden="true"></div>
   <div class="loader" aria-live="polite"><span>0%</span></div>
   <pre class="perf" hidden></pre>
+  <script>{
+// INKWELL exactly where the first screen draws it: the same numbers as cameraRig.js, wordTex() and layout() in flow.js, projected to CSS px.
+const GLYPHS = [[62, 0, 62, 1760, 402, 1760, 402, 0], [542, 0, 542, 1760, 904, 1760, 1066, 917, 1066, 1760, 1406, 1760, 1406, 0, 1062, 0, 886, 880, 886, 0], [1562, 0, 1562, 1760, 1910, 1760, 1910, 1055, 2074, 1760, 2428, 1760, 2231, 954, 2469, 0, 2104, 0, 1912, 852, 1912, 0], [2667, 0, 2478, 1760, 2822, 1760, 2919, 649, 3018, 1760, 3346, 1760, 3440, 649, 3534, 1760, 3882, 1760, 3690, 0, 3268, 0, 3180, 847, 3096, 0], [3987, 0, 3987, 1760, 4691, 1760, 4691, 1420, 4345, 1420, 4345, 1077, 4677, 1077, 4677, 746, 4345, 746, 4345, 343, 4714, 343, 4714, 0], [4830, 0, 4830, 1760, 5182, 1760, 5182, 300, 5544, 300, 5544, 0], [5644, 0, 5644, 1760, 5996, 1760, 5996, 300, 6358, 300, 6358, 0]]; // Anton, font units; straight lines only
+const WIDTH = 6380, LONGEST = 6380, EM = 520 / 2048, STRETCH = 1.06; // LONGEST: the widest of the five ribbon words sets the size of all
+
+window.wordShape = function(W, H) {
+  const g = document.createElement('canvas').getContext('2d'); g.font = '400 520px "Anton", "Avenir Next Condensed", sans-serif';
+  const cap = g.measureText('Н').actualBoundingBoxAscent * STRETCH; // Cyrillic Н, as wordTex() measures it
+  const asp = W / H, tan = Math.tan(16 * Math.PI / 180), dist = Math.min(1.8 / (tan * Math.min(asp, 1.9)), 7.5), D = dist + 3.6, visH = 2 * tan * D, visW = visH * asp, R = D * 0.75;
+  const ch = Math.ceil(cap * 1.7), cw = Math.ceil(WIDTH * EM + 120), h = Math.min(0.385 * 1.7 * visH, (asp < 1 ? 0.92 : 0.80) * visW * ch / Math.ceil(LONGEST * EM + 120)), y0 = 0.12 - 0.075 * visH;
+  const cy = dist * 0.2, dy = 0.12 - cy, l = Math.hypot(dy, dist), s = dy / l, c = dist / l; // camera looks at (0, 0.12, 0)
+  const at = (gx, gy) => {
+    const a = ((60 + gx * EM) / cw - 0.5) * h * cw / ch / R, y = y0 + (gy * EM * STRETCH - cap / 2) / ch * h - cy, z = dist + 3.6 - R * (1 - Math.cos(a));
+    const depth = z * c + y * s, up = y * c - z * s, k = H / 2 / tan / depth;
+    return [W / 2 + R * Math.sin(a) * k, H / 2 - up * k];
+  };
+  const word = GLYPHS.map((p) => {
+    const out = [];
+    for (let i = 0; i < p.length; i += 2) { const j = (i + 2) % p.length, n = Math.ceil(Math.abs(p[j] - p[i]) / 180) || 1; for (let q = 0; q < n; q++) out.push(at(p[i] + (p[j] - p[i]) * q / n, p[i + 1] + (p[j + 1] - p[i + 1]) * q / n)); }
+    return out;
+  });
+  return { word, F: H / 2 / tan, dist, D };
+};
+    const d = wordShape(innerWidth, innerHeight).word.map((w) => `M${w.map((q) => q.map((n) => n.toFixed(1))).join('L')}Z`).join('');
+    document.querySelector('.loader').insertAdjacentHTML('beforeend', `<svg aria-hidden="true"><path d="${d}"/></svg>`);
+  }</script>
 </body>
 </html>
