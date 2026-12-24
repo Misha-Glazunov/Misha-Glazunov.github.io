@@ -234,7 +234,7 @@ function load(){                       // файлы: сначала редка�
   const next=async()=>{while(id==seq&&q.length){const i=q.shift(),u=`f/${mob?'m':'d'}/${String(i).padStart(3,'0')}.webp`;
     for(let k=0;k<6;k++)try{const a=await fetch(k?u+'?r='+k:u);if(!a.ok)throw 0;const b=await a.blob();if(id==seq){blob[i]=b;fill()}break}
       catch{await new Promise(r=>setTimeout(r,300*(k+1)))}}};
-  document.fonts.ready.then(()=>{for(let k=0;k<4;k++)next()});   // два соединения оставляем картинкам проектов
+  document.fonts.ready.then(()=>{const h2=/h2|h3/.test(performance.getEntriesByType('navigation')[0]?.nextHopProtocol);for(let k=0;k<(h2?14:4);k++)next()});   // два соединения оставляем картинкам проектов
 }
 function dec(i){                       // распаковка вне основного потока
   if(!blob[i]||bm.has(i)||busy.has(i)||busy.size>5)return;const id=seq;busy.add(i);
