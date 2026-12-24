@@ -66,6 +66,8 @@ h2{font-size:clamp(28px,2.5vw,44px);line-height:1.16}
 .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;color:transparent}
 .view::after{content:'';position:absolute;inset:0;background:linear-gradient(#050506,#05050600 14%,#05050600 62%,#050506 98%);pointer-events:none}
 .real{position:absolute;inset:0;-webkit-mask:linear-gradient(#000,#000) bottom/100% calc(var(--h)*100%) no-repeat,radial-gradient(circle var(--r) at var(--mx) var(--my),#000 72%,#0000);mask:linear-gradient(#000,#000) bottom/100% calc(var(--h)*100%) no-repeat,radial-gradient(circle var(--r) at var(--mx) var(--my),#000 72%,#0000)}
+.xr .real{-webkit-mask:radial-gradient(circle var(--r) at var(--mx) var(--my),#0000 72%,#000);mask:radial-gradient(circle var(--r) at var(--mx) var(--my),#0000 72%,#000)}
+.view{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.view img{pointer-events:none}
 .edge{position:absolute;left:0;right:0;bottom:calc(var(--h)*100%);height:2px;background:linear-gradient(90deg,#ff8f3300,#ffb070 25% 75%,#ff8f3300);box-shadow:0 0 26px 3px #ff8f3388;opacity:var(--e,0)}
 .info{position:relative;padding:0 20px clamp(18px,3.4vh,40px)}
 .info h3{font-size:clamp(28px,2.7vw,52px);line-height:1.25;font-weight:700}
@@ -94,6 +96,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:32px;background:var(--warm
 #sum p{margin:0;font-weight:600}#sum strong{display:block;font:700 clamp(27px,2.5vw,40px)/1.25 'Unbounded',sans-serif;letter-spacing:-.045em;white-space:nowrap}
 #sum a{display:block;margin:18px 0 12px;background:#140a02;color:var(--ice);text-decoration:none;font-weight:700;text-align:center;padding:15px 20px}#sum a:hover{background:#33200f}
 #sum small{display:block;font-size:14px;line-height:1.4}
+p.turn{position:absolute;right:var(--x);top:96px;font-size:15px;font-weight:600;color:var(--warm);pointer-events:none;z-index:1}
 /* заявка */
 #ask{position:relative;min-height:100vh;min-height:100svh;background:var(--warm);color:#140a02;padding:clamp(96px,14vh,150px) var(--x) clamp(16px,2.4vh,26px);display:grid;grid-template-rows:1fr auto;grid-template-columns:1.25fr 1fr;gap:clamp(20px,3.4vh,40px) clamp(40px,7vw,120px);overflow:hidden}
 #draw2{position:absolute;left:0;bottom:0;width:57%;height:50%;margin-bottom:48px;pointer-events:none}
@@ -126,6 +129,7 @@ footer{position:relative;grid-column:1/-1;align-self:end;font-size:14px;line-hei
  @media (max-height:740px) and (min-aspect-ratio:1/1){.view{bottom:172px}.info p{min-height:0}.info dl{margin:8px 0 12px}.info button{padding:11px 20px}#draw2{height:43%}.al p{max-width:36em;font-size:16px;margin-top:14px}}
 @media (max-width:1000px),(max-aspect-ratio:1/1){
  #calc{padding-top:90px;padding-bottom:0}#cf{width:auto}#cf fieldset:first-of-type{margin-top:min(92vw,560px)}
+ p.turn{right:auto;left:var(--x);top:136px}
  #draw{height:auto;inset:120px 0 auto;aspect-ratio:1/1;max-height:600px}
  #sum{position:relative;right:auto;bottom:auto;width:auto;max-width:none;margin:32px 0 64px;padding:24px 22px}
  header{background:linear-gradient(#050506 55%,#05050600)}header.ink{background:linear-gradient(var(--warm) 55%,#ff8f3300)}
@@ -169,7 +173,7 @@ footer{position:relative;grid-column:1/-1;align-self:end;font-size:14px;line-hei
  <i id="inside" style="position:absolute;bottom:0;height:100vh;width:1px"></i>
 </section>
 <section id="projects" class="snap" aria-labelledby="ph">
- <div class="ph"><h2 id="ph"><b>Три дома,</b> с которых можно начать</h2><p><span class="fine">Наведите курсор на чертёж: внутри уже стоит дом.</span><span class="touch">Листайте вбок, дома достроятся сами.</span></p></div>
+ <div class="ph"><h2 id="ph"><b>Три дома,</b> с которых можно начать</h2><p><span class="fine">Наведите курсор на чертёж: внутри уже стоит дом.</span><span class="touch">Листайте вбок. Задержите палец на доме, и под ним проступит чертёж.</span></p></div>
  <div class="row">
  <article class="pr" id="barn">
   <div class="view"><img src="p/barn-line-m.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Чертёж: дом с двускатной крышей и стеклянным торцом"><div class="real"><img src="p/barn-real-m.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Дом с двускатной крышей и стеклянным торцом"></div><i class="edge"></i></div>
@@ -187,6 +191,7 @@ footer{position:relative;grid-column:1/-1;align-self:end;font-size:14px;line-hei
 </section>
 <section id="calc" class="snap" aria-labelledby="ch">
  <canvas id="draw" role="img" aria-label="Чертёж вашего дома, меняется вместе с параметрами"></canvas>
+ <p class="turn touch">Поверните дом пальцем</p>
  <form id="cf">
   <h2 id="ch" class="big">Начертите <b>свой</b></h2>
   <fieldset><legend>Площадь <output id="ao">150 м²</output></legend><input type="range" id="area" min="80" max="280" step="5" value="150" aria-label="Площадь, м²"></fieldset>
@@ -278,17 +283,25 @@ for(const i of document.querySelectorAll('.view img')){let n=0;const again=()=>{
   i.addEventListener('error',again);if(i.complete&&i.currentSrc&&!i.naturalWidth)again()}
 // проекты: линза под курсором, достройка снизу вверх кнопкой или прокруткой
 for(const p of document.querySelectorAll('.pr')){
-  const v=p.querySelector('.view'),b=p.querySelector('button');let h=0,th=0,r=0,tr=0,x=0,y=0,tx=0,ty=0,on=0,t0=0,auto=true;
-  const put=()=>{p.style.setProperty('--h',h.toFixed(4));p.style.setProperty('--r',r.toFixed(1)+'px');p.style.setProperty('--mx',x.toFixed(1)+'px');p.style.setProperty('--my',y.toFixed(1)+'px');p.style.setProperty('--e',th!=h?1:0)};
+  const v=p.querySelector('.view'),b=p.querySelector('button');let h=0,th=0,r=0,tr=0,x=0,y=0,tx=0,ty=0,on=0,t0=0,auto=true,sweep=0,xr=false,tm=0,hold=false,sx=0,sy=0;
+  // xr — рентген: дом уже построен, линза показывает чертёж
+  const put=()=>{xr=h==1&&(r<1||xr);p.classList.toggle('xr',xr);p.style.setProperty('--h',h.toFixed(4));p.style.setProperty('--r',r.toFixed(1)+'px');p.style.setProperty('--mx',x.toFixed(1)+'px');p.style.setProperty('--my',y.toFixed(1)+'px');p.style.setProperty('--e',th!=h?1:0)};
   const run=n=>{const d=Math.min(50,n-t0||16)/1000;t0=n;const k=1-Math.exp(-d/.12);
+    if(sweep){const u=(n-sweep)/2300,w=v.clientWidth;if(u<0){tr=0}else if(u<1){tx=w*(.16+.68*ss(0,1,u));ty=v.clientHeight*(.56-.12*Math.sin(u*Math.PI));tr=w*.27}else{sweep=0;tr=0;set(1)}}
     h=still?th:h<th?Math.min(th,h+d/1.5):Math.max(th,h-d/.9);r+=(tr-r)*k;x+=(tx-x)*k;y+=(ty-y)*k;if(Math.abs(tr-r)<.3)r=tr;put();
-    if(h!=th||r!=tr||Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(run);else on=0};
+    if(sweep||h!=th||r!=tr||Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(run);else on=0};
   const go=()=>{if(!on){on=1;t0=0;requestAnimationFrame(run)}};
   const set=q=>{th=q?1:0;b.textContent=q?'Вернуть чертёж':'Построить';b.setAttribute('aria-pressed',!!q);go()};
-  b.onclick=()=>{auto=false;set(!th)};
+  b.onclick=()=>{auto=false;sweep=0;tr=0;set(!th)};
   p.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const q=v.getBoundingClientRect();tx=e.clientX-q.left;ty=e.clientY-q.top;if(r<1){x=tx;y=ty}tr=e.target.closest('.info')?0:q.width*.3;go()});
-  p.addEventListener('pointerleave',()=>{tr=0;go()});
-  if(matchMedia('(hover:none)').matches)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&auto){o.disconnect();set(1)}},{threshold:.65}).observe(v);
+  p.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse'){tr=0;go()}});
+  // палец: короткое касание листает, удержание включает линзу (чуть выше пальца, чтобы её было видно)
+  const at_=t=>{const q=v.getBoundingClientRect();tx=t.clientX-q.left;ty=t.clientY-q.top-54;if(r<1){x=tx;y=ty}tr=q.width*.27;go()};
+  const off=()=>{clearTimeout(tm);if(hold){hold=false;tr=0;go()}};
+  v.addEventListener('touchstart',e=>{off();if(e.touches.length>1)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;tm=setTimeout(()=>{hold=true;auto=false;sweep=0;at_(t)},170)},{passive:true});
+  v.addEventListener('touchmove',e=>{const t=e.touches[0];if(hold){if(e.cancelable)e.preventDefault();e.stopPropagation();at_(t)}else if(Math.hypot(t.clientX-sx,t.clientY-sy)>8)clearTimeout(tm)},{passive:false});
+  v.addEventListener('touchend',off);v.addEventListener('touchcancel',off);v.addEventListener('contextmenu',e=>{if(hold||matchMedia('(hover:none)').matches)e.preventDefault()});
+  if(matchMedia('(hover:none)').matches)new IntersectionObserver((e,o)=>{if(!e.at(-1).isIntersecting||!auto)return;o.disconnect();if(still)return set(1);sweep=performance.now()+250;x=tx=v.clientWidth*.16;y=ty=v.clientHeight*.56;go()},{threshold:.65}).observe(v);
 }
 // автопрокрутка: один жест — и страница сама доезжает до следующей сцены
 const AT=[0,.285,.54,1];let run=0,goal=0,lastW=0,hold=0,at=-1;
