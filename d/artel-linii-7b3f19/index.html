@@ -287,11 +287,11 @@ for(const p of document.querySelectorAll('.pr')){
   // xr — рентген: дом уже построен, линза показывает чертёж
   const put=()=>{xr=h==1&&(r<1||xr);p.classList.toggle('xr',xr);p.style.setProperty('--h',h.toFixed(4));p.style.setProperty('--r',r.toFixed(1)+'px');p.style.setProperty('--mx',x.toFixed(1)+'px');p.style.setProperty('--my',y.toFixed(1)+'px');p.style.setProperty('--e',th!=h?1:0)};
   const run=n=>{const d=Math.min(50,n-t0||16)/1000;t0=n;const k=1-Math.exp(-d/.12);
-    if(sweep){const u=(n-sweep)/2300,w=v.clientWidth;if(u<0){tr=0}else if(u<1){tx=w*(.16+.68*ss(0,1,u));ty=v.clientHeight*(.56-.12*Math.sin(u*Math.PI));tr=w*.27}else{sweep=0;tr=0;if(touch)set(1)}}
+    if(sweep){const u=(n-sweep)/2300,w=v.clientWidth;if(u<0){tr=0}else if(u<1){tx=w*(.16+.68*ss(0,1,u));ty=v.clientHeight*(.56-.12*Math.sin(u*Math.PI));tr=w*.27}else{sweep=0;tr=0}}
     h=still?th:h<th?Math.min(th,h+d/1.5):Math.max(th,h-d/.9);r+=(tr-r)*k;x+=(tx-x)*k;y+=(ty-y)*k;if(Math.abs(tr-r)<.3)r=tr;put();
     if(sweep||h!=th||r!=tr||Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(run);else on=0};
   const go=()=>{if(!on){on=1;t0=0;requestAnimationFrame(run)}};
-  const set=q=>{th=q?1:0;b.textContent=q?'Вернуть чертёж':'Построить';b.setAttribute('aria-pressed',!!q);go()};
+  const set=q=>{th=q?1:0;b.textContent=q?'Показать чертёж':'Построить';b.setAttribute('aria-pressed',!!q);go()};
   b.onclick=()=>{auto=false;sweep=0;tr=0;set(!th)};
   p.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;sweep=0;auto=false;const q=v.getBoundingClientRect();tx=e.clientX-q.left;ty=e.clientY-q.top;if(r<1){x=tx;y=ty}tr=e.target.closest('.info')?0:q.width*.3;go()});
   p.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse'){tr=0;go()}});
@@ -301,8 +301,9 @@ for(const p of document.querySelectorAll('.pr')){
   v.addEventListener('touchstart',e=>{off();if(e.touches.length>1)return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;tm=setTimeout(()=>{hold=true;auto=false;sweep=0;at_(t)},170)},{passive:true});
   v.addEventListener('touchmove',e=>{const t=e.touches[0];if(hold){if(e.cancelable)e.preventDefault();e.stopPropagation();at_(t)}else if(Math.hypot(t.clientX-sx,t.clientY-sy)>8)clearTimeout(tm)},{passive:false});
   v.addEventListener('touchend',off);v.addEventListener('touchcancel',off);v.addEventListener('contextmenu',e=>{if(hold||matchMedia('(hover:none)').matches)e.preventDefault()});
-  new IntersectionObserver((e,o)=>{if(!e.at(-1).isIntersecting||!auto)return;o.disconnect();if(still)return touch&&set(1);sweep=performance.now()+(touch?250:500+nth*650);   // на компьютере линза проходит по домам по очереди и возвращает чертёж
-    x=tx=v.clientWidth*.16;y=ty=v.clientHeight*.56;go()},{threshold:.65}).observe(v);
+  if(touch){h=1;put();set(1)}             // на телефоне дома сразу построены, чертёж — под пальцем и по кнопке
+  else new IntersectionObserver((e,o)=>{if(!e.at(-1).isIntersecting||!auto)return;o.disconnect();if(still)return;
+    sweep=performance.now()+500+nth*650;x=tx=v.clientWidth*.16;y=ty=v.clientHeight*.56;go()},{threshold:.65}).observe(v);   // на компьютере линза один раз проходит по домам
 }
 // автопрокрутка: один жест — и страница сама доезжает до следующей сцены
 const AT=[0,.285,.54,1];let run=0,goal=0,lastW=0,hold=0,at=-1;
