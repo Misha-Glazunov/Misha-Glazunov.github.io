@@ -1,5 +1,5 @@
 // Сцены после выставки: ящик с картинами, «Слой за слоем» и переход-мазок. Модели: tools/studio.py (Blender).
-import * as THREE from 'three';
+import * as THREE from './js/three.module.min.js';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ss = (a, b, t) => { t = clamp((t - a) / (b - a)); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
 const col = c => new THREE.Color(c), SKY = col('#c3c8c6');
 

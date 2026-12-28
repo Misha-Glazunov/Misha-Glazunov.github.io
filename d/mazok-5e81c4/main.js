@@ -1,5 +1,5 @@
 // «Идите за кистью»: мазок, кисть и холст из Blender (tools/world.py), прокрутка ведёт кисть.
-import * as THREE from 'three';
+import * as THREE from './js/three.module.min.js';
 import { GLTFLoader } from './js/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from './js/loaders/meshopt_decoder.module.js';
 import { WORKS } from './works.js';
@@ -207,6 +207,8 @@ function frame(now) {
   tp.set(s + lerp(dx, 0, hero) + (far ? 0 : -2.6 * b), lerp(portrait ? -.95 : 0, 0, hero) + (far ? .7 : -.9) * b, lerp(stopZ, heroZ, hero) + (far ? 4.6 : -.6) * b);
   tl_.set(s + lerp(dx, 0, hero) + (far ? 1.2 : 2.6) * b, lerp(portrait ? -.95 : 0, 0, hero), 0);
   if (fin) { const k = ss(0, 1, fin); portrait ? tp.lerp(V(-20, 12, 36), k) : tp.lerp(V(-9, 13, 40), k); tl_.lerp(portrait ? V(26, -4.5, 0) : V(29, -5, 0), k); }
+  // на обложке первая картина стоит за правым краем при любой ширине экрана и въезжает с прокруткой
+  paintings[0].position.x = hero * Math.max(0, heroZ * Math.tan(camera.fov * Math.PI / 360) * camera.aspect - 8 + paintings[0].scale.x / 2 + 1.2);
   ms.lerp(mouse, 1 - Math.exp(-dt * 5));
   // режим «Рассмотреть»
   openK += ((open >= 0 ? 1 : 0) - openK) * (1 - Math.exp(-dt * 5)); const o = open >= 0 ? open : shownOpen;

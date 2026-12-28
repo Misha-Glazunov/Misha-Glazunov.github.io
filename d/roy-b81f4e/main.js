@@ -1,5 +1,5 @@
 // «Рой»: одни и те же 1400 мазков собираются в каждую картину. Мазок — модель из Blender (tools/stroke.py), места мазков — tools/strokes.py.
-import * as THREE from 'three';
+import * as THREE from './js/three.module.min.js';
 import { GLTFLoader } from './js/loaders/GLTFLoader.js';
 import { WORKS } from './works.js';
 import { glide, stop, calm } from './smooth.js';
